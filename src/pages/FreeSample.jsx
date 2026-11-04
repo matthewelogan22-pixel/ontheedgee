@@ -1,219 +1,526 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useForm, ValidationError } from '@formspree/react'
-import { ArrowLeft, ArrowUpRight, MessageSquare, Phone } from 'lucide-react'
+import { useForm } from '@formspree/react'
+import '../free-sample.css'
 
 const PHONE = '+61468825328'
+const PHONE_SHOWN = '0468 825 328'
+const EMAIL = 'ontheedgeai@ontheedgeau.com'
+const FORMSPREE = 'mgogwzrb'
 const TEXT_BODY = "Hi Matt, I'd like a free sample homepage. My business is "
+// Google Ads conversion tag: loads only on this page, only when an id is set. ADS_LABEL is the "Free sample form" conversion action.
+const ADS_ID = ''
+const ADS_LABEL = ''
 
-const samples = [
-  { trade: 'Mobile mechanic', href: '/preview/sample-mobile-mechanic.html' },
-  { trade: 'Driving school', href: '/preview/sample-driving-school.html' },
-  { trade: 'Dog groomer', href: '/preview/sample-dog-groomer.html' },
-  { trade: 'Concreter', href: '/preview/sample-concreter.html' },
-  { trade: 'Removalist', href: '/preview/sample-removalist.html' },
-  { trade: 'Pest control', href: '/preview/sample-pest-control.html' },
+const SAMPLES = [
+  { slug: 'mobile-mechanic', trade: 'Mechanic', name: 'a mobile mechanic' },
+  { slug: 'driving-school', trade: 'Driving school', name: 'a driving school' },
+  { slug: 'dog-groomer', trade: 'Dog groomer', name: 'a dog groomer' },
+  { slug: 'concreter', trade: 'Concreter', name: 'a concreter' },
+  { slug: 'removalist', trade: 'Removalist', name: 'a removalist' },
+  { slug: 'pest-control', trade: 'Pest control', name: 'a pest controller' },
+  { slug: 'roofer', trade: 'Roofer', name: 'a roofer' },
 ]
 
-const faqs = [
-  {
-    q: 'Do I need to send you anything?',
-    a: "No. I start from your Google listing and Facebook page. If you text me a few photos of your work and your prices, the sample gets even better.",
-  },
-  {
-    q: "What if I don't like it?",
-    a: "Then you don't pay anything. Tell me what to change, or just leave it there.",
-  },
-  {
-    q: "I'm not on the Gold Coast. Does that matter?",
-    a: "No. I build for businesses all over Australia. Everything is done by text, phone and email.",
-  },
+const STAGES = [
+  { dur: 'Two minutes', clause: 'First, text or type your trade and suburb.', grow: 12, tone: 'ink' },
+  { dur: 'Two business days', clause: 'Then I build your sample from your Google and Facebook listings.', grow: 20, tone: 'accent' },
+  { dur: 'A look on your phone', clause: 'Next you check it and tell me what to change.', grow: 12, tone: 'surface' },
+  { dur: 'About a week', clause: 'Last, if you want it, it goes live on your own domain.', grow: 56, tone: 'soft' },
 ]
 
-const inputClass =
-  'w-full rounded-xl border border-divider bg-surface px-4 py-3 text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
+const PLANS = [
+  { key: 'found', name: 'Get Found', price: '$2,087 for the first year', period: '$299 to set up, then $149 a month for 12 months at a fixed price, then month to month on 30 days’ notice', rec: true },
+  { key: 'own', name: 'Own it', price: '$1,500 once, then $49 a month', period: 'Month to month for hosting and care, cancel any time', rec: false },
+]
+const ROWS = [
+  ['How it adds up', '$299 + 12 × $149 = $2,087', '$1,500 + 12 × $49 = $2,088 in the first year'],
+  ['Your site', 'Up to 5 pages, built for phones first', 'Up to 5 pages, built for phones first'],
+  ['Tap to call and a quote form', 'Included', 'Included'],
+  ['Your Google rating on the site', 'Included', 'Included'],
+  ['Google Business Profile set up properly', 'Included', '$350 on its own'],
+  ['Review link and QR code for after a job', 'Included', 'Not included'],
+  ['Hosting, SSL and a domain in your name', 'Included', 'Included'],
+  ['Small changes', 'Within 2 business days, up to 30 minutes a month', 'Within 2 business days, with the $49 care'],
+  ['A monthly report', 'One line, every month', 'Not included'],
+  ['Who owns the site', 'You, once the 12 months are done', 'You, from day one'],
+  ['No real enquiry in 90 days', 'The monthly stops until one comes', 'There is no monthly to stop'],
+  ['Leaving early', 'The months left or $600, whichever is less', 'Nothing owed; the domain stays yours'],
+]
 
-function Input({ id, label, ...props }) {
+const FAQS = [
+  ['Do I need to send you anything?', 'No. I start from your Google listing and Facebook page. Photos of your work and your prices make the sample better, but they can come later, by text.'],
+  ["What if I don't like it?", 'Then you pay nothing. Tell me what to change, or leave it there. Nobody chases you.'],
+  ["I'm not on the Gold Coast. Does that matter?", 'No. I build for businesses all over Australia. Everything happens by text, phone and email, and the site is written for the suburbs you actually work in.'],
+  ['Who owns the domain and the site?', 'The domain is registered in your name with your ABN from day one. On Get Found the site’s files and copyright pass to you when the 12 months are done. On Own it they are yours from the start.'],
+  ['What does the $149 a month cover?', 'Hosting and SSL, your Google Business Profile looked after, a review link and QR code, small text and photo changes within two business days (up to 30 minutes a month), and a one-line report each month. The price is fixed for the 12 months, and no GST is added.'],
+  ['Can you add online booking or payments?', 'Booking is included when it uses a tool you already have or a free one. A custom booking or payment system, a logo, an online shop or more than five pages is quoted separately, before any work starts.'],
+]
+
+function smsHref(body) {
+  return `sms:${PHONE}?&body=${encodeURIComponent(body)}`
+}
+
+function useReveal(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || !('IntersectionObserver' in window)) return
+    const els = root.querySelectorAll('[data-reveal]')
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in')
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [rootRef])
+}
+
+function PhoneDemo() {
+  const [i, setI] = useState(0)
+  const [swapping, setSwapping] = useState(false)
+  const s = SAMPLES[i]
+  const url = `https://ontheedge.app/preview/sample-${s.slug}.html`
+  const shown = `ontheedge.app/preview/sample-${s.slug}`
+  const pick = (n) => {
+    if (n === i) return
+    setSwapping(true)
+    setTimeout(() => {
+      setI(n)
+      setSwapping(false)
+    }, 200)
+  }
   return (
-    <div>
-      <label htmlFor={id} className="block text-sm font-semibold mb-1.5">
-        {label}
-      </label>
-      <input id={id} name={id} className={inputClass} {...props} />
+    <div className="fs-phone-grid">
+      <div>
+        <div className="fs-chips" role="group" aria-label="Pick a trade">
+          {SAMPLES.map((x, n) => (
+            <button key={x.slug} type="button" className="fs-chip" aria-pressed={n === i} onClick={() => pick(n)}>
+              {x.trade}
+            </button>
+          ))}
+        </div>
+        <p className="fs-bubble" data-ui data-reveal style={{ '--i': 1 }}>
+          <span className="from">Matt, {PHONE_SHOWN}</span>
+          Hi, Matt here. Your sample homepage&rsquo;s ready: <a href={url} target="_blank" rel="noreferrer">{shown}</a>. Have a look on your phone and tell me what to change.
+        </p>
+        <a className="open" href={url} target="_blank" rel="noreferrer">
+          Open the {s.trade.toLowerCase()} sample in full
+        </a>
+      </div>
+      <div className="fs-device" data-ui data-reveal style={{ '--i': 2 }}>
+        <div className="fs-screen">
+          <img
+            className={swapping ? 'swapping' : ''}
+            src={`/img/samples/${s.slug}.jpg`}
+            width="780"
+            height="1688"
+            alt={`The sample homepage for ${s.name}, as it looks on a phone`}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="notch" aria-hidden="true" />
+        </div>
+      </div>
     </div>
   )
 }
 
-function SampleForm() {
-  const [state, submit] = useForm('mgogwzrb')
+function Pricing() {
+  return (
+    <section className="fs-section fs-price wrap" id="price">
+      <table>
+        <colgroup>
+          <col />
+          <col className="rec" />
+          <col />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" data-reveal>Two ways to pay</th>
+            {PLANS.map((p, n) => (
+              <th scope="col" key={p.key} className={p.rec ? 'rec' : ''} data-reveal style={{ '--i': n + 1 }}>
+                <span className="plan">{p.name}</span>
+                <span className="price">{p.price}</span>
+                <span className="period">{p.period}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {ROWS.map(([label, a, b]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td className="rec">{a}</td>
+              <td>{b}</td>
+            </tr>
+          ))}
+          <tr className="cta">
+            <td />
+            <td className="rec">
+              <a className="fs-btn" href="#sample">Start with a free sample</a>
+            </td>
+            <td>
+              <a className="fs-btn" href="#sample">Start with a free sample</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div className="stack">
+        {PLANS.map((p, n) => (
+          <div key={p.key} className={`fs-plan ${p.rec ? 'fs-plan--rec' : ''}`} data-reveal style={{ '--i': n }}>
+            <p className="plan">{p.name}</p>
+            <p className="price">{p.price}</p>
+            <p className="period">{p.period}</p>
+            <dl>
+              {ROWS.map(([label, a, b]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{n === 0 ? a : b}</dd>
+                </div>
+              ))}
+            </dl>
+            <a className="fs-btn" href="#sample">Start with a free sample</a>
+          </div>
+        ))}
+      </div>
+      <p className="note">Flat prices. No GST is added, because On The Edge isn&rsquo;t registered for GST. The first three clients have the $299 setup waived in return for an honest written line about the work, labelled as such.</p>
+    </section>
+  )
+}
+
+function Contact() {
+  const [state, submit] = useForm(FORMSPREE)
   const [source, setSource] = useState('')
+  const [mobile, setMobile] = useState('')
+  const [more, setMore] = useState({ business: '', suburb: '' })
+  const [moreSent, setMoreSent] = useState(false)
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search)
-    setSource(['utm_source', 'utm_campaign', 'utm_term', 'gclid'].map((k) => p.get(k) && `${k}=${p.get(k)}`).filter(Boolean).join('&'))
+    setSource(
+      ['utm_source', 'utm_campaign', 'utm_term', 'gclid']
+        .map((k) => p.get(k) && `${k}=${p.get(k)}`)
+        .filter(Boolean)
+        .join('&')
+    )
   }, [])
 
-  if (state.succeeded) {
-    return (
-      <div className="rounded-2xl bg-surface border border-divider p-6 sm:p-8">
-        <p className="font-display font-semibold text-2xl mb-2">Got it, thanks.</p>
-        <p className="text-muted leading-relaxed">
-          I'll build your sample and text you the link from 0468 825 328 within two business days.
-        </p>
-      </div>
-    )
+  useEffect(() => {
+    if (state.succeeded && ADS_ID && ADS_LABEL && typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', { send_to: `${ADS_ID}/${ADS_LABEL}` })
+    }
+  }, [state.succeeded])
+
+  const sendMore = async (e) => {
+    e.preventDefault()
+    try {
+      await fetch(`https://formspree.io/f/${FORMSPREE}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: 'Free sample request, details (free-sample page)', mobile, ...more, source: source || 'free-sample page' }),
+      })
+    } catch {
+      /* the mobile already went through; Matt texts for the rest */
+    }
+    setMoreSent(true)
   }
 
+  const err = state.errors && state.errors.getFormErrors && state.errors.getFormErrors().length > 0
+
   return (
-    <form onSubmit={submit} className="rounded-2xl bg-surface border border-divider p-6 sm:p-8 space-y-4">
-      <input type="hidden" name="_subject" value="Free sample request (free-sample page)" />
-      <input type="hidden" name="source" value={source || 'free-sample page'} />
-      <Input id="business" label="Business name" required autoComplete="organization" />
-      <div className="grid sm:grid-cols-2 gap-4">
-        <Input id="trade" label="Trade or service" required placeholder="e.g. mechanic" />
-        <Input id="suburb" label="Suburb" required autoComplete="address-level2" />
+    <section className="fs-contact" id="sample">
+      <div className="col">
+        {state.succeeded ? (
+          <div>
+            <p className="done" data-reveal>
+              Done. I&rsquo;ll text you in business hours.
+            </p>
+            {moreSent ? (
+              <p className="next">Got it. Your sample is on the list.</p>
+            ) : (
+              <form className="more" onSubmit={sendMore}>
+                <p className="next">Want me to start now? Give me the business name and suburb and I&rsquo;ll begin before I text.</p>
+                <div>
+                  <label htmlFor="fs-business">Business name</label>
+                  <input id="fs-business" name="business" autoComplete="organization" value={more.business} onChange={(e) => setMore({ ...more, business: e.target.value })} />
+                </div>
+                <div>
+                  <label htmlFor="fs-suburb">Suburb</label>
+                  <input id="fs-suburb" name="suburb" autoComplete="address-level2" value={more.suburb} onChange={(e) => setMore({ ...more, suburb: e.target.value })} />
+                </div>
+                <button type="submit" className="fs-btn">Send those too</button>
+              </form>
+            )}
+          </div>
+        ) : (
+          <form onSubmit={submit}>
+            <p className="prompt" data-reveal>
+              <span className="soft">Want a sample of your own?</span>
+              <span className="full">Put your mobile in and I&rsquo;ll text you.</span>
+            </p>
+            <input type="hidden" name="_subject" value="Free sample request (free-sample page)" />
+            <input type="hidden" name="source" value={source || 'free-sample page'} />
+            <div className="fs-field" data-reveal style={{ '--i': 1 }}>
+              <label htmlFor="fs-mobile">Your mobile number</label>
+              <input
+                id="fs-mobile"
+                name="mobile"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                required
+                pattern="[0-9 +()]{8,20}"
+                placeholder="04xx xxx xxx"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+              />
+              <button type="submit" disabled={state.submitting} aria-label="Send my number">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+            {err && <p className="err">That didn&rsquo;t send. Text me instead on {PHONE_SHOWN}.</p>}
+            <p className="next" data-reveal style={{ '--i': 2 }}>
+              I&rsquo;ll text you in business hours to ask your trade and suburb. No calls unless you want one, and nothing goes to anyone else.
+            </p>
+          </form>
+        )}
+        <div className="rows" data-reveal style={{ '--i': 3 }}>
+          <div>
+            <span>Text or call</span>
+            <a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a>
+          </div>
+          <div>
+            <span>Email</span>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+          <div>
+            <span>Based</span>
+            <span>Gold Coast, Queensland. ABN 30 257 537 267</span>
+          </div>
+        </div>
       </div>
-      <Input id="mobile" label="Mobile" type="tel" required autoComplete="tel" inputMode="tel" placeholder="04xx xxx xxx" />
-      <div>
-        <label htmlFor="website" className="block text-sm font-semibold mb-1.5">
-          Do you have a website now?
-        </label>
-        <select id="website" name="website" className={inputClass} defaultValue="No">
-          <option>No</option>
-          <option>Only Facebook or Instagram</option>
-          <option>Yes, but it needs work</option>
-        </select>
-      </div>
-      <ValidationError errors={state.errors} className="text-sm text-red-600" />
-      <button
-        type="submit"
-        disabled={state.submitting}
-        className="w-full rounded-xl bg-primary px-6 py-4 font-semibold text-white hover:bg-primary-dark active:scale-[0.98] transition disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-      >
-        {state.submitting ? 'Sending…' : 'Build my free sample'}
-      </button>
-      <p className="text-xs text-muted leading-relaxed">
-        I only use these details to build your sample and text you about it. Reply STOP any time and I'll delete them.{' '}
-        <Link to="/privacy" className="underline hover:text-primary">Privacy policy</Link>
-      </p>
-    </form>
+    </section>
   )
 }
 
 export default function FreeSample() {
+  const rootRef = useRef(null)
+  useReveal(rootRef)
+
   useEffect(() => {
-    document.title = 'Free sample website for your business | On The Edge'
+    document.title = 'See your site first. Free sample homepage for your trade | On The Edge'
+    let meta = document.querySelector('meta[name="description"]')
+    const prev = meta ? meta.getAttribute('content') : null
+    if (!meta) {
+      meta = document.createElement('meta')
+      meta.setAttribute('name', 'description')
+      document.head.appendChild(meta)
+    }
+    meta.setAttribute('content', 'A free sample homepage for your business, built from your Google and Facebook listings and texted to you in two business days. Pay nothing unless you want it. $149 a month or $1,500 once.')
+    // Google Ads tag, only on this page and only once an id is set.
+    if (ADS_ID && !document.getElementById('ote-gtag')) {
+      const tag = document.createElement('script')
+      tag.id = 'ote-gtag'
+      tag.async = true
+      tag.src = `https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`
+      document.head.appendChild(tag)
+      window.dataLayer = window.dataLayer || []
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments)
+      }
+      window.gtag('js', new Date())
+      window.gtag('config', ADS_ID)
+    }
+    return () => {
+      if (prev !== null) meta.setAttribute('content', prev)
+    }
   }, [])
 
-  const textHref = `sms:${PHONE}?&body=${encodeURIComponent(TEXT_BODY)}`
+  // pause the photograph's drift when it is off screen
+  const photoRef = useRef(null)
+  useEffect(() => {
+    const el = photoRef.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('paused', !e.isIntersecting), { threshold: 0.05 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   return (
-    <div className="min-h-screen bg-background text-ink">
-      <div className="max-w-5xl mx-auto px-6 py-10 sm:py-16">
-        <Link to="/" className="inline-flex items-center gap-2 text-muted hover:text-primary transition mb-10 text-sm">
-          <ArrowLeft className="h-4 w-4" /> On The Edge
-        </Link>
-
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mb-16">
-          <div>
-            <h1 className="font-display font-bold text-[2rem] sm:text-5xl leading-tight mb-5">
-              A website for your business.
-              <br />
-              See it free before you pay.
-            </h1>
-            <p className="text-lg text-muted leading-relaxed mb-6">
-              Tell me your trade and suburb. I'll build a sample homepage with your name, your suburbs and a tap-to-call button, and text you the link within two business days. If you like it, the first month is free.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href={`tel:${PHONE}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-divider bg-surface px-5 py-3.5 font-semibold text-ink hover:border-primary active:scale-[0.98] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              >
-                <Phone className="h-5 w-5" /> Call 0468 825 328
-              </a>
-              <a
-                href={textHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-divider bg-surface px-5 py-3.5 font-semibold text-ink hover:border-primary active:scale-[0.98] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              >
-                <MessageSquare className="h-5 w-5" /> Text me instead
-              </a>
-            </div>
-          </div>
-          <SampleForm />
+    <div className="fs js" ref={rootRef}>
+      <header className="fs-hero wrap">
+        <div className="fs-top">
+          <Link to="/" className="mark">On The Edge</Link>
+          <nav aria-label="Page">
+            <a href="#samples">Samples</a>
+            <a href="#price">Price</a>
+            <a href={smsHref(TEXT_BODY)}>Text {PHONE_SHOWN}</a>
+          </nav>
         </div>
+        <h1 className="fs-h1 lines">
+          <span className="line"><span data-line style={{ '--i': 0 }}>See your</span></span>
+          <span className="line"><span data-line style={{ '--i': 1 }}>site first.</span></span>
+        </h1>
+        <div className="fs-hero-bottom">
+          <p>A free sample homepage of your business, texted to you in two business days. Pay nothing unless you want it.</p>
+          <a className="fs-btn" href="#sample">Get my free sample</a>
+        </div>
+      </header>
 
-        <h2 className="font-display font-semibold text-2xl mb-3">See what you'd get</h2>
-        <p className="text-muted leading-relaxed mb-6 max-w-2xl">
-          These are sample sites for made-up businesses. Yours gets your real name, suburbs, services and Google rating.
+      <section className="fs-section fs-phone-sec wrap" id="samples">
+        <p className="statement" data-reveal>Here&rsquo;s what lands in your messages.</p>
+        <p className="lede" data-reveal style={{ '--i': 1 }}>
+          Real sample pages, built the same way yours would be. Yours gets your name, your suburbs, your services and your Google rating. Pick a trade.
         </p>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-divider mb-16">
-          {samples.map((s) => (
-            <li key={s.href} className="border-b border-divider">
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener"
-                className="flex items-center justify-between py-4 font-semibold hover:text-primary transition"
-              >
-                {s.trade} <ArrowUpRight className="h-4 w-4 text-muted" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <PhoneDemo />
+      </section>
 
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 mb-16">
-          <div>
-            <h2 className="font-display font-semibold text-2xl mb-5">What it costs, once you've seen it</h2>
-            <div className="space-y-5">
-              <div className="rounded-2xl bg-surface border border-divider p-6">
-                <p className="font-semibold mb-1">Monthly</p>
-                <p className="text-muted leading-relaxed">
-                  First month free. Then <span className="text-ink font-semibold">$149 a month</span> for 12 months, plus <span className="text-ink font-semibold">$299</span> to set up ($2,087 all up for the year). Covers the site, your Google profile set up properly, a review link for customers, hosting and small changes within two business days.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-surface border border-divider p-6">
-                <p className="font-semibold mb-1">Pay once</p>
-                <p className="text-muted leading-relaxed">
-                  <span className="text-ink font-semibold">$1,500</span> and the site is yours, plus $49 a month for hosting and changes. No contract.
-                </p>
-              </div>
+      <section className="fs-section fs-stages wrap">
+        <h2 data-reveal>Free first, then your call.</h2>
+        <div className="fs-bar" data-ui data-reveal style={{ '--i': 1 }}>
+          {STAGES.map((s) => (
+            <div key={s.dur} className={`fs-seg fs-seg--${s.tone}`} style={{ flexGrow: s.grow }}>
+              <p className="dur">{s.dur}</p>
+              <p className="clause">{s.clause}</p>
             </div>
-            <p className="text-sm text-muted leading-relaxed mt-5">
-              On the monthly plan, if the site hasn't brought you a real enquiry within 90 days of going live (a call of a minute or more, a form or a Google message), the monthly stops until one comes.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-display font-semibold text-2xl mb-5">Who you're dealing with</h2>
-            <p className="text-muted leading-relaxed mb-4">
-              Just me. I'm Matt, I'm on the Gold Coast and I build every site myself. No agency, no account manager. You text me, I fix it.
-            </p>
-            <p className="text-muted leading-relaxed mb-8">
-              Your web address is registered in your name, so it's always yours.
-            </p>
-            <h2 className="font-display font-semibold text-2xl mb-5">Questions</h2>
-            <dl className="space-y-5">
-              {faqs.map((f) => (
-                <div key={f.q}>
-                  <dt className="font-semibold mb-1">{f.q}</dt>
-                  <dd className="text-muted leading-relaxed">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          ))}
         </div>
+        <div className="fs-clauses" aria-hidden="true">
+          {STAGES.map((s) => (
+            <p key={s.dur} style={{ flexGrow: s.grow }}>{s.clause}</p>
+          ))}
+        </div>
+      </section>
 
-        <div className="border-t border-divider pt-8 text-sm text-muted">
-          <p className="mb-1">Matthew Logan, On The Edge, Gold Coast QLD</p>
-          <p>
-            <a href={`tel:${PHONE}`} className="hover:text-primary">0468 825 328</a>
-            {' · '}
-            <a href="mailto:ontheedgeai@ontheedgeau.com" className="hover:text-primary">ontheedgeai@ontheedgeau.com</a>
-            {' · '}
-            <Link to="/privacy" className="hover:text-primary">Privacy</Link>
+      <div className="fs-shelf" role="group" aria-label="Seven sample sites, each shown on a phone">
+        {SAMPLES.map((s, n) => (
+          <img
+            key={s.slug}
+            src={`/img/samples/${s.slug}.jpg`}
+            width="390"
+            height="844"
+            alt={`The sample homepage for ${s.name}`}
+            loading="lazy"
+            decoding="async"
+            style={{ '--o': n % 2 ? '16%' : '0' }}
+          />
+        ))}
+      </div>
+
+      <section className="fs-section fs-compare wrap">
+        <div className="head">
+          <h2 data-reveal>Not a Facebook page. Your own address.</h2>
+          <p data-reveal style={{ '--i': 1 }}>
+            A Facebook page is Meta&rsquo;s property and a Google listing is Google&rsquo;s. Your site sits on a domain registered in your name, with your ABN, so the address on your ute stays yours for good and your business name comes up when customers search for it.
           </p>
         </div>
-      </div>
+        <div className="fs-specimens">
+          <div className="fs-spec fs-spec--theirs" data-reveal>
+            <p className="big" aria-label="facebook.com/joesplumbing">facebook.com/<br />joesplumbing</p>
+            <p className="cap">Where your name sits now: on the end of someone else&rsquo;s address.</p>
+          </div>
+          <div className="fs-spec fs-spec--yours" data-reveal style={{ '--i': 1 }}>
+            <p className="big" aria-label="joesplumbing.com.au">joesplumbing<br />.com.au</p>
+            <p className="cap">Where it would sit: at the start of your own.</p>
+          </div>
+        </div>
+      </section>
+
+      <Pricing />
+
+      <figure className="fs-photo" ref={photoRef}>
+        <img
+          src="/img/burleigh-heads.jpg"
+          srcSet="/img/burleigh-heads-960.jpg 960w, /img/burleigh-heads.jpg 1920w"
+          sizes="100vw"
+          width="1920"
+          height="1286"
+          alt="The beach at Burleigh Heads on the Gold Coast: black rocks, white sand, Norfolk pines and the surf club"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Burleigh Heads, Gold Coast. Photo: Nick Pitsas, CSIRO,{' '}
+          <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noreferrer" target="_blank">CC BY 3.0</a>, via{' '}
+          <a href="https://commons.wikimedia.org/w/index.php?curid=35488852" rel="noreferrer" target="_blank">Wikimedia Commons</a>
+        </figcaption>
+      </figure>
+
+      <section className="fs-about wrap" id="about">
+        <p data-reveal>
+          <strong>On The Edge is Matthew Logan,</strong> one person on the <mark className="hl-a">Gold Coast</mark>, not an agency. I build sites for trades and small businesses all over Australia, and I do it <mark className="hl-b">by text</mark>: you send a few photos and your prices from the ute, I send you links to look at on your phone. I started by building sample homepages for businesses that only had a Facebook page, so owners could see what their own site would look like <mark className="hl-a">before anyone talked about money</mark>. That is still how it works. Every site goes on a domain <mark className="hl-c">registered in your name</mark>, your Google Business Profile gets set up properly, and small changes are done within <mark className="hl-b">two business days</mark>. You can text or call me on <mark className="hl-a">{PHONE_SHOWN}</mark> any day of the week.{' '}
+          <a className="hl-end" href={smsHref(TEXT_BODY)}>Text me your trade and suburb and I&rsquo;ll start on your sample.</a>
+        </p>
+      </section>
+
+      <section className="fs-section fs-faq wrap" id="faq">
+        <h2 data-reveal>Things people ask first</h2>
+        <div className="qs">
+          <div>
+            {FAQS.map(([q, a], n) => (
+              <details key={q} data-reveal style={{ '--i': n }}>
+                <summary>{q}</summary>
+                <p className="a">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Contact />
+
+      <footer className="fs-footer wrap">
+        <div className="reach">
+          <div className="ways">
+            <a href={smsHref(TEXT_BODY)}>Text {PHONE_SHOWN}</a>
+            <a href={`tel:${PHONE}`}>Call {PHONE_SHOWN}</a>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+          <div className="cols">
+            <div>
+              <p>Samples</p>
+              <ul>
+                {SAMPLES.map((s) => (
+                  <li key={s.slug}><a href={`/preview/sample-${s.slug}.html`}>{s.trade}</a></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p>On The Edge</p>
+              <ul>
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/refer">Refer a mate</Link></li>
+                <li><a href="#price">Price</a></li>
+                <li><a href="#faq">Questions</a></li>
+              </ul>
+            </div>
+            <div>
+              <p>The fine print</p>
+              <ul>
+                <li><Link to="/privacy">Privacy</Link></li>
+                <li><Link to="/terms">Terms</Link></li>
+                <li><a href="https://support.google.com/business/answer/7163406" target="_blank" rel="noreferrer">Working with a third party on Google</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="legal">
+          <span>Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland.</span>
+          <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Back to top</a>
+        </div>
+        <p className="name" aria-hidden="true">On The Edge</p>
+      </footer>
+
     </div>
   )
 }
