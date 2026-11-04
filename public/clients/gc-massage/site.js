@@ -217,13 +217,13 @@
   // Services: tap what's going on and the one that fits answers
   var which=document.querySelector('.which');
   if(which){
-    var WHICH={'remedial':['Remedial massage','service=Remedial+massage'],'sports':['Sports massage','service=Sports+massage'],'dry-needling':['Dry needling','addon=Dry+needling'],'cupping':['Cupping','addon=Cupping']};
+    var WHICH={'remedial':['Remedial massage','service=Remedial+massage','remedial-massage-gold-coast.html'],'sports':['Sports massage','service=Sports+massage','sports-massage-gold-coast.html'],'dry-needling':['Dry needling','addon=Dry+needling','dry-needling-gold-coast.html'],'cupping':['Cupping','addon=Cupping','cupping-gold-coast.html']};
     var wout=document.getElementById('which-out');
     [].forEach.call(which.querySelectorAll('.pill'),function(b){ b.addEventListener('click',function(){
       [].forEach.call(which.querySelectorAll('.pill'),function(x){ x.setAttribute('aria-pressed',String(x===b)); });
       var k=b.dataset.which, w=WHICH[k];
-      if(k==='at-your-place') wout.innerHTML='Any of the four, on my table at your place. <a href="#at-your-place">How it works</a> or <a href="book-now.html?where=mobile">book at your place</a>.';
-      else if(w) wout.innerHTML='<b>'+w[0]+'</b> is the one. <a href="#'+k+'">Read about it</a> or <a href="book-now.html?'+w[1]+'">book it</a>.';
+      if(k==='at-your-place') wout.innerHTML='Any of the four, on my table at your place. <a href="mobile-massage-gold-coast.html">How it works</a> or <a href="book-now.html?where=mobile">book at your place</a>.';
+      else if(w) wout.innerHTML='<b>'+w[0]+'</b> is the one. <a href="'+w[2]+'">Read about it</a> or <a href="book-now.html?'+w[1]+'">book it</a>.';
     }); });
   }
 

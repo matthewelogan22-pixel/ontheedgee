@@ -887,3 +887,20 @@ table.facts,table.policy{width:100%;max-width:none;border-collapse:collapse}
   .profile{grid-template-columns:minmax(0,1fr)}
   .profile figure{max-width:none;order:0}
 }
+
+/* pass 16: a page per service, a shorter home page */
+.svc-hero{min-height:min(86svh,780px)}
+.svc-sec .split > div > p + p{margin-top:14px}
+.svc-sec .split .lead{margin-bottom:14px;max-width:38ch}
+.svc-sec .split p{max-width:60ch}
+.svc-sec .who{margin-top:28px}
+.svc-sec .slip{max-width:600px}
+.svc-sec .plan-note{margin-top:18px}
+.how-who{max-width:60ch;margin:14px 0 clamp(24px,4vh,40px)}
+.duo-square .duo-pic + div p + p{margin-top:12px}
+@media (min-width:761px){
+  .foot-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .foot-grid ul.foot-one{columns:1}
+}
+@media (min-width:761px) and (max-width:1000px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.creds span{display:block;white-space:normal}}
