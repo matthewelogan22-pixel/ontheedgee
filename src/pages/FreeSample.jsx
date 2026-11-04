@@ -313,9 +313,16 @@ function Contact() {
   )
 }
 
+const TRADES = { plumbing: 'plumbing', plumber: 'plumbing', electrical: 'electrical', electrician: 'electrical', mechanic: 'mechanic', 'driving-school': 'driving school', 'dog-grooming': 'dog grooming', concreting: 'concreting', landscaping: 'landscaping', cleaning: 'cleaning', 'pest-control': 'pest control', removalist: 'removalist', roofing: 'roofing', tradie: 'trade' }
+
 export default function FreeSample() {
   const rootRef = useRef(null)
   useReveal(rootRef)
+  const [trade, setTrade] = useState('')
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('trade')
+    if (t && TRADES[t.toLowerCase()]) setTrade(TRADES[t.toLowerCase()])
+  }, [])
 
   useEffect(() => {
     document.title = 'See your site first. Free sample homepage for your trade | On The Edge'
@@ -372,7 +379,7 @@ export default function FreeSample() {
           <span className="line"><span data-line style={{ '--i': 1 }}>site first.</span></span>
         </h1>
         <div className="fs-hero-bottom">
-          <p>A free sample homepage of your business, texted to you in two business days. Pay nothing unless you want it.</p>
+          <p>A free sample homepage of your {trade ? `${trade} ` : ''}business, texted to you in two business days. Pay nothing unless you want it.</p>
           <a className="fs-btn" href="#sample">Get my free sample</a>
         </div>
       </header>
