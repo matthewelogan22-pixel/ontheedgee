@@ -67,13 +67,17 @@ function Story() {
   const w2 = useRef(null)
   useEffect(() => {
     let raf = 0
+    const panels = Array.from(document.querySelectorAll('.hm-story [data-ink]'))
     const tone = (el) => {
       if (!el) return
       const r = el.getBoundingClientRect()
-      const x = Math.min(window.innerWidth - 2, Math.max(1, r.left + r.width / 2))
-      const y = Math.min(window.innerHeight - 2, Math.max(1, r.top + r.height / 2))
-      const under = document.elementsFromPoint(x, y).find((n) => n.dataset && n.dataset.ink)
-      const ink = under ? under.dataset.ink : 'light'
+      let best = null, bestArea = 0
+      panels.forEach((p) => {
+        const q = p.getBoundingClientRect()
+        const area = Math.max(0, Math.min(r.right, q.right) - Math.max(r.left, q.left)) * Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top))
+        if (area >= bestArea && area > 0) { bestArea = area; best = p }
+      })
+      const ink = best ? best.dataset.ink : 'light'
       el.classList.toggle('on-dark', ink === 'dark')
       el.classList.toggle('on-photo', ink === 'photo')
     }
