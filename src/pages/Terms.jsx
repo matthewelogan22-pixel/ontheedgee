@@ -1,29 +1,55 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+
+const H = ({ children }) => <h2 className="font-display font-semibold text-xl mt-10 mb-3">{children}</h2>
+const P = ({ children }) => <p className="text-ink leading-relaxed mb-4">{children}</p>
 
 export default function Terms() {
+  useEffect(() => {
+    document.title = 'Terms | On The Edge'
+  }, [])
   return (
     <div className="min-h-screen bg-background text-ink px-6 py-16 max-w-3xl mx-auto">
-      <Link to="/" className="inline-flex items-center gap-2 text-muted hover:text-primary transition mb-12 font-mono text-sm">
-        <ArrowLeft className="h-4 w-4" /> Back to home
+      <Link to="/" className="inline-block text-muted hover:text-ink transition mb-12 text-sm underline underline-offset-4">
+        Back to home
       </Link>
-      <h1 className="font-display font-bold text-4xl mb-8">Terms of Service</h1>
-      <p className="text-muted leading-relaxed mb-6">
-        By using our website or engaging our services, you agree to these terms. On The Edge reserves the right to update these terms at any time.
-      </p>
-      <h2 className="font-display font-semibold text-xl mt-8 mb-3">Services</h2>
-      <p className="text-muted leading-relaxed mb-6">
-        On The Edge provides AI automation strategy, implementation, and support services. Scope, deliverables, and timelines are agreed upon in a separate service agreement with each client.
-      </p>
-      <h2 className="font-display font-semibold text-xl mt-8 mb-3">Limitation of Liability</h2>
-      <p className="text-muted leading-relaxed mb-6">
-        On The Edge is not liable for indirect, incidental, or consequential damages arising from the use of our services or this website.
-      </p>
-      <h2 className="font-display font-semibold text-xl mt-8 mb-3">Contact</h2>
-      <p className="text-muted leading-relaxed">
-        Questions? Email us at{' '}
-        <a href="mailto:ontheedgeai@ontheedgeau.com" className="text-primary hover:underline">ontheedgeai@ontheedgeau.com</a>.
-      </p>
+      <h1 className="font-display font-bold text-4xl mb-4">Terms</h1>
+      <p className="text-muted leading-relaxed mb-8">Plain words, no fine print. Last updated 5 November 2026.</p>
+
+      <H>Who you are dealing with</H>
+      <P>On The Edge is Matthew Logan, a sole trader on the Gold Coast, Queensland, ABN 30 257 537 267. Text or call 0468 825 328, or email ontheedgeai@ontheedgeau.com. Using this site or buying a service means you accept these terms. If a signed agreement says something different, the agreement wins.</P>
+
+      <H>Prices</H>
+      <P>Every price on this site is the full price. No GST is added, because On The Edge is not registered for GST. The Get Found plan is $299 to set up, then $149 a month for 12 months: $2,087 for the first year. Own It is $1,500 once, then $49 a month for hosting and care. The Google Profile Fix is $350 once. Quick jobs are quoted as fixed prices before any work starts.</P>
+
+      <H>The free sample</H>
+      <P>A sample homepage is free and carries no obligation. It is built from the business's own public Google and Facebook listings. If you do not want it, nothing is owed and the sample is taken down. Prices, hours and services shown on a sample are examples until you confirm them.</P>
+
+      <H>The 90-day enquiry guarantee (Get Found)</H>
+      <P>If, within 90 days of your site going live on your own domain, it has not brought you a real enquiry, the $149 monthly fee pauses until one comes. A real enquiry is any one of: a call to the number on the site lasting 60 seconds or more, a message sent through the site's quote form, or a text or WhatsApp message to your business phone from a new customer.</P>
+      <P>How it works: at day 90 you show the call log and messages on your phone for the period, and we agree the count together. Paused months are not charged and do not count towards the 12 months. The guarantee covers the monthly fee only; the $299 setup is for work already done and is not refunded under it. It applies while the site, the Google Business Profile and the phone number on them stay as set up, and it does not apply to Own It, which has no monthly fee to pause.</P>
+
+      <H>What you own</H>
+      <P>Your domain is registered in your name with your ABN from day one, and it stays yours whatever happens. On Own It the site's files and copyright are yours from the start. On Get Found they pass to you when the 12 months are done, or earlier if On The Edge ends the agreement or fails to deliver. Your photos, words and logo stay yours at all times. A copy of your site's files is yours to take at the end of any agreement, within 30 days of asking.</P>
+
+      <H>Term, and ending early</H>
+      <P>Get Found runs 12 months at a fixed price, then month to month on 30 days' notice from either side. If you end it early, you pay the lesser of the months left or $600, and you keep your domain. If On The Edge ends it early or does not deliver, you owe nothing further and get your files. Either side can end the agreement for a serious breach that is not fixed within 14 days of being told about it. Own It's $49 a month has no term: cancel any time.</P>
+      <P>The price is fixed for the 12 months. Any later change needs 30 days' written notice and gives you the right to leave without an exit fee.</P>
+
+      <H>Your Google Business Profile</H>
+      <P>A Business Profile is free from Google. What you pay On The Edge for is the work of setting it up and looking after it. You stay the owner of the profile; On The Edge works as a manager, never with your password, and only with your written OK before changes and before any reply to a review. If we part ways, you have exclusive control back within 7 business days, and a profile is never held over money. Google's own note on working with a third party is at support.google.com/business/answer/7163406.</P>
+
+      <H>Hosting and changes</H>
+      <P>Hosting, SSL and backups are included while a plan is active. Small text and photo changes are done within two business days, up to 30 minutes a month on Get Found. Bigger changes, extra pages, custom booking or payment systems, logos and online shops are quoted separately.</P>
+
+      <H>Your rights</H>
+      <P>Nothing in these terms takes away any right you have under the Australian Consumer Law, including the consumer guarantees. To the extent the law allows, On The Edge's liability for anything else is limited to the fees you paid in the 12 months before the claim, and does not extend to indirect loss such as lost profits.</P>
+
+      <H>Privacy</H>
+      <P>Details you send through this site are used only to reply to you and to build what you asked for. They are never sold or shared for marketing. More in the <Link to="/privacy" className="underline underline-offset-4">privacy policy</Link>.</P>
+
+      <H>Questions</H>
+      <P>Text or call 0468 825 328, or email ontheedgeai@ontheedgeau.com.</P>
     </div>
   )
 }
