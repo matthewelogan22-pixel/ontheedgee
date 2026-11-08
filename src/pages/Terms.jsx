@@ -14,27 +14,27 @@ export default function Terms() {
         Back to home
       </Link>
       <h1 className="font-display font-bold text-4xl mb-4">Terms</h1>
-      <p className="text-muted leading-relaxed mb-8">Plain words, no fine print. Last updated 5 November 2026.</p>
+      <p className="text-muted leading-relaxed mb-8">Plain words, no fine print. Last updated 8 November 2026.</p>
 
       <H>Who you are dealing with</H>
       <P>On The Edge is Matthew Logan, a sole trader on the Gold Coast, Queensland, ABN 30 257 537 267. Text or call 0468 825 328, or email ontheedgeai@ontheedgeau.com. Using this site or buying a service means you accept these terms. If a signed agreement says something different, the agreement wins.</P>
 
       <H>Prices</H>
-      <P>Every price on this site is the full price. No GST is added, because On The Edge is not registered for GST. The Get Found plan is $299 to set up, then $149 a month for 12 months: $2,087 for the first year. Own It is $1,500 once, then $49 a month for hosting and care. The Google Profile Fix is $350 once. Quick jobs are quoted as fixed prices before any work starts.</P>
+      <P>Every price on this site is the full price. No GST is added, because On The Edge is not registered for GST. The Get Found plan is $299 when your site goes live, then $79 a month. The $299 is invoiced when the site goes live on your own domain, not upfront. A full first year comes to $1,247. Own It is $1,500 once, then $49 a month for hosting and care. The Google Profile Fix is $350 once. Quick jobs are quoted as fixed prices before any work starts.</P>
 
       <H>The free sample</H>
       <P>A sample homepage is free and carries no obligation. It is built from the business's own public Google and Facebook listings. If you do not want it, nothing is owed and the sample is taken down. Prices, hours and services shown on a sample are examples until you confirm them.</P>
 
       <H>The 90-day enquiry guarantee (Get Found)</H>
-      <P>If, within 90 days of your site going live on your own domain, it has not brought you a real enquiry, the $149 monthly fee pauses until one comes. A real enquiry is any one of: a call to the number on the site lasting 60 seconds or more, a message sent through the site's quote form, or a text or WhatsApp message to your business phone from a new customer.</P>
-      <P>How it works: at day 90 you show the call log and messages on your phone for the period, and we agree the count together. Paused months are not charged and do not count towards the 12 months. The guarantee covers the monthly fee only; the $299 setup is for work already done and is not refunded under it. It applies while the site, the Google Business Profile and the phone number on them stay as set up, and it does not apply to Own It, which has no monthly fee to pause.</P>
+      <P>If, within 90 days of your site going live on your own domain, it has not brought you a real enquiry, the $79 monthly fee pauses until one comes. A real enquiry is any one of: a call to the number on the site lasting 60 seconds or more, a message sent through the site's quote form, or a text or WhatsApp message to your business phone from a new customer.</P>
+      <P>How it works: at day 90 you show the call log and messages on your phone for the period, and we agree the count together. Paused months are not charged and do not count towards the 12 monthly payments that make the site's files yours. The guarantee covers the monthly fee only; the $299 paid when the site goes live is for work already done and is not refunded under it. It applies while the site, the Google Business Profile and the phone number on them stay as set up, and it does not apply to Own It, which has no monthly fee to pause.</P>
 
       <H>What you own</H>
-      <P>Your domain is registered in your name with your ABN from day one, and it stays yours whatever happens. On Own It the site's files and copyright are yours from the start. On Get Found they pass to you when the 12 months are done, or earlier if On The Edge ends the agreement or fails to deliver. Your photos, words and logo stay yours at all times. A copy of your site's files is yours to take at the end of any agreement, within 30 days of asking.</P>
+      <P>Your domain is registered in your name with your ABN from day one, and it stays yours whatever happens. On Own It the site's files and copyright are yours from the start. On Get Found they are yours after 12 monthly payments, or earlier if On The Edge ends the agreement or fails to deliver. If you leave before then, you keep your domain, and you can take the files by paying the rest of the 12 payments, which is never more than $948. Your photos, words and logo stay yours at all times. Once the site's files are yours, a copy is yours to take within 30 days of asking.</P>
 
-      <H>Term, and ending early</H>
-      <P>Get Found runs 12 months at a fixed price, then month to month on 30 days' notice from either side. If you end it early, you pay the lesser of the months left or $600, and you keep your domain. If On The Edge ends it early or does not deliver, you owe nothing further and get your files. Either side can end the agreement for a serious breach that is not fixed within 14 days of being told about it. Own It's $49 a month has no term: cancel any time.</P>
-      <P>The price is fixed for the 12 months. Any later change needs 30 days' written notice and gives you the right to leave without an exit fee.</P>
+      <H>Term, and leaving</H>
+      <P>Get Found has no lock-in. It runs month to month, and either side can end it with 30 days' notice. There is no exit fee, and you keep your domain. If On The Edge ends it or does not deliver, you owe nothing further and get your files. Either side can end the agreement for a serious breach that is not fixed within 14 days of being told about it. Own It's $49 a month has no term: cancel any time.</P>
+      <P>The $79 a month is fixed for the first 12 months. Any later rise needs 30 days' written notice, and you can then leave without paying any fee.</P>
 
       <H>Your Google Business Profile</H>
       <P>A Business Profile is free from Google. What you pay On The Edge for is the work of setting it up and looking after it. You stay the owner of the profile; On The Edge works as a manager, never with your password, and only with your written OK before changes and before any reply to a review. If we part ways, you have exclusive control back within 7 business days, and a profile is never held over money. Google's own note on working with a third party is at support.google.com/business/answer/7163406.</P>

@@ -30,11 +30,11 @@ const STAGES = [
 ]
 
 const PLANS = [
-  { key: 'found', name: 'Get Found', price: '$2,087 for the first year', period: '$299 to set up, then $149 a month for 12 months at a fixed price, then month to month on 30 days’ notice', rec: true },
+  { key: 'found', name: 'Get Found', price: '$299 at launch, then $79 a month', period: 'The $299 is paid when your site goes live, not upfront. No lock-in: cancel any time on 30 days’ notice, with no exit fee', rec: true },
   { key: 'own', name: 'Own it', price: '$1,500 once, then $49 a month', period: 'Month to month for hosting and care, cancel any time', rec: false },
 ]
 const ROWS = [
-  ['How it adds up', '$299 + 12 × $149 = $2,087', '$1,500 + 12 × $49 = $2,088 in the first year'],
+  ['How it adds up', '$299 + 12 × $79 = $1,247 in the first year', '$1,500 + 12 × $49 = $2,088 in the first year'],
   ['Your site', 'Up to 5 pages, built for phones first', 'Up to 5 pages, built for phones first'],
   ['Tap to call and a quote form', 'Included', 'Included'],
   ['Your Google rating on the site', 'Included', 'Included'],
@@ -43,17 +43,17 @@ const ROWS = [
   ['Hosting, SSL and a domain in your name', 'Included', 'Included'],
   ['Small changes', 'Within 2 business days, up to 30 minutes a month', 'Within 2 business days, with the $49 care'],
   ['A monthly report', 'One line, every month', 'Not included'],
-  ['Who owns the site', 'You, once the 12 months are done', 'You, from day one'],
+  ['Who owns the site', 'You, after 12 monthly payments. The domain is yours from day one', 'You, from day one'],
   ['No real enquiry in 90 days', 'The monthly stops until one comes', 'There is no monthly to stop'],
-  ['Leaving early', 'The months left or $600, whichever is less', 'Nothing owed; the domain stays yours'],
+  ['Leaving', 'No exit fee, on 30 days’ notice. You keep the domain, and can take the files by paying the rest of the 12 payments (never more than $948)', 'Nothing owed; the domain stays yours'],
 ]
 
 const FAQS = [
   ['Do I need to send you anything?', 'No. I start from your Google listing and Facebook page. Photos of your work and your prices make the sample better, but they can come later, by text.'],
   ["What if I don't like it?", 'Then you pay nothing. Tell me what to change, or leave it there. Nobody chases you.'],
   ["I'm not on the Gold Coast. Does that matter?", 'No. I build for businesses all over Australia. Everything happens by text, phone and email, and the site is written for the suburbs you actually work in.'],
-  ['Who owns the domain and the site?', 'The domain is registered in your name with your ABN from day one. On Get Found the site’s files and copyright pass to you when the 12 months are done. On Own it they are yours from the start.'],
-  ['What does the $149 a month cover?', 'Hosting and SSL, your Google Business Profile looked after, a review link and QR code, small text and photo changes within two business days (up to 30 minutes a month), and a one-line report each month. The price is fixed for the 12 months, and no GST is added.'],
+  ['Who owns the domain and the site?', 'The domain is registered in your name with your ABN from day one. On Get Found the site’s files and copyright are yours after 12 monthly payments. If you leave earlier, you keep the domain and can take the files by paying the rest of the 12 payments, never more than $948. On Own it they are yours from the start.'],
+  ['What does the $79 a month cover?', 'On top of the $299 paid when your site goes live, the $79 a month covers hosting and SSL, your Google Business Profile looked after, a review link and QR code, small text and photo changes within two business days (up to 30 minutes a month), and a one-line report each month. The price is fixed for the first 12 months, there is no lock-in, and no GST is added.'],
   ['Can you add online booking or payments?', 'Booking is included when it uses a tool you already have or a free one. A custom booking or payment system, a logo, an online shop or more than five pages is quoted separately, before any work starts.'],
 ]
 
@@ -333,7 +333,7 @@ export default function FreeSample() {
       meta.setAttribute('name', 'description')
       document.head.appendChild(meta)
     }
-    meta.setAttribute('content', 'A free sample homepage for your business, built from your Google and Facebook listings and texted to you in two business days. Pay nothing unless you want it. $149 a month or $1,500 once.')
+    meta.setAttribute('content', 'A free sample homepage for your business, built from your Google and Facebook listings and texted to you in two business days. Pay nothing unless you want it. If you do: $299 when your site goes live, then $79 a month, or $1,500 once. No GST.')
     // Google Ads tag, only on this page and only once an id is set.
     if (ADS_ID && !document.getElementById('ote-gtag')) {
       const tag = document.createElement('script')
