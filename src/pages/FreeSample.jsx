@@ -34,7 +34,7 @@ const PLANS = [
   { key: 'own', name: 'Own it', price: '$1,500 once, then $49 a month', period: 'Month to month for hosting and care, cancel any time', rec: false },
 ]
 const ROWS = [
-  ['How it adds up', '$299 + 12 × $79 = $1,247 in the first year', '$1,500 + 12 × $49 = $2,088 in the first year'],
+  ['How it adds up', 'Minimum $378 ($299 + the first $79). A full year: $299 + 12 × $79 = $1,247', '$1,500 + 12 × $49 = $2,088 in the first year'],
   ['Your site', 'Up to 5 pages, built for phones first', 'Up to 5 pages, built for phones first'],
   ['Tap to call and a quote form', 'Included', 'Included'],
   ['Your Google rating on the site', 'Included', 'Included'],
