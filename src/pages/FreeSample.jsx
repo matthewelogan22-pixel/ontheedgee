@@ -206,7 +206,7 @@ function Contact() {
   useEffect(() => {
     const p = new URLSearchParams(window.location.search)
     setSource(
-      ['utm_source', 'utm_campaign', 'utm_term', 'gclid']
+      ['ref', 'utm_source', 'utm_campaign', 'utm_term', 'gclid']
         .map((k) => p.get(k) && `${k}=${p.get(k)}`)
         .filter(Boolean)
         .join('&')
