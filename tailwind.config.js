@@ -4,19 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#4F46E5',
-        'primary-dark': '#4338CA',
-        'primary-light': '#6366F1',
-        accent: '#14B8A6',
-        'accent-dark': '#0F766E',
+        primary: '#2563EB',
+        'primary-dark': '#1D4ED8',
+        'primary-light': '#3B82F6',
+        accent: '#0EA5E9',
+        'accent-dark': '#0369A1',
         warm: '#E8703F',
         'warm-dark': '#C85A2D',
-        background: '#F5F5F7',
+        background: '#F7F9FD',
         surface: '#FFFFFF',
         ink: '#1C1D22',
         muted: '#68707D',  // 4.59:1 on #f5f5f7 (was #6B7280, 4.44:1)
         divider: '#E2E4E8',
-        deep: '#121316',
+        deep: '#0A1F5C',
       },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],

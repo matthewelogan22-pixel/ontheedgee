@@ -2,17 +2,17 @@
    and type set on /free-sample (Red Hat Display / Red Hat Text; paper, night, cornflower). Scoped to .hm. */
 
 .hm {
-  --bg: #f6f7f9;
-  --surface: #e9edf3;
-  --ink: #0a0d14;
-  --muted: #4a5361;
-  --accent: #5a9bfc;
-  --accent-soft: #d9e7ff;
-  --accent-ink: #0a0d14;
-  --night: #0a0d14;
-  --night-surface: #131824;
-  --night-ink: #e9edf3;
-  --night-muted: #a7afbc;
+  --bg: #ffffff;
+  --surface: #eef4ff;
+  --ink: #0b1220;
+  --muted: #4b5a75;
+  --accent: #2563eb;
+  --accent-soft: #dbe7ff;
+  --accent-ink: #ffffff;
+  --night: #0a1f5c;
+  --night-surface: #15307a;
+  --night-ink: #ffffff;
+  --night-muted: #c3d2f5;
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
@@ -48,15 +48,15 @@
 .hm-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 56px; padding: 16px 28px; white-space: nowrap;
-  background: var(--ink); color: var(--bg);
+  background: var(--accent); color: var(--accent-ink);
   font-family: var(--text); font-weight: 500; font-size: var(--step-body); line-height: 1.2;
-  text-decoration: none; border: 0; border-radius: 0; cursor: pointer;
+  text-decoration: none; border: 0; border-radius: 12px; cursor: pointer;
   transition: transform 180ms var(--ease-out), background-color 180ms ease, color 180ms ease;
 }
-.hm-btn:hover { background: var(--accent); color: var(--accent-ink); }
+.hm-btn:hover { background: var(--night); color: var(--night-ink); }
 .hm-btn:active { transform: scale(0.97); }
 .hm-btn--accent { background: var(--accent); color: var(--accent-ink); }
-.hm-btn--accent:hover { background: var(--ink); color: var(--bg); }
+.hm-btn--accent:hover { background: var(--night); color: var(--night-ink); }
 
 /* ---------- hero: the name split to corners, panels pass between ---------- */
 .hm-story { position: relative; }
@@ -79,7 +79,7 @@
 .hm-pin nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hm-panel { min-height: 100svh; position: relative; }
 .hm-panel--paper { background: var(--bg); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
-.hm-panel--paper .stage { grid-column: 3 / 9; padding-top: 44svh; padding-bottom: calc(var(--word) + 60px); }
+.hm-panel--paper .stage { grid-column: 5 / 10; padding-top: 44svh; padding-bottom: calc(var(--word) + 60px); }
 .hm-panel--paper .stage p { font-size: 20px; line-height: 1.4; max-width: 34ch; }
 .hm-panel--paper .stage .hm-btn { margin-top: 24px; }
 .hm-panel--paper figure { grid-column: 10 / 13; margin: 0; height: 100svh; position: relative; overflow: hidden; }
@@ -90,9 +90,9 @@
 .hm-panel--night .statement { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; font-weight: 500; max-width: 26ch; }
 .hm-panel--night .statement a { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 .hm-samples { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
-.hm-samples a { display: block; background: var(--night-surface); padding: 8px; transition: transform 200ms var(--ease-out); }
+.hm-samples a { display: block; background: var(--night-surface); padding: 8px; border-radius: 14px; text-decoration: none; transition: transform 200ms var(--ease-out); }
 .hm-samples a:hover { transform: translateY(-6px); }
-.hm-samples img { width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+.hm-samples img { width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 8px; }
 .hm-samples span { display: block; margin-top: 8px; font-size: var(--step-small); color: var(--night-muted); }
 @media (max-width: 1100px) { .hm-samples { grid-template-columns: repeat(4, 1fr); } .hm-samples a:nth-child(n + 5) { display: none; } }
 @media (max-width: 1000px) {
@@ -120,9 +120,10 @@
   font-family: var(--display); font-weight: 900; font-size: clamp(44px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.035em;
   color: var(--muted); transition: color 160ms ease;
 }
-.hm-work .names a.active, .hm-work .names a:hover, .hm-work .names a:focus-visible { color: var(--ink); }
+.hm-work .names a { color: #b9c4d8; }
+.hm-work .names a.active, .hm-work .names a:hover, .hm-work .names a:focus-visible { color: var(--accent); }
 .hm-work .side { grid-column: 9 / 13; position: sticky; top: 15vh; }
-.hm-work .frame { position: relative; aspect-ratio: 4 / 5; width: 100%; background: var(--surface); overflow: hidden; }
+.hm-work .frame { position: relative; aspect-ratio: 4 / 5; width: 100%; background: var(--surface); overflow: hidden; border-radius: 16px; }
 .hm-work .cap { margin-top: 12px; font-size: var(--step-small); color: var(--muted); }
 .hm-work .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 200ms ease; }
 .hm-work .frame img.show { opacity: 1; }
@@ -142,7 +143,7 @@
 .hm-proof h2 { font-size: var(--step-head); margin-bottom: 64px; }
 .hm-mod { display: grid; grid-template-columns: 360px 250px; gap: 20px; align-items: start; max-width: 640px; }
 .hm-mod + .hm-mod { margin-top: 108px; }
-.hm-mod .panel { background: var(--surface); overflow: hidden; }
+.hm-mod .panel { background: var(--surface); overflow: hidden; border-radius: 12px; }
 .hm-mod .panel img { width: 390px; max-width: none; height: auto; }
 .hm-mod h3 { font-family: var(--text); font-weight: 500; font-size: 18px; line-height: 1.3; letter-spacing: 0; }
 .hm-mod p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--muted); }
@@ -160,10 +161,10 @@
 .hm-how p { font-size: 18px; line-height: 1.6; color: var(--muted); }
 .hm-how p b { color: var(--ink); font-weight: 500; }
 .hm-how .ev { margin-top: 20px; margin-bottom: 72px; }
-.hm-how .ev img { width: 100%; height: auto; }
+.hm-how .ev img { width: 100%; height: auto; border-radius: 10px; }
 .hm-how .ev.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .hm-how .ev.row img { height: 96px; object-fit: cover; object-position: 50% 14%; }
-.hm-how .bubble { background: var(--accent-soft); padding: 16px 20px; font-size: 17px; line-height: 1.45; }
+.hm-how .bubble { background: var(--accent-soft); border-radius: 16px 16px 16px 4px; padding: 16px 20px; font-size: 17px; line-height: 1.45; }
 .hm-how .bubble b { display: block; font-weight: 500; margin-bottom: 4px; }
 @media (max-width: 1000px) { .hm-how .col { margin-left: 0; } }
 @media (max-width: 760px) {
@@ -183,12 +184,13 @@
   transition: color 160ms ease;
 }
 .hm-price .plans button::before { content: ''; width: 0.3em; height: 0.3em; background: var(--accent); flex: 0 0 auto; opacity: 0; transition: opacity 160ms ease; }
+.hm-price .plans button { color: #b9c4d8; }
 .hm-price .plans button[aria-pressed="true"] { color: var(--ink); }
 .hm-price .plans button[aria-pressed="true"]::before { opacity: 1; }
 .hm-price .plans button:hover { color: var(--ink); }
 .hm-price .stage { grid-column: 8 / 13; min-height: 420px; }
 .hm-price .fig { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.hm-price .fig .n { font-family: var(--display); font-weight: 900; font-size: clamp(56px, 9vw, 150px); line-height: 0.9; letter-spacing: -0.05em; }
+.hm-price .fig .n { color: var(--accent); font-family: var(--display); font-weight: 900; font-size: clamp(56px, 9vw, 150px); line-height: 0.9; letter-spacing: -0.05em; }
 .hm-price .fig .per { font-size: 18px; line-height: 1.3; max-width: 22ch; }
 .hm-price .stage p.inc { margin-top: 28px; font-size: 18px; line-height: 1.5; max-width: 44ch; }
 .hm-price .stage .hm-btn { margin-top: 28px; }
@@ -204,7 +206,7 @@
   .hm-acc summary::-webkit-details-marker { display: none; }
   .hm-acc details[open] summary { color: var(--ink); }
   .hm-acc .body { padding: 8px 0 64px; }
-  .hm-acc .n { font-family: var(--display); font-weight: 900; font-size: 20vw; line-height: 0.9; letter-spacing: -0.05em; }
+  .hm-acc .n { color: var(--accent); font-family: var(--display); font-weight: 900; font-size: 20vw; line-height: 0.9; letter-spacing: -0.05em; }
   .hm-acc .per { margin-top: 8px; font-size: 17px; }
   .hm-acc .inc { margin-top: 16px; font-size: 17px; line-height: 1.5; }
   .hm-acc .hm-btn { width: 100%; margin-top: 20px; }
@@ -221,7 +223,7 @@
 .hm-about .text p + p { margin-top: 1.2em; }
 .hm-about .text b { color: var(--ink); font-weight: 500; }
 .hm-about .text a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.hm-about .text img { float: left; width: 3.6em; height: 3.6em; object-fit: cover; margin: 0.15em 0.5em 0.2em 0; }
+.hm-about .text img { float: left; width: 3.6em; height: 3.6em; object-fit: cover; margin: 0.15em 0.5em 0.2em 0; border-radius: 12px; }
 @media (max-width: 760px) {
   .hm-about { padding-top: 72px; padding-bottom: 72px; }
   .hm-about .cols { display: block; }
@@ -240,7 +242,7 @@
 .hm-faq summary::-webkit-details-marker { display: none; }
 .hm-faq summary::after { content: ''; flex: 0 0 auto; width: 12px; height: 12px; margin-right: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 220ms var(--ease-out); }
 .hm-faq details[open] summary::after { transform: rotate(225deg); }
-.hm-faq details[open] { background: var(--surface); padding: 24px; margin: 0 -24px; }
+.hm-faq details[open] { background: var(--surface); padding: 24px; margin: 0 -24px; border-radius: 14px; }
 .hm-faq details[open] + details { margin-top: 36px; }
 .hm-faq .a { margin-top: 16px; font-size: var(--step-body); line-height: 1.5; max-width: 48ch; }
 @media (max-width: 760px) {
@@ -256,7 +258,7 @@
 .hm-contact { margin-top: var(--gap); min-height: 100svh; background: var(--accent); color: var(--accent-ink); position: relative; padding: 32px var(--m); display: flex; flex-direction: column; }
 .hm-contact .ask { font-size: 22px; line-height: 1.3; max-width: 30ch; font-weight: 500; }
 .hm-contact .mail { margin-top: auto; margin-bottom: 12vh; display: block; text-decoration: none; font-family: var(--display); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; font-size: clamp(40px, 7.9vw, 150px); word-break: break-all; }
-.hm-contact .mail:hover { color: var(--bg); }
+.hm-contact .mail:hover { color: var(--accent-soft); }
 .hm-contact .corners { display: flex; justify-content: space-between; gap: 24px; font-size: 14px; }
 .hm-contact .corners div { display: flex; flex-direction: column; gap: 6px; }
 .hm-contact .corners a { text-decoration: underline; text-underline-offset: 3px; }
@@ -295,3 +297,27 @@
 @keyframes hm-word-in { from { opacity: 0; transform: translateY(0.3em); } to { opacity: 1; transform: none; } }
 @keyframes hm-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes hm-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* ---------- 21 Nov 2026: white and blue theme, logo 1 (the name with a blue line running off the edge) ---------- */
+.hm-pin .w2::after { content: ''; position: absolute; left: 0.04em; right: -28px; bottom: -0.16em; height: 0.085em; background: var(--accent); transition: background-color 200ms ease; }
+.hm-pin .w2.on-dark::after { background: #7fb0ff; }
+.hm-pin .w2.on-photo::after { background: #7fb0ff; }
+.hm-pin .w2 { bottom: 44px; }
+.hm-pin nav a { padding: 2px 0; }
+.hm-pin nav a:last-child { color: var(--accent); font-weight: 500; }
+.hm-panel--paper .stage p { color: var(--ink); }
+.hm-panel--night .statement a { text-decoration-color: #7fb0ff; }
+.hm-samples span { color: var(--night-ink); font-weight: 500; }
+.hm-footer .mark { position: relative; padding-bottom: 18px; }
+.hm-footer .mark svg { border-bottom: 10px solid #7fb0ff; padding-bottom: 14px; }
+.hm ::selection { background: var(--accent); color: #fff; }
+@media (max-width: 1000px) {
+  .hm-pin .w2 { bottom: 30px; }
+  .hm-pin .w2::after { right: -16px; }
+  /* the pinned "On The" sits on a solid chip so text never runs underneath it */
+  .hm-pin .w1 { background: var(--bg); box-shadow: 0 0 0 10px var(--bg); }
+  .hm-pin .w1.on-dark { background: var(--night); box-shadow: 0 0 0 10px var(--night); }
+  .hm-pin .w1.on-photo { background: transparent; box-shadow: none; }
+  .hm-pin nav a:last-child { background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 999px; }
+  .hm-work .phone-list img { border-radius: 12px; }
+}

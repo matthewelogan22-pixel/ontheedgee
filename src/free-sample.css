@@ -2,17 +2,17 @@
    Tokens are scoped to .fs so the old theme on the rest of the site is untouched. */
 
 .fs {
-  --bg: #f6f7f9;
-  --surface: #e9edf3;
-  --ink: #0a0d14;
-  --muted: #4a5361;
-  --accent: #5a9bfc;
-  --accent-soft: #d9e7ff;
-  --accent-ink: #0a0d14;
-  --night: #0a0d14;
-  --night-surface: #131824;
-  --night-ink: #e9edf3;
-  --night-muted: #a7afbc;
+  --bg: #ffffff;
+  --surface: #eef4ff;
+  --ink: #0b1220;
+  --muted: #4b5a75;
+  --accent: #2563eb;
+  --accent-soft: #dbe7ff;
+  --accent-ink: #ffffff;
+  --night: #0a1f5c;
+  --night-surface: #15307a;
+  --night-ink: #ffffff;
+  --night-muted: #c3d2f5;
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
@@ -48,15 +48,15 @@
 .fs-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 56px; padding: 16px 28px;
-  background: var(--ink); color: var(--bg);
+  background: var(--accent); color: var(--accent-ink);
   font-family: var(--text); font-weight: 500; font-size: var(--step-body); line-height: 1.2;
-  text-decoration: none; border: 0; border-radius: 0; cursor: pointer; white-space: nowrap;
+  text-decoration: none; border: 0; border-radius: 12px; cursor: pointer; white-space: nowrap;
   transition: transform 180ms var(--ease-out), background-color 180ms ease, color 180ms ease;
 }
-.fs-btn:hover { background: var(--accent); color: var(--accent-ink); }
+.fs-btn:hover { background: var(--night); color: var(--night-ink); }
 .fs-btn:active { transform: scale(0.97); }
 .fs-btn--accent { background: var(--accent); color: var(--accent-ink); }
-.fs-btn--accent:hover { background: var(--ink); color: var(--bg); }
+.fs-btn--accent:hover { background: var(--night); color: var(--night-ink); }
 
 /* ---------- hero ---------- */
 .fs-hero {
@@ -337,3 +337,6 @@
 @keyframes fs-line-up { to { transform: none; } }
 @keyframes fs-fade-up { to { opacity: 1; transform: none; } }
 @keyframes fs-drift { from { transform: scale(1) translateY(0); } to { transform: scale(1.07) translateY(-2.5%); } }
+
+/* 21 Nov 2026: white and blue theme */
+.fs ::selection { background: var(--accent); color: #fff; }

@@ -124,7 +124,7 @@ function Story() {
 
       <section className="hm-panel hm-panel--paper" data-ink="light">
         <div className="stage">
-          <p>Websites and Google profiles for tradies and small businesses, built by one person on the Gold Coast. You see yours before you pay.</p>
+          <p>Websites and Google profiles for tradies and small businesses, Australia wide. Built by one person on the Gold Coast. You see yours before you pay.</p>
           <Link className="hm-btn" to="/free-sample">Get a free sample homepage</Link>
         </div>
         <figure data-ink="photo">

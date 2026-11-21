@@ -13,13 +13,13 @@
     overflow-x: hidden;
   }
   ::selection {
-    background-color: #4F46E5;
-    color: #EEF2FF;
+    background-color: #2563EB;
+    color: #EFF6FF;
   }
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: #F5F5F7; }
   ::-webkit-scrollbar-thumb { background: #E2E4E8; border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: #4F46E5; }
+  ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
 }
 
 @layer components {
@@ -57,7 +57,7 @@
   .lift-on-hover:hover { transform: translateY(-2px); }
 
   .gradient-text {
-    background: linear-gradient(135deg, #4F46E5 0%, #6366F1 50%, #14B8A6 100%);
+    background: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #0EA5E9 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
