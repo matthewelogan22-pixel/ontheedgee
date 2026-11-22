@@ -63,7 +63,7 @@
 /* header */
 .hm-head { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--line); }
 .hm-head .bar { display: flex; align-items: center; gap: 22px; min-height: 68px; }
-.hm-head nav { display: flex; gap: 26px; margin-left: 18px; margin-right: auto; font-size: 16px; font-weight: 500; }
+.hm-head nav { display: flex; gap: 22px; margin-left: 18px; margin-right: auto; font-size: 16px; font-weight: 500; }
 .hm-head nav a { text-decoration: none; padding: 8px 0; }
 .hm-head nav a:hover { color: var(--accent); }
 .hm-head .tel { font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -209,6 +209,27 @@
 .hm-band p { color: #dbe7ff; }
 .hm-band p.small { margin-top: 14px; font-size: 15px; color: #c3d2f5; }
 @media (max-width: 900px) { .hm-band .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+/* ads */
+.hm-ads .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; align-items: end; }
+.hm-ads .eg { display: grid; grid-template-columns: 0.72fr 1fr 1fr; gap: 10px; align-items: end; }
+.hm-ads .eg img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.hm-ads .cap { margin-top: 10px; text-align: right; font-size: 14.5px; color: var(--muted); }
+.hm-ads .rows { margin-top: 36px; border-top: 1px solid var(--line); }
+.hm-ads .row { display: grid; grid-template-columns: 200px 170px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.hm-ads .row h3 { font-size: 23px; font-weight: 900; letter-spacing: -0.02em; }
+.hm-ads .price { font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; }
+.hm-ads .text { color: var(--muted); font-size: 16.5px; }
+.hm-ads .link { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.hm-ads .rules { margin-top: 28px; display: grid; gap: 8px; font-size: 16px; color: var(--muted); max-width: 78ch; }
+.hm-ads .rules li { padding-left: 22px; position: relative; }
+.hm-ads .rules li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 10px; height: 3px; background: var(--accent); }
+@media (max-width: 1000px) {
+  .hm-ads .head { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hm-ads .cap { text-align: left; }
+  .hm-ads .row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  .hm-ads .row .text, .hm-ads .row .link { grid-column: 1 / -1; white-space: normal; }
+}
 
 /* trades */
 .hm-trades ul { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }

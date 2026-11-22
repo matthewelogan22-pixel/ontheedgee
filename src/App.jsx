@@ -46,9 +46,15 @@ const STEPS = [
 ]
 
 const OTHER_PLANS = [
-  { name: 'Own it', price: '$990 once', after: 'first year of hosting included, then $29 a month', text: 'The same site, yours outright from day one: your domain, your files, your copyright. That is $990 for the whole first year, $257 less than paying monthly. No contract.', cta: 'See a free sample first', href: '/free-sample' },
-  { name: 'Google Profile Fix', price: '$350 once', after: 'set up this week', text: 'Your Google Business Profile claimed and set up properly: categories, services, suburbs, photos, hours, plus a review QR code. Comes off the Get Found setup if you upgrade within 60 days.', cta: 'Text me about my profile', href: smsHref("Hi Matt, I'd like my Google profile set up. My business is ") },
-  { name: 'Quick jobs', price: 'from $49', after: 'fixed price, agreed before I start', text: 'Facebook Page tune-up $149. Website rescue $149 per fix. Review engine $49 a month. Missed-call text-back $149 setup.', cta: 'Text me about a quick job', href: smsHref('Hi Matt, I have a quick job: ') },
+  { name: 'Own it', price: '$999 once', after: 'first year of hosting included, then $29 a month', text: 'The same site, yours outright from day one: your domain, your files, your copyright. That is $999 for the whole first year, $248 less than paying monthly. No contract.', cta: 'See a free sample first', href: '/free-sample' },
+  { name: 'Google Profile Fix', price: '$350 once', after: 'set up this week', text: 'Your Google Business Profile claimed and set up properly: categories, services, suburbs, photos, hours, plus a review QR code. Comes off the Get Found setup if you upgrade within 60 days.', cta: 'Ask about my profile', href: '#contact' },
+  { name: 'Quick jobs', price: 'from $49', after: 'fixed price, agreed before I start', text: 'Facebook Page tune-up $149. Website rescue $149 per fix. Review engine $49 a month. Missed-call text-back $149 setup.', cta: 'Ask about a quick job', href: '#contact' },
+]
+
+const ADS = [
+  { name: 'Ad Pack', price: '$249 once', text: 'Three short videos, three images and the wording for each, made for your business and sized for Facebook and Instagram. You run them yourself. I make the first video free so you can see it before you pay.', cta: 'Ask about an Ad Pack', href: '#contact' },
+  { name: 'Ads Kickstart', price: '$399 once', text: 'The Ad Pack, plus I set up one lead campaign in your own ad account on your own card, check it at day 7 and day 14, then hand it over with notes on what to do next.', cta: 'Ask about Ads Kickstart', href: '#contact' },
+  { name: 'Ads Care', price: '$249 a month', text: 'I look after your Facebook and Instagram ads every week, make two new ads a month and text you one line a month on what they brought in. No lock-in. Suits a budget of $20 a day or more.', cta: 'Ask about Ads Care', href: '#contact' },
 ]
 
 const FAQS = [
@@ -75,6 +81,7 @@ function Header() {
           <a href="#samples" onClick={close}>Samples</a>
           <a href="#how" onClick={close}>How it works</a>
           <a href="#price" onClick={close}>Pricing</a>
+          <a href="#ads" onClick={close}>Ads</a>
           <a href="#work" onClick={close}>Work</a>
           <a href="#faq" onClick={close}>Questions</a>
           <a href="#contact" onClick={close}>Contact</a>
@@ -266,6 +273,42 @@ function Guarantee() {
   )
 }
 
+function Ads() {
+  return (
+    <section className="hm-ads" id="ads">
+      <div className="hm-wrap">
+        <div className="head">
+          <div>
+            <h2>Ads for your business</h2>
+            <p className="intro">A website waits to be found. Ads go and find people. I make short videos and images for Facebook and Instagram, and I can set them up and run them for you.</p>
+          </div>
+          <div className="eg" aria-hidden="true">
+            <img src="/img/ads/ad-video.jpg" width="540" height="960" alt="" loading="lazy" decoding="async" />
+            <img src="/img/ads/ad-offer.png" width="540" height="540" alt="" loading="lazy" decoding="async" />
+            <img src="/img/ads/ad-price.png" width="540" height="540" alt="" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <p className="cap">Above: ads I made for On The Edge.</p>
+        <div className="rows">
+          {ADS.map((a) => (
+            <div className="row" key={a.name}>
+              <h3>{a.name}</h3>
+              <p className="price">{a.price}</p>
+              <p className="text">{a.text}</p>
+              <a className="link" href={a.href}>{a.cta}</a>
+            </div>
+          ))}
+        </div>
+        <ul className="rules">
+          <li>The ad account and the card are yours. You pay Facebook directly for the ad spend, and my fee is separate.</li>
+          <li>I do not promise a number of leads or sales. Nobody honestly can. I promise the work, and you see every ad before it runs.</li>
+          <li>Fixed prices, no GST added.</li>
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 function Trades() {
   return (
     <section className="hm-trades" id="trades">
@@ -415,6 +458,7 @@ export default function App() {
         <How />
         <Pricing />
         <Guarantee />
+        <Ads />
         <Work />
         <Trades />
         <About />
