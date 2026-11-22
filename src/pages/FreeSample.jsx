@@ -31,10 +31,10 @@ const STAGES = [
 
 const PLANS = [
   { key: 'found', name: 'Get Found', price: '$299 at launch, then $79 a month', period: 'The $299 is paid when your site goes live, not upfront. No lock-in: cancel any time on 30 days’ notice, with no exit fee', rec: true },
-  { key: 'own', name: 'Own it', price: '$1,500 once, then $49 a month', period: 'Month to month for hosting and care, cancel any time', rec: false },
+  { key: 'own', name: 'Own it', price: '$990 once, then $29 a month after the first year', period: 'Your first 12 months of hosting and care are included. After that it is month to month, cancel any time', rec: false },
 ]
 const ROWS = [
-  ['How it adds up', 'Minimum $378 ($299 + the first $79). A full year: $299 + 12 × $79 = $1,247', '$1,500 + 12 × $49 = $2,088 in the first year'],
+  ['How it adds up', 'Minimum $378 ($299 + the first $79). A full year: $299 + 12 × $79 = $1,247', '$990 for the whole first year, $257 less than Get Found. From the second year: 12 × $29 = $348 a year'],
   ['Your site', 'Up to 5 pages, built for phones first', 'Up to 5 pages, built for phones first'],
   ['Tap to call and a quote form', 'Included', 'Included'],
   ['Your Google rating on the site', 'Included', 'Included'],
@@ -333,7 +333,7 @@ export default function FreeSample() {
       meta.setAttribute('name', 'description')
       document.head.appendChild(meta)
     }
-    meta.setAttribute('content', 'A free sample homepage for your business, built from your Google and Facebook listings and texted to you in two business days. Pay nothing unless you want it. If you do: $299 when your site goes live, then $79 a month, or $1,500 once. No GST.')
+    meta.setAttribute('content', 'A free sample homepage for your business, built from your Google and Facebook listings and texted to you in two business days. Pay nothing unless you want it. If you do: $299 when your site goes live, then $79 a month, or $990 once. No GST.')
     // Google Ads tag, only on this page and only once an id is set.
     if (ADS_ID && !document.getElementById('ote-gtag')) {
       const tag = document.createElement('script')

@@ -46,7 +46,7 @@ const STEPS = [
 ]
 
 const OTHER_PLANS = [
-  { name: 'Own it', price: '$1,500 once', after: 'then $49 a month for hosting and care', text: 'The same site, yours outright from day one: your domain, your files, your copyright. No contract.', cta: 'See a free sample first', href: '/free-sample' },
+  { name: 'Own it', price: '$990 once', after: 'first year of hosting included, then $29 a month', text: 'The same site, yours outright from day one: your domain, your files, your copyright. That is $990 for the whole first year, $257 less than paying monthly. No contract.', cta: 'See a free sample first', href: '/free-sample' },
   { name: 'Google Profile Fix', price: '$350 once', after: 'set up this week', text: 'Your Google Business Profile claimed and set up properly: categories, services, suburbs, photos, hours, plus a review QR code. Comes off the Get Found setup if you upgrade within 60 days.', cta: 'Text me about my profile', href: smsHref("Hi Matt, I'd like my Google profile set up. My business is ") },
   { name: 'Quick jobs', price: 'from $49', after: 'fixed price, agreed before I start', text: 'Facebook Page tune-up $149. Website rescue $149 per fix. Review engine $49 a month. Missed-call text-back $149 setup.', cta: 'Text me about a quick job', href: smsHref('Hi Matt, I have a quick job: ') },
 ]
