@@ -41,7 +41,7 @@ const ROWS = [
   ['Google Business Profile set up properly', 'Included', '$350 on its own'],
   ['Review link and QR code for after a job', 'Included', 'Not included'],
   ['Hosting, SSL and a domain in your name', 'Included', 'Included'],
-  ['Small changes', 'Within 2 business days, up to 30 minutes a month', 'Within 2 business days, with the $49 care'],
+  ['Small changes', 'Within 2 business days, up to 30 minutes a month', 'Within 2 business days. Included for the first year, then with the $29 a month care'],
   ['A monthly report', 'One line, every month', 'Not included'],
   ['Who owns the site', 'You, after 12 monthly payments. The domain is yours from day one', 'You, from day one'],
   ['No real enquiry in 90 days', 'The monthly stops until one comes', 'There is no monthly to stop'],
@@ -129,6 +129,22 @@ function PhoneDemo() {
         </div>
       </div>
     </div>
+  )
+}
+
+function HeroForm() {
+  const [state, submit] = useForm(FORMSPREE)
+  if (state.succeeded) return <p className="fs-hero-done">Done. I&rsquo;ll text you in business hours.</p>
+  return (
+    <form className="fs-hero-form" onSubmit={submit}>
+      <input type="hidden" name="_subject" value="Free sample request (free-sample page, top)" />
+      <label htmlFor="fs-mobile-top">Your mobile number</label>
+      <div className="row">
+        <input id="fs-mobile-top" name="mobile" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9 +()]{8,20}" placeholder="04xx xxx xxx" />
+        <button type="submit" className="fs-btn" disabled={state.submitting}>Get my free sample</button>
+      </div>
+      <p className="small">I&rsquo;ll text you to ask your trade and suburb. Or text me on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>.</p>
+    </form>
   )
 }
 
@@ -380,7 +396,7 @@ export default function FreeSample() {
         </h1>
         <div className="fs-hero-bottom">
           <p>A free sample homepage of your {trade ? `${trade} ` : ''}business, texted to you in two business days. Pay nothing unless you want it.</p>
-          <a className="fs-btn" href="#sample">Get my free sample</a>
+          <HeroForm />
         </div>
       </header>
 

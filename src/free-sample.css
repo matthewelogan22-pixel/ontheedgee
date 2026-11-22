@@ -340,3 +340,25 @@
 
 /* 21 Nov 2026: white and blue theme */
 .fs ::selection { background: var(--accent); color: #fff; }
+
+/* 23 Nov 2026: number box in the hero, tighter hero, footer email wraps */
+.fs-hero { min-height: 0; padding-bottom: 8px; }
+.fs-h1 { margin-top: clamp(40px, 7vh, 88px); font-size: clamp(88px, 13vw, 200px); }
+.fs-hero-bottom { margin-top: 0; padding-top: clamp(40px, 6vh, 72px); align-items: flex-start; }
+.fs-hero-form { width: min(460px, 100%); flex: none; }
+.fs-hero-form label { display: block; font-size: var(--step-small); font-weight: 700; margin-bottom: 8px; }
+.fs-hero-form .row { display: flex; gap: 10px; }
+.fs-hero-form input { flex: 1; min-width: 0; height: 56px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; }
+.fs-hero-form input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fs-hero-form .small { margin-top: 10px; font-size: var(--step-small); color: var(--muted); }
+.fs-hero-done { width: min(460px, 100%); font-size: var(--step-lead); font-weight: 700; color: var(--accent); }
+.fs-footer .ways a { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .fs-h1 { margin-top: 36px; font-size: 17vw; }
+  .fs-hero-bottom { padding-top: 28px; }
+  .fs-hero-form .row { flex-direction: column; }
+  .fs-hero-form input { flex: none; width: 100%; }
+  .fs-hero-form .fs-btn { width: 100%; }
+  .fs-footer .ways a { font-size: 21px; }
+}
+.fs .fs-phone-sec { padding-top: clamp(64px, 8vw, 120px); }
