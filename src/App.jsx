@@ -19,13 +19,17 @@ const SAMPLES = [
 ]
 
 const WORK = [
-  { key: 'gc-massage', name: 'Natalie Barton Remedial Massage', kind: 'Client site, Burleigh Waters', href: '/clients/gc-massage/' },
-  { key: 'road-master', name: 'Road Master Driving School', kind: 'Preview for a Newcastle school', href: '/preview/road-master-driving-school.html' },
-  { key: 'yarcha', name: 'Yarcha Driving School', kind: 'Preview for a Sydney school', href: '/preview/yarcha-driving-school.html' },
-  { key: 'nowra-scaffolding', name: 'Nowra Scaffolding', kind: 'Concept build, South Nowra', href: '/preview/nowra-scaffolding.html' },
-  { key: 'cool-climate', name: 'Cool Climate Services', kind: 'Concept build, Gladstone', href: '/preview/cool-climate-services.html' },
-  { key: 'genretro', name: 'Gen Retro Games', kind: 'Online store, our own', href: 'https://genretrogames.com' },
+  { key: 'gc-massage', name: 'Natalie Barton Remedial Massage', kind: 'Client site, Burleigh Waters, Gold Coast', text: 'A remedial massage therapist who works from a home studio and travels to clients. The first screen lets you pick studio or your place and see the price straight away, with one button to book and one to call.', href: '/clients/gc-massage/', cta: 'Open the site' },
+  { key: 'genretro', name: 'Gen Retro Games', kind: 'Online store, my own', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
 ]
+
+const WHY = [
+  ['Your prices', 'A new customer wants to know what it costs without scrolling through months of posts.'],
+  ['Your suburbs', 'They want to know you come to them before they bother messaging.'],
+  ['One button', 'They want to call, text or book in one tap, while they are still comparing you with two others.'],
+]
+
+const TRADES = ['Driving schools', 'Mobile mechanics', 'Dog groomers', 'Cleaners', 'Hairdressers and barbers', 'Beauty and nails', 'Concreters', 'Roofers', 'Pest control', 'Removalists', 'Landscapers', 'Electricians', 'Plumbers', 'Carpenters', 'Car detailers', 'Tutors', 'Massage', 'Fencers']
 
 const PROOF = [
   { img: 'call-bar', w: 780, h: 290, alt: 'A red tap-to-call bar showing a phone number, with Text us instead and What is it doing buttons beneath', h3: 'Tap to call from the first screen', p: 'The number is the biggest thing on the page and it dials when tapped. Texting is one tap too. No menus to open, no hunting for a contact page.' },
@@ -208,17 +212,93 @@ function Work() {
     <section className="hm-work" id="work">
       <div className="hm-wrap">
         <h2>Recent work</h2>
-        <div className="grid">
-          {WORK.map((w) => (
-            <a key={w.key} href={w.href} {...ext(w.href)}>
-              <div className="shot"><img src={`/img/work/${w.key}.jpg`} width="780" height="1688" alt={`${w.name} as it looks on a phone`} loading="lazy" decoding="async" /></div>
-              <b>{w.name}</b>
-              <small>{w.kind}</small>
+        <p className="intro">Two live sites you can open and use. The sample sites above show what yours could look like for your trade.</p>
+        {WORK.map((w, i) => (
+          <article className={i % 2 ? 'feat flip' : 'feat'} key={w.key}>
+            <a className="shots" href={w.href} {...ext(w.href)} aria-label={`Open ${w.name}`}>
+              <div className="screen"><div className="dots" aria-hidden="true"><i /><i /><i /></div><img src={`/img/work/${w.key}-desk.jpg`} width="1200" height="750" alt={`${w.name} on a computer`} loading="lazy" decoding="async" /></div>
+              <div className="hm-phone"><img src={`/img/work/${w.key}-phone.jpg`} width="390" height="844" alt={`${w.name} on a phone`} loading="lazy" decoding="async" /></div>
             </a>
-          ))}
+            <div className="about">
+              <small>{w.kind}</small>
+              <h3>{w.name}</h3>
+              <p>{w.text}</p>
+              <a className="link" href={w.href} {...ext(w.href)}>{w.cta}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Why() {
+  return (
+    <section className="hm-why" id="why">
+      <div className="hm-wrap cols">
+        <div className="vid">
+          <video controls preload="none" playsInline poster="/video/see-it-before-you-pay.jpg" src="/video/see-it-before-you-pay.mp4" aria-label="The offer explained in 27 seconds" />
+          <p>The offer in 27 seconds.</p>
+        </div>
+        <div className="text">
+          <h2>A Facebook page is not a website</h2>
+          <p className="intro">A Facebook page is great for regulars. A new customer comparing three businesses is looking for three things, fast.</p>
+          <ul>
+            {WHY.map(([t, d]) => (<li key={t}><h3>{t}</h3><p>{d}</p></li>))}
+          </ul>
         </div>
       </div>
     </section>
+  )
+}
+
+function Guarantee() {
+  return (
+    <section className="hm-band" id="guarantee">
+      <div className="hm-wrap cols">
+        <h2>No enquiry in 90 days? The monthly fee stops.</h2>
+        <div>
+          <p>If your site and Google profile have not brought you a real enquiry within 90 days of going live, the $79 a month pauses until one comes. Your site stays online.</p>
+          <p className="small">A real enquiry is a call of 60 seconds or more, a form or a Google message from a new customer. It is not a promise about Google rankings or a number of jobs.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Trades() {
+  return (
+    <section className="hm-trades" id="trades">
+      <div className="hm-wrap">
+        <h2>Who I build for</h2>
+        <p className="intro">Any business whose customers find it on Google and then call or text. If yours is not here, ask.</p>
+        <ul>{TRADES.map((t) => <li key={t}>{t}</li>)}</ul>
+      </div>
+    </section>
+  )
+}
+
+function Refer() {
+  return (
+    <section className="hm-refer">
+      <div className="row">
+        <div>
+          <h2>Know a business with no website?</h2>
+          <p>Send them my way. If they become a client, I pay you $250 once they have paid, and I tell them about the fee up front.</p>
+        </div>
+        <Link className="hm-btn" to="/refer">How referrals work</Link>
+      </div>
+    </section>
+  )
+}
+
+function MobileBar() {
+  return (
+    <div className="hm-mbar">
+      <Link className="main" to="/free-sample">Free sample</Link>
+      <a href={smsHref(TEXT_BODY)}>Text</a>
+      <a href={`tel:${PHONE}`}>Call</a>
+    </div>
   )
 }
 
@@ -330,15 +410,20 @@ export default function App() {
       <main>
         <Hero />
         <Samples />
+        <Why />
         <Proof />
         <How />
         <Pricing />
+        <Guarantee />
         <Work />
+        <Trades />
         <About />
         <Faq />
+        <Refer />
         <Contact />
       </main>
       <Footer />
+      <MobileBar />
     </div>
   )
 }
