@@ -118,7 +118,7 @@ function Hero() {
         <div className="copy">
           <h1>See your website before you pay.</h1>
           <div className="rule" aria-hidden="true" />
-          <p className="lead">I build your homepage first, free, with your real business details. Like it and it goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.</p>
+          <p className="lead">I build your homepage first, free, within two business days, with your real business details. Like it and it goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.</p>
           <div className="acts">
             <Link className="hm-btn" to="/free-sample">Get my free sample homepage</Link>
             <a className="hm-btn ghost" href={smsHref(TEXT_BODY)}>Text {PHONE_SHOWN}</a>
@@ -444,7 +444,7 @@ function Contact() {
       <div className="hm-wrap">
         <h2>Tell me your trade and your suburb. I will do the rest.</h2>
         <div className="ways">
-          <Link className="way primary" to="/free-sample"><b>Fill in the free sample form</b><span>Two questions. I reply within one business day.</span></Link>
+          <Link className="way primary" to="/free-sample"><b>Fill in the free sample form</b><span>One box: your mobile number. I reply within one business day.</span></Link>
           <a className="way" href={smsHref(TEXT_BODY)}><b>Text {PHONE_SHOWN}</b><span>Opens your messages on a phone.</span></a>
           <a className="way" href={`tel:${PHONE}`}><b>Call {PHONE_SHOWN}</b><span>Weekdays, 9am to 6pm Queensland time.</span></a>
           <a className="way" href={`mailto:${EMAIL}`}><b>Email</b><span>{EMAIL}</span></a>
