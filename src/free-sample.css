@@ -362,3 +362,32 @@
   .fs-footer .ways a { font-size: 21px; }
 }
 .fs .fs-phone-sec { padding-top: clamp(64px, 8vw, 120px); }
+
+/* ---- /free-ad page ---- */
+.fa .fa-strip { margin-top: 48px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 16px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
+.fa .fa-strip figure { margin: 0; scroll-snap-align: start; }
+.fa .fa-strip video { display: block; width: 100%; aspect-ratio: 9 / 16; background: var(--night); }
+.fa .fa-strip figcaption { margin-top: 10px; font-size: var(--step-small); font-weight: 700; }
+.fa .fa-h2 { font-family: var(--display); font-weight: 900; letter-spacing: -0.04em; line-height: 0.96; font-size: clamp(44px, 6vw, 96px); }
+.fa .fa-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.fa .fa-steps li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+.fa .fa-steps .n { font-family: var(--display); font-weight: 900; font-size: 56px; line-height: 0.9; color: var(--accent); }
+.fa .fa-steps .t { font-weight: 700; font-size: 20px; line-height: 1.25; }
+.fa .fa-steps .d { margin-top: 8px; font-size: var(--step-body); line-height: 1.5; }
+.fa .fa-rows { margin-top: 48px; border-top: 2px solid var(--ink); }
+.fa .fa-rows .row { display: grid; grid-template-columns: 220px 190px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--ink); }
+.fa .fa-rows h3 { font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: -0.02em; }
+.fa .fa-rows .price { font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: -0.02em; white-space: nowrap; }
+.fa .fa-rows .text { font-size: var(--step-body); line-height: 1.5; }
+.fa .fa-note { margin-top: 20px; font-size: var(--step-small); max-width: 70ch; }
+.fa .fa-form { margin-top: 28px; }
+@media (max-width: 860px) {
+  .fa .fa-strip { grid-auto-columns: 62%; }
+  .fa .fa-steps { grid-template-columns: minmax(0, 1fr); }
+  .fa .fa-rows .row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  .fa .fa-rows .text { grid-column: 1 / -1; }
+}
+.fa .fa-lede { margin-top: 20px; font-size: 20px; line-height: 1.4; max-width: 60ch; }
+.fa .fs-contact .fa-form .fs-btn { background: var(--night); color: var(--night-ink); }
+.fa .fs-contact .fa-form .small, .fa .fs-contact .fa-form .small a, .fa .fs-contact .fa-form label { color: var(--accent-ink); }
+.fa .fs-contact .fa-form .small a { text-decoration: underline; text-underline-offset: 3px; }
