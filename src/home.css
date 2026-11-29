@@ -166,7 +166,7 @@
 .hm-price .row .price { font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: -0.02em; white-space: nowrap; }
 .hm-price .row .price span { display: block; font-family: var(--text); font-weight: 400; font-size: 14.5px; letter-spacing: 0; color: var(--muted); text-align: right; white-space: normal; }
 .hm-price .row > p { margin-top: 10px; color: var(--muted); font-size: 16.5px; }
-.hm-price .link { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.hm-price .link { display: inline-block; margin-top: 2px; padding: 10px 0; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 980px) { .hm-price .cols { grid-template-columns: 1fr; } .hm-price .row .price span { text-align: left; } }
 
 /* work: two real sites, shown big */
@@ -186,7 +186,7 @@
 .hm-work .about small { display: block; font-size: 15px; font-weight: 700; color: var(--accent); }
 .hm-work .about h3 { margin-top: 8px; font-size: clamp(26px, 2.6vw, 36px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
 .hm-work .about p { margin-top: 14px; color: var(--muted); max-width: 46ch; }
-.hm-work .link { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.hm-work .link { display: inline-block; margin-top: 6px; padding: 10px 0; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) {
   .hm-work .feat { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
   .hm-work .feat.flip .shots { order: 0; padding: 0 28px 28px 0; }
@@ -243,7 +243,7 @@
 .hm-ads .row h3 { font-size: 23px; font-weight: 900; letter-spacing: -0.02em; }
 .hm-ads .price { font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; }
 .hm-ads .text { color: var(--muted); font-size: 16.5px; }
-.hm-ads .link { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.hm-ads .link { padding: 10px 0; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .hm-ads .rules { margin-top: 28px; display: grid; gap: 8px; font-size: 16px; color: var(--muted); max-width: 78ch; }
 .hm-ads .rules li { padding-left: 22px; position: relative; }
 .hm-ads .rules li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 10px; height: 3px; background: var(--accent); }
