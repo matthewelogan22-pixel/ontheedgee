@@ -51,6 +51,15 @@ const OTHER_PLANS = [
   { name: 'Quick jobs', price: 'from $49', after: 'fixed price, agreed before I start', text: 'Facebook Page tune-up $149. Website rescue $149 per fix. Review engine $49 a month. Missed-call text-back $149 setup.', cta: 'Ask about a quick job', href: '#contact' },
 ]
 
+const SAMPLE_ADS = [
+  { id: 'mechanic', label: 'Mobile mechanic' },
+  { id: 'groomer', label: 'Dog groomer' },
+  { id: 'concreter', label: 'Concreter' },
+  { id: 'cleaner', label: 'End of lease cleaner' },
+  { id: 'driving', label: 'Driving school' },
+  { id: 'pest', label: 'Pest control' },
+]
+
 const ADS = [
   { name: 'Ad Pack', price: '$249 once', text: 'Three short videos, three images and the wording for each, made for your business and sized for Facebook and Instagram. You run them yourself. I make the first video free so you can see it before you pay.', cta: 'Ask about an Ad Pack', href: '#contact' },
   { name: 'Ads Kickstart', price: '$399 once', text: 'The Ad Pack, plus I set up one lead campaign in your own ad account on your own card, check it at day 7 and day 14, then hand it over with notes on what to do next.', cta: 'Ask about Ads Kickstart', href: '#contact' },
@@ -289,6 +298,18 @@ function Ads() {
           </div>
         </div>
         <p className="cap">Above: ads I made for On The Edge.</p>
+        <div className="samples">
+          <h3>Sample ads, by trade</h3>
+          <p className="note">Each one is a sample for a made-up business, about 25 seconds, with sound. Yours uses your name, your prices and your own photos or clips.</p>
+          <div className="strip">
+            {SAMPLE_ADS.map((v) => (
+              <figure key={v.id}>
+                <video controls preload="none" playsInline poster={`/social/sample-ad-${v.id}.jpg`} src={`/social/sample-ad-${v.id}.mp4`} aria-label={`Sample ad for a made-up ${v.label.toLowerCase()}`} />
+                <figcaption>{v.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
         <div className="rows">
           {ADS.map((a) => (
             <div className="row" key={a.name}>
