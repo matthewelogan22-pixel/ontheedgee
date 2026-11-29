@@ -60,6 +60,13 @@ const SAMPLE_ADS = [
   { id: 'pest', label: 'Pest control' },
 ]
 
+const SHORTS = [
+  { src: '/video/what-we-do.mp4', poster: '/video/what-we-do.jpg', label: 'What I do', secs: 30 },
+  { src: '/social/video-12-how-it-works.mp4', poster: '/video/how-it-works.jpg', label: 'How it works', secs: 26 },
+  { src: '/video/what-it-costs.mp4', poster: '/video/what-it-costs.jpg', label: 'What it costs', secs: 28 },
+  { src: '/social/video-10-now-doing-ads.mp4', poster: '/video/now-doing-ads.jpg', label: 'Ads as well', secs: 22 },
+]
+
 const ADS = [
   { name: 'Ad Pack', price: '$249 once', text: 'Three short videos, three images and the wording for each, made for your business and sized for Facebook and Instagram. You run them yourself. I make the first video free so you can see it before you pay.', cta: 'Ask about an Ad Pack', href: '#contact' },
   { name: 'Ads Kickstart', price: '$399 once', text: 'The Ad Pack, plus I set up one lead campaign in your own ad account on your own card, check it at day 7 and day 14, then hand it over with notes on what to do next.', cta: 'Ask about Ads Kickstart', href: '#contact' },
@@ -126,6 +133,25 @@ function Hero() {
           <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-phones.jpg" width="888" height="688">
             <source src="/video/hero-phones.mp4" type="video/mp4" />
           </video>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Shorts() {
+  return (
+    <section className="hm-shorts" id="watch">
+      <div className="hm-wrap">
+        <h2>The short version</h2>
+        <p className="intro">Four videos, each under 30 seconds. Tap one and turn the sound on.</p>
+        <div className="strip">
+          {SHORTS.map((v) => (
+            <figure key={v.src}>
+              <video controls preload="none" playsInline poster={v.poster} src={v.src} aria-label={`${v.label}, a ${v.secs} second video with a voice-over`} />
+              <figcaption>{v.label}<span>{v.secs} seconds</span></figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -475,6 +501,7 @@ export default function App() {
       <main>
         <Hero />
         <Samples />
+        <Shorts />
         <Why />
         <Proof />
         <How />
