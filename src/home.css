@@ -116,7 +116,7 @@
 /* samples */
 .hm .hm-samples { background: var(--navy); color: #fff; }
 .hm-samples .intro { color: #c3d2f5; }
-.hm-samples .strip { margin-top: 44px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+.hm-samples .strip { margin-top: 44px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
 .hm-samples .strip a { text-decoration: none; display: block; transition: transform 180ms ease; }
 .hm-samples .strip a:hover { transform: translateY(-6px); }
 .hm-samples .hm-phone { border-color: #000a2a; background: #000a2a; border-width: 4px; border-radius: 18px; }

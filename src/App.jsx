@@ -9,6 +9,7 @@ const TEXT_BODY = "Hi Matt, I'd like a free sample homepage. My business is "
 const smsHref = (body) => `sms:${PHONE}?&body=${encodeURIComponent(body)}`
 
 const SAMPLES = [
+  { slug: 'pool-care', trade: 'Pool care', href: '/preview/showcase-pool-care.html' },
   { slug: 'driving-school', trade: 'Driving school' },
   { slug: 'mobile-mechanic', trade: 'Mechanic' },
   { slug: 'dog-groomer', trade: 'Dog groomer' },
@@ -162,11 +163,11 @@ function Samples() {
   return (
     <section className="hm-samples" id="samples">
       <div className="hm-wrap">
-        <h2>Seven trades, seven sample sites</h2>
+        <h2>Eight trades, eight sample sites</h2>
         <p className="intro">Each one is a made-up business built to show the idea. Tap one to open it. Yours would carry your name, your suburbs and your prices.</p>
         <div className="strip">
           {SAMPLES.map((s) => (
-            <a key={s.slug} href={`/preview/sample-${s.slug}.html`}>
+            <a key={s.slug} href={s.href || `/preview/sample-${s.slug}.html`}>
               <div className="hm-phone"><img src={`/img/samples/${s.slug}.jpg`} width="390" height="844" alt={`Sample homepage for a ${s.trade.toLowerCase()}`} loading="lazy" decoding="async" /></div>
               <span>{s.trade}</span>
             </a>
