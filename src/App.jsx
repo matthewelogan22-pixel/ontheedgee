@@ -121,10 +121,11 @@ function Hero() {
             <li>ABN 30 257 537 267</li>
           </ul>
         </div>
-        <div className="phones" aria-hidden="true">
-          {['mobile-mechanic', 'driving-school', 'dog-groomer'].map((s) => (
-            <div className="hm-phone" key={s}><img src={`/img/samples/${s}.jpg`} width="390" height="844" alt="" /></div>
-          ))}
+        <div className="phones3d" aria-hidden="true">
+          <img className="still" src="/video/hero-phones.jpg" width="888" height="688" alt="" />
+          <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-phones.jpg" width="888" height="688">
+            <source src="/video/hero-phones.mp4" type="video/mp4" />
+          </video>
         </div>
       </div>
     </section>

@@ -91,6 +91,12 @@
 .hm-hero .facts { margin-top: 30px; display: grid; gap: 8px; font-size: 16px; color: var(--muted); }
 .hm-hero .facts li { padding-left: 22px; position: relative; }
 .hm-hero .facts li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 10px; height: 3px; background: var(--accent); }
+.hm-hero .phones3d { position: relative; margin: 0 -4% 0 -6%; }
+.hm-hero .phones3d video, .hm-hero .phones3d .still { display: block; width: 100%; height: auto; aspect-ratio: 888 / 688; filter: brightness(1.02); }
+@media (max-width: 980px) { .hm-hero .phones3d { margin: 0; } }
+.hm-hero .phones3d .still { display: none; }
+@media (min-width: 981px) { .hm-hero .rule { margin-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .hm-hero .phones3d video { display: none; } .hm-hero .phones3d .still { display: block; } }
 .hm-hero .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; position: relative; z-index: 1; }
 .hm-hero .phones .hm-phone:nth-child(1) { margin-top: 56px; }
 .hm-hero .phones .hm-phone:nth-child(3) { margin-top: 96px; }
