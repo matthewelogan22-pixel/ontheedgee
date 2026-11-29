@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useForm } from '@formspree/react'
 import './home.css'
 
 const PHONE = '+61468825328'
@@ -111,6 +112,22 @@ function Header() {
   )
 }
 
+function HeroForm() {
+  const [state, submit] = useForm('mgogwzrb')
+  if (state.succeeded) return <p className="hform-done" role="status">Done. I&rsquo;ll text you in business hours to ask your trade and suburb.</p>
+  return (
+    <form className="hform" onSubmit={submit}>
+      <input type="hidden" name="_subject" value="Free sample request (homepage, top)" />
+      <label htmlFor="hm-mobile">Your mobile number</label>
+      <div className="row">
+        <input id="hm-mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9 +()]{8,20}" placeholder="04xx xxx xxx" />
+        <button type="submit" className="hm-btn" disabled={state.submitting}>Get my free sample</button>
+      </div>
+      <p className="small">One box. I&rsquo;ll text you to ask your trade and suburb. Or text me on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>, or <Link to="/free-sample">see how it works</Link>.</p>
+    </form>
+  )
+}
+
 function Hero() {
   return (
     <section className="hm-hero" id="top">
@@ -119,10 +136,7 @@ function Hero() {
           <h1>See your website before you pay.</h1>
           <div className="rule" aria-hidden="true" />
           <p className="lead">I build your homepage first, free, within two business days, with your real business details. Like it and it goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.</p>
-          <div className="acts">
-            <Link className="hm-btn" to="/free-sample">Get my free sample homepage</Link>
-            <a className="hm-btn ghost" href={smsHref(TEXT_BODY)}>Text {PHONE_SHOWN}</a>
-          </div>
+          <HeroForm />
           <ul className="facts">
             <li>Websites for small businesses, Australia wide</li>
             <li>One person on the Gold Coast, so you deal with me</li>
@@ -233,7 +247,7 @@ function Pricing() {
               <li>Cancel any time on 30 days' notice, with no exit fee</li>
             </ul>
             <Link className="hm-btn light" to="/free-sample">See a free sample first</Link>
-            <p className="note">The $79 is fixed for the first 12 months. After 12 monthly payments the files and copyright are yours.</p>
+            <p className="note">The domain is in your name from day one. The $79 is fixed for the first 12 months. After 12 monthly payments the files and copyright are yours. Leave earlier and you keep the domain, and taking the files with you never costs more than $948.</p>
           </div>
           <div className="others">
             {OTHER_PLANS.map((p) => (

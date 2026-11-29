@@ -88,6 +88,16 @@
 .hm-hero .rule { height: 10px; background: var(--accent); margin: 28px -100vw 28px 0; }
 .hm-hero .lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--muted); max-width: 46ch; }
 .hm-hero .acts { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+.hm-hero .hform { margin-top: 30px; max-width: 540px; }
+.hm-hero .hform label { display: block; font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
+.hm-hero .hform .row { display: flex; gap: 10px; }
+.hm-hero .hform input { flex: 1; min-width: 0; height: 58px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; }
+.hm-hero .hform input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hm-hero .hform .hm-btn { border: 0; cursor: pointer; white-space: nowrap; font-family: inherit; font-weight: 700; }
+.hm-hero .hform .small { margin-top: 10px; font-size: 15.5px; color: var(--muted); }
+.hm-hero .hform .small a { color: var(--ink); font-weight: 700; }
+.hm-hero .hform-done { margin-top: 30px; padding: 18px 20px; border-radius: 12px; background: var(--accent-soft); font-weight: 700; max-width: 540px; }
+@media (max-width: 620px) { .hm-hero .hform .row { flex-direction: column; } .hm-hero .hform input { flex: none; width: 100%; } .hm-hero .hform .hm-btn { width: 100%; } }
 .hm-hero .facts { margin-top: 30px; display: grid; gap: 8px; font-size: 16px; color: var(--muted); }
 .hm-hero .facts li { padding-left: 22px; position: relative; }
 .hm-hero .facts li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 10px; height: 3px; background: var(--accent); }
