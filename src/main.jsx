@@ -8,6 +8,7 @@ import NotFound from './pages/NotFound.jsx'
 import Refer from './pages/Refer.jsx'
 import FreeSample from './pages/FreeSample.jsx'
 import FreeAd from './pages/FreeAd.jsx'
+import ReviewCard from './pages/ReviewCard.jsx'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
@@ -20,6 +21,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/refer" element={<Refer />} />
         <Route path="/free-sample" element={<FreeSample />} />
         <Route path="/free-ad" element={<FreeAd />} />
+        <Route path="/review-card" element={<ReviewCard />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

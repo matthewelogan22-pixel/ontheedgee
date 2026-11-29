@@ -391,3 +391,30 @@
 .fa .fs-contact .fa-form .fs-btn { background: var(--night); color: var(--night-ink); }
 .fa .fs-contact .fa-form .small, .fa .fs-contact .fa-form .small a, .fa .fs-contact .fa-form label { color: var(--accent-ink); }
 .fa .fs-contact .fa-form .small a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- /review-card page ---- */
+.rc .rc-head { padding-top: 22px; }
+.rc .rc-h1 { margin-top: 56px; font-family: var(--display); font-weight: 900; letter-spacing: -0.04em; line-height: 0.96; font-size: clamp(44px, 7vw, 104px); max-width: 14ch; }
+.rc .rc-lede { margin-top: 24px; font-size: 20px; line-height: 1.4; max-width: 58ch; }
+.rc .rc-tool { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; align-items: start; }
+.rc .rc-form { display: grid; gap: 22px; }
+.rc .f label, .rc .lab { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.rc .f input { width: 100%; height: 56px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-size: 17px; }
+.rc .f input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rc .help { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 56ch; }
+.rc .help a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.rc .err { margin-top: 8px; font-size: 15px; font-weight: 700; color: #b42318; }
+.rc .sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.rc .sw button { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.rc .sw button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rc .act { display: flex; flex-wrap: wrap; gap: 12px; }
+.rc .fs-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.rc .rc-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.rc .msg { margin-top: 10px; padding: 24px; background: var(--surface); }
+.rc .msg .body { font-size: 17px; line-height: 1.45; margin-bottom: 16px; overflow-wrap: anywhere; }
+.rc .rc-preview { position: sticky; top: 24px; }
+.rc .rc-preview canvas { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+@media (max-width: 860px) {
+  .rc .rc-tool { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .rc .rc-preview { position: static; max-width: 340px; }
+}
