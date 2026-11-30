@@ -15,6 +15,10 @@ export default function PrivacyPolicy() {
       <p className="text-muted leading-relaxed mb-6">
         We collect information you provide directly — such as your name, email, and business details when you contact us. We do not sell your data to third parties.
       </p>
+      <h2 className="font-display font-semibold text-xl mt-8 mb-3">Visit Counts</h2>
+      <p className="text-muted leading-relaxed mb-6">
+        We use Vercel Web Analytics to count visits to this website: which pages are viewed, the referring site, and the country and type of device. It does not use cookies and does not identify you personally.
+      </p>
       <h2 className="font-display font-semibold text-xl mt-8 mb-3">How We Use It</h2>
       <p className="text-muted leading-relaxed mb-6">
         We use your information solely to respond to your enquiry, deliver our services, and improve our offerings. We will not contact you for unrelated marketing without your consent.

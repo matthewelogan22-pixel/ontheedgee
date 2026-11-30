@@ -9,6 +9,7 @@ import Refer from './pages/Refer.jsx'
 import FreeSample from './pages/FreeSample.jsx'
 import FreeAd from './pages/FreeAd.jsx'
 import ReviewCard from './pages/ReviewCard.jsx'
+import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
@@ -25,5 +26,6 @@ createRoot(document.getElementById('root')).render(
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
+    <Analytics />
   </StrictMode>
 )
