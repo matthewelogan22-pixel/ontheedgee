@@ -1,0 +1,299 @@
+// Writes the static SEO pages and the per-route HTML shells, then the sitemap and the Vercel rewrites.
+// Run: node tools/seo-pages/build.mjs   (then npm run build). Output files are committed.
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { TRADES, HUB, GOLD_COAST, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES } from './content.mjs'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const SITE = 'https://ontheedge.app'
+const PHONE = '+61468825328'
+const PHONE_SHOWN = '0468 825 328'
+const SMS = (body) => `sms:${PHONE}?&body=${encodeURIComponent(body)}`
+const TODAY = new Date().toISOString().slice(0, 10)
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
+
+const PROVIDER = {
+  '@type': 'ProfessionalService',
+  '@id': `${SITE}/#business`,
+  name: 'On The Edge',
+  url: `${SITE}/`,
+  telephone: '+61 468 825 328',
+  founder: { '@type': 'Person', name: 'Matthew Logan' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Gold Coast', addressRegion: 'QLD', addressCountry: 'AU' },
+  areaServed: { '@type': 'Country', name: 'Australia' },
+}
+
+function head({ title, desc, slug, extraLd = [] }) {
+  const url = `${SITE}/${slug}`
+  return `<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(desc)}" />
+    <link rel="canonical" href="${url}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="On The Edge" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(desc)}" />
+    <meta property="og:image" content="${SITE}/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/seo/page.css" />
+    ${extraLd.map(ld).join('\n    ')}
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>`
+}
+
+const HEADER = `
+  <header class="sp-head">
+    <div class="sp-wrap">
+      <a class="sp-logo" href="/">On The Edge</a>
+      <nav aria-label="Main">
+        <a href="/websites-for-tradies">Trades</a>
+        <a href="/#price">Pricing</a>
+        <a class="sp-btn sp-btn-sm" href="/free-sample">Free sample</a>
+      </nav>
+    </div>
+  </header>`
+
+function footer() {
+  const tradeLinks = TRADES.map((t) => `<li><a href="/${t.slug}">${esc(t.short)}</a></li>`).join('')
+  return `
+  <footer class="sp-foot">
+    <div class="sp-wrap">
+      <div class="sp-foot-cols">
+        <div>
+          <a class="sp-logo on-dark" href="/">On The Edge</a>
+          <p>Websites for small businesses, Australia wide. You see yours before you pay.</p>
+        </div>
+        <ul><li class="h">Websites by trade</li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
+        <ul><li class="h">Reach Matt</li><li><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text ${PHONE_SHOWN}</a></li><li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li><li><a href="/web-design-gold-coast">Gold Coast, Queensland</a></li><li><a href="/refer">Refer a business, get $250</a></li></ul>
+      </div>
+      <p class="sp-legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+    </div>
+  </footer>
+  <div class="sp-bar"><a href="tel:${PHONE}">Call</a><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text</a><a href="/free-sample">Free sample</a></div>`
+}
+
+function heroBlock({ h1, lead, crumbs, smsBody }) {
+  const crumbHtml = crumbs.map(([href, label], i) => (i < crumbs.length - 1 ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`)).join(' <span class="sep">/</span> ')
+  return `
+    <section class="sp-hero">
+      <div class="sp-wrap">
+        <nav class="sp-crumbs" aria-label="Breadcrumb">${crumbHtml}</nav>
+        <h1>${esc(h1)}</h1>
+        ${lead.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${esc(p)}</p>`).join('\n        ')}
+        <div class="sp-ctas">
+          <a class="sp-btn" href="/free-sample">Get my free sample homepage</a>
+          <a class="sp-btn sp-btn-ghost" href="${SMS(smsBody)}">Text Matt on ${PHONE_SHOWN}</a>
+        </div>
+        <p class="sp-price-line">${esc(PRICE_LINE)}</p>
+      </div>
+    </section>`
+}
+
+const HOW = `
+    <section class="sp-sec sp-how">
+      <div class="sp-wrap">
+        <h2>How it works</h2>
+        <ol class="sp-steps">
+          <li><b>Tell me your trade and suburb.</b> One text or the short form. I look up your business and your Google listing.</li>
+          <li><b>I build your homepage, free.</b> Within two business days you get a link that opens a real homepage for your business on your phone.</li>
+          <li><b>Like it, and it goes live.</b> On a domain registered in your name. After that you text me changes and I make them within two business days.</li>
+        </ol>
+      </div>
+    </section>`
+
+const PRICE = `
+    <section class="sp-sec sp-price" id="price">
+      <div class="sp-wrap sp-price-grid">
+        <div>
+          <h2>One clear price</h2>
+          <p class="sp-big"><span>$79</span> a month</p>
+          <p>Plus $299 once, when your site goes live. That is $378 for the first month and $1,247 for a full year. No lock-in, no GST added.</p>
+        </div>
+        <ul class="sp-ticks">
+          <li>Up to five pages on a domain in your name</li>
+          <li>Tap-to-call and a quote form on every page</li>
+          <li>Your Google Business Profile set up properly</li>
+          <li>Hosting, security and small changes within two business days</li>
+          <li>No real enquiry in 90 days and the monthly stops until one comes</li>
+          <li>Rather own it outright? $999 once, then $29 a month</li>
+        </ul>
+      </div>
+    </section>`
+
+function faqBlock(title, items) {
+  return `
+    <section class="sp-sec sp-faq">
+      <div class="sp-wrap">
+        <h2>${esc(title)}</h2>
+        ${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </div>
+    </section>`
+}
+
+const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
+const crumbLd = (crumbs) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([href, label], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item: `${SITE}${href === '/' ? '/' : href}` })) })
+const serviceLd = (name, slug) => ({ '@context': 'https://schema.org', '@type': 'Service', name, serviceType: 'Website design', url: `${SITE}/${slug}`, provider: PROVIDER, areaServed: { '@type': 'Country', name: 'Australia' },
+  offers: { '@type': 'Offer', price: '299', priceCurrency: 'AUD', description: '$299 when the site goes live, then $79 a month, no lock-in. Free sample homepage first.' } })
+
+const CTA_BAND = `
+    <section class="sp-band">
+      <div class="sp-wrap">
+        <h2>See your homepage before you pay anything</h2>
+        <p>Tell me your business name and suburb. Within two business days you get a link to a homepage built for you.</p>
+        <div class="sp-ctas"><a class="sp-btn sp-btn-light" href="/free-sample">Get my free sample homepage</a><a class="sp-btn sp-btn-ghost-light" href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></div>
+      </div>
+    </section>`
+
+function tradePage(t) {
+  const crumbs = [['/', 'Home'], ['/websites-for-tradies', 'Websites for tradies'], [`/${t.slug}`, t.short]]
+  const faq = [...t.faq, ...SHARED_FAQ]
+  const others = TRADES.filter((o) => o.slug !== t.slug).map((o) => `<li><a href="/${o.slug}">${esc(o.short)}</a></li>`).join('')
+  const sample = t.sample
+    ? `<p class="sp-sample">See an example: <a href="${t.sample.href}">a sample ${esc(t.sample.label)} website</a>. It is a made-up business, built to show what yours could look like.</p>`
+    : `<p class="sp-sample">Want to see one for your business? <a href="/free-sample">Ask for a free sample homepage</a> and I will build it with your real details.</p>`
+  return `${head({ title: t.title, desc: t.desc, slug: t.slug, extraLd: [serviceLd(t.h1, t.slug), faqLd(faq), crumbLd(crumbs)] })}
+  <body>${HEADER}
+  <main>${heroBlock({ h1: t.h1, lead: t.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is ` })}
+    <section class="sp-sec">
+      <div class="sp-wrap sp-two">
+        <h2>${esc(t.checksTitle)}</h2>
+        <ul class="sp-checks">${t.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="sp-sec sp-alt">
+      <div class="sp-wrap">
+        <h2>${esc(t.featuresTitle)}</h2>
+        <dl class="sp-feats">${t.features.map(([h, p]) => `<div><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
+        ${sample}
+      </div>
+    </section>${HOW}${PRICE}${faqBlock(`Questions ${t.short.toLowerCase()} ask`, faq)}
+    <section class="sp-sec sp-more">
+      <div class="sp-wrap">
+        <h2>Websites for other trades</h2>
+        <ul class="sp-links">${others}<li><a href="/websites-for-tradies">All tradies</a></li></ul>
+      </div>
+    </section>${CTA_BAND}
+  </main>${footer()}
+  </body>
+</html>
+`
+}
+
+function hubPage(h) {
+  const crumbs = [['/', 'Home'], [`/${h.slug}`, 'Websites for tradies']]
+  const faq = [...h.faq, ...SHARED_FAQ]
+  const tradeList = TRADES.map((t) => `<li><a href="/${t.slug}"><b>${esc(t.short)}</b><span>${esc(t.checks[0])}</span></a></li>`).join('')
+  const more = MORE_SAMPLES.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join(', ')
+  return `${head({ title: h.title, desc: h.desc, slug: h.slug, extraLd: [serviceLd('Websites for tradies', h.slug), faqLd(faq), crumbLd(crumbs)] })}
+  <body>${HEADER}
+  <main>${heroBlock({ h1: h.h1, lead: h.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is ` })}
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>What every tradie website needs</h2>
+        <dl class="sp-feats">${h.musts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      </div>
+    </section>
+    <section class="sp-sec sp-alt">
+      <div class="sp-wrap">
+        <h2>Websites by trade</h2>
+        <ul class="sp-trades">${tradeList}</ul>
+        <p class="sp-sample">More sample sites, each a made-up business: ${more}.</p>
+      </div>
+    </section>${HOW}${PRICE}${faqBlock('Questions tradies ask', faq)}${CTA_BAND}
+  </main>${footer()}
+  </body>
+</html>
+`
+}
+
+function goldCoastPage(g) {
+  const crumbs = [['/', 'Home'], [`/${g.slug}`, 'Web design Gold Coast']]
+  const faq = [...g.faq, ...SHARED_FAQ]
+  const local = { ...PROVIDER, '@context': 'https://schema.org', description: g.desc, areaServed: [{ '@type': 'City', name: 'Gold Coast' }, { '@type': 'Country', name: 'Australia' }] }
+  return `${head({ title: g.title, desc: g.desc, slug: g.slug, extraLd: [local, faqLd(faq), crumbLd(crumbs)] })}
+  <body>${HEADER}
+  <main>${heroBlock({ h1: g.h1, lead: g.lead, crumbs, smsBody: `Hi Matt, I'm on the Gold Coast and I'd like a free sample homepage. My business is ` })}
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>What you get</h2>
+        <dl class="sp-feats">${g.points.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      </div>
+    </section>
+    <section class="sp-sec sp-alt">
+      <div class="sp-wrap sp-two">
+        <h2>Anywhere on the Gold Coast</h2>
+        <div><p>${g.areas.map(esc).join(', ')}, and every suburb in between. Not on the Gold Coast? I build for businesses all over Australia.</p>
+        <p>Browse by trade: ${TRADES.map((t) => `<a href="/${t.slug}">${esc(t.short.toLowerCase())}</a>`).join(', ')}.</p></div>
+      </div>
+    </section>${HOW}${PRICE}${faqBlock('Questions Gold Coast businesses ask', faq)}${CTA_BAND}
+  </main>${footer()}
+  </body>
+</html>
+`
+}
+
+// Per-route shells for the React pages: same as index.html, with the route's own title, description and canonical.
+function routeShell(r, base) {
+  const url = `${SITE}/${r.path}`
+  let html = base
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(r.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(r.desc)}" />`)
+    .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
+    .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(r.title)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(r.desc)}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(r.title)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(r.desc)}" />`)
+  if (!html.includes(`href="${url}"`)) throw new Error(`canonical not replaced for ${r.path}`)
+  return html
+}
+
+const written = []
+function write(rel, content) {
+  const file = path.join(ROOT, rel)
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, content.replace(/\r?\n/g, '\n'))
+  written.push(rel)
+}
+
+for (const t of TRADES) write(`${t.slug}/index.html`, tradePage(t))
+write(`${HUB.slug}/index.html`, hubPage(HUB))
+write(`${GOLD_COAST.slug}/index.html`, goldCoastPage(GOLD_COAST))
+const base = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+for (const r of ROUTES) write(`${r.path}/index.html`, routeShell(r, base))
+
+// Vite entries + Vercel rewrites + sitemap
+const staticSlugs = [HUB.slug, ...TRADES.map((t) => t.slug), GOLD_COAST.slug]
+const routeSlugs = ROUTES.map((r) => r.path)
+const allSlugs = [...staticSlugs, ...routeSlugs]
+fs.writeFileSync(path.join(ROOT, 'tools/seo-pages/entries.json'), JSON.stringify(allSlugs, null, 2) + '\n')
+
+const vercelPath = path.join(ROOT, 'vercel.json')
+const vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'))
+vercel.trailingSlash = false
+vercel.rewrites = [...allSlugs.map((s) => ({ source: `/${s}`, destination: `/${s}/index.html` })), { source: '/(.*)', destination: '/index.html' }]
+fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
+
+const urls = [['/', 'weekly', '1.0'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'],
+  ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3']]
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, f, p]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join('\n')}
+</urlset>
+`
+fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), sitemap)
+console.log(`wrote ${written.length} pages, entries.json, vercel.json (${vercel.rewrites.length} rewrites), sitemap (${urls.length} urls)`)

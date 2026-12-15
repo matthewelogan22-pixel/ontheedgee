@@ -491,6 +491,7 @@ function Footer() {
             <li><a href={smsHref(TEXT_BODY)}>Text {PHONE_SHOWN}</a></li>
             <li><a href={`tel:${PHONE}`}>Call {PHONE_SHOWN}</a></li>
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li><a href="/web-design-gold-coast">Web design on the Gold Coast</a></li>
             <li>Gold Coast, Queensland</li>
           </ul>
           <ul>
@@ -500,6 +501,9 @@ function Footer() {
             <li><a href="https://support.google.com/business/answer/7163406" target="_blank" rel="noreferrer">Working with a third party on Google</a></li>
           </ul>
         </div>
+        <p className="trades">
+          Websites for <a href="/websites-for-tradies">tradies</a>, <a href="/websites-for-driving-instructors">driving instructors</a>, <a href="/websites-for-mechanics">mechanics</a>, <a href="/websites-for-electricians">electricians</a>, <a href="/websites-for-plumbers">plumbers</a>, <a href="/websites-for-cleaners">cleaners</a>, <a href="/websites-for-hairdressers-and-barbers">hair salons and barbers</a>, <a href="/websites-for-landscapers">landscapers</a> and <a href="/websites-for-dog-groomers">dog groomers</a>.
+        </p>
         <p className="legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price.</p>
       </div>
     </footer>

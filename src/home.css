@@ -325,6 +325,8 @@
 .hm-foot li:first-child { color: #fff; font-weight: 700; }
 .hm-foot a { text-decoration: none; overflow-wrap: anywhere; }
 .hm-foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.hm-foot .trades { margin-top: 40px; max-width: 80ch; line-height: 1.7; }
+.hm-foot .trades a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); }
 .hm-foot .legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--navy-2); font-size: 14px; }
 @media (max-width: 860px) { .hm-foot .cols { grid-template-columns: 1fr 1fr; gap: 36px 20px; } }
 @media (max-width: 480px) { .hm-foot .cols { grid-template-columns: 1fr; } }

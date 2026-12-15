@@ -1,13 +1,84 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/websites-for-tradies",
+      "destination": "/websites-for-tradies/index.html"
+    },
+    {
+      "source": "/websites-for-driving-instructors",
+      "destination": "/websites-for-driving-instructors/index.html"
+    },
+    {
+      "source": "/websites-for-mechanics",
+      "destination": "/websites-for-mechanics/index.html"
+    },
+    {
+      "source": "/websites-for-electricians",
+      "destination": "/websites-for-electricians/index.html"
+    },
+    {
+      "source": "/websites-for-plumbers",
+      "destination": "/websites-for-plumbers/index.html"
+    },
+    {
+      "source": "/websites-for-cleaners",
+      "destination": "/websites-for-cleaners/index.html"
+    },
+    {
+      "source": "/websites-for-hairdressers-and-barbers",
+      "destination": "/websites-for-hairdressers-and-barbers/index.html"
+    },
+    {
+      "source": "/websites-for-landscapers",
+      "destination": "/websites-for-landscapers/index.html"
+    },
+    {
+      "source": "/websites-for-dog-groomers",
+      "destination": "/websites-for-dog-groomers/index.html"
+    },
+    {
+      "source": "/web-design-gold-coast",
+      "destination": "/web-design-gold-coast/index.html"
+    },
+    {
+      "source": "/free-sample",
+      "destination": "/free-sample/index.html"
+    },
+    {
+      "source": "/free-ad",
+      "destination": "/free-ad/index.html"
+    },
+    {
+      "source": "/review-card",
+      "destination": "/review-card/index.html"
+    },
+    {
+      "source": "/refer",
+      "destination": "/refer/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/preview/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
-  ]
+  ],
+  "trailingSlash": false
 }
