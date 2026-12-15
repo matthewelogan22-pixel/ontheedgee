@@ -348,6 +348,42 @@ function guidesIndex(ix) {
 `
 }
 
+// Static 404 page: Vercel serves dist/404.html with a 404 status for any address nothing else matches.
+function notFoundPage() {
+  return `<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | On The Edge</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/seo/page.css" />
+  </head>
+  <body>${HEADER}
+  <main>
+    <section class="sp-hero">
+      <div class="sp-wrap">
+        <h1>That page isn't here</h1>
+        <p class="sp-lead">The link may be old or mistyped. Here is where most people are headed:</p>
+        <ul class="sp-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/free-sample">Get a free sample homepage</a></li>
+          <li><a href="/websites-for-tradies">Websites for tradies</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>${footer()}
+  </body>
+</html>
+`
+}
+
 // Per-route shells for the React pages: same as index.html, with the route's own title, description and canonical.
 function routeShell(r, base) {
   const url = `${SITE}/${r.path}`
@@ -375,6 +411,7 @@ function write(rel, content) {
 for (const t of TRADES) write(`${t.slug}/index.html`, tradePage(t))
 write(`${HUB.slug}/index.html`, hubPage(HUB))
 write(`${GOLD_COAST.slug}/index.html`, goldCoastPage(GOLD_COAST))
+write('404.html', notFoundPage())
 write(`${GUIDES_INDEX.slug}/index.html`, guidesIndex(GUIDES_INDEX))
 for (const g of GUIDES) write(`${g.slug}/index.html`, guidePage(g))
 const base = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
@@ -388,8 +425,10 @@ fs.writeFileSync(path.join(ROOT, 'tools/seo-pages/entries.json'), JSON.stringify
 
 const vercelPath = path.join(ROOT, 'vercel.json')
 const vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'))
-vercel.trailingSlash = false
-vercel.rewrites = [...allSlugs.map((s) => ({ source: `/${s}`, destination: `/${s}/index.html` })), { source: '/(.*)', destination: '/index.html' }]
+// No trailingSlash setting: /clients/gc-massage/ uses relative links and must keep its trailing slash.
+// No catch-all: every React route has its own rewrite, so an unknown address gets 404.html with a real 404 status.
+delete vercel.trailingSlash
+vercel.rewrites = allSlugs.map((s) => ({ source: `/${s}`, destination: `/${s}/index.html` }))
 fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
