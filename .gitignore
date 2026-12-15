@@ -13,3 +13,4 @@ dist/
 .claude-flow/
 .swarm/
 .claude/
+dist-ssr

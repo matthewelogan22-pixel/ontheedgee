@@ -1,31 +1,20 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import App from './App.jsx'
-import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
-import Terms from './pages/Terms.jsx'
-import NotFound from './pages/NotFound.jsx'
-import Refer from './pages/Refer.jsx'
-import FreeSample from './pages/FreeSample.jsx'
-import FreeAd from './pages/FreeAd.jsx'
-import ReviewCard from './pages/ReviewCard.jsx'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import AppRoutes from './routes.jsx'
 import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 
-createRoot(document.getElementById('root')).render(
+const tree = (
   <StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/privacy" element={<PrivacyPolicy />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="/refer" element={<Refer />} />
-        <Route path="/free-sample" element={<FreeSample />} />
-        <Route path="/free-ad" element={<FreeAd />} />
-        <Route path="/review-card" element={<ReviewCard />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
     <Analytics />
   </StrictMode>
 )
+
+// Pages are prerendered at build time (tools/prerender.mjs) so crawlers that skip JavaScript still read them.
+const root = document.getElementById('root')
+if (root.hasChildNodes()) hydrateRoot(root, tree)
+else createRoot(root).render(tree)
