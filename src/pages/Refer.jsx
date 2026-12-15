@@ -88,7 +88,7 @@ export default function Refer() {
           <h2 className="font-display font-semibold text-2xl mb-4">What the business gets</h2>
           <ul className="space-y-3 text-muted leading-relaxed">
             <li><span className="text-ink font-semibold">A free sample homepage</span> to look at before they decide anything.</li>
-            <li><span className="text-ink font-semibold">A free Google Business Profile setup</span> (normally $350) for coming through you.</li>
+            <li><span className="text-ink font-semibold">A free Google Business Profile setup</span> (normally $350) if they pick Own It. Get Found already includes it.</li>
             <li><span className="text-ink font-semibold">Nothing to pay</span> until they've seen their site and they're happy with it.</li>
           </ul>
         </div>
