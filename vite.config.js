@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 // title, description and canonical (tools/seo-pages/build.mjs writes them and entries.json).
 const entries = JSON.parse(fs.readFileSync(resolve(__dirname, 'tools/seo-pages/entries.json'), 'utf8'))
 const input = { main: resolve(__dirname, 'index.html') }
-for (const slug of entries) input[slug] = resolve(__dirname, slug, 'index.html')
+for (const slug of entries) input[slug.replace(/\//g, '-')] = resolve(__dirname, slug, 'index.html')
 
 export default defineConfig({
   plugins: [react()],

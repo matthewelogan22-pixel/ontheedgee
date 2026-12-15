@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { TRADES, HUB, GOLD_COAST, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES } from './content.mjs'
+import { GUIDES, GUIDES_INDEX } from './guides.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const SITE = 'https://ontheedge.app'
@@ -61,6 +62,7 @@ const HEADER = `
       <a class="sp-logo" href="/">On The Edge</a>
       <nav aria-label="Main">
         <a href="/websites-for-tradies">Trades</a>
+        <a href="/guides">Guides</a>
         <a href="/#price">Pricing</a>
         <a class="sp-btn sp-btn-sm" href="/free-sample">Free sample</a>
       </nav>
@@ -78,6 +80,7 @@ function footer() {
           <p>Websites for small businesses, Australia wide. You see yours before you pay.</p>
         </div>
         <ul><li class="h">Websites by trade</li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
+        <ul><li class="h">Guides</li>${GUIDES.map((g) => `<li><a href="/${g.slug}">${esc(g.short)}</a></li>`).join('')}<li><a href="/guides">All guides</a></li></ul>
         <ul><li class="h">Reach Matt</li><li><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text ${PHONE_SHOWN}</a></li><li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li><li><a href="/web-design-gold-coast">Gold Coast, Queensland</a></li><li><a href="/refer">Refer a business, get $250</a></li></ul>
       </div>
       <p class="sp-legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
@@ -246,6 +249,105 @@ function goldCoastPage(g) {
 `
 }
 
+// ---------- guides ----------
+const inline = (s) => esc(s)
+  .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+  .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>')
+
+function block(b) {
+  if (typeof b === 'string') return `<p>${inline(b)}</p>`
+  if (b.h3) return `<h3>${inline(b.h3)}</h3>`
+  if (b.ul) return `<ul>${b.ul.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`
+  if (b.ol) return `<ol>${b.ol.map((x) => `<li>${inline(x)}</li>`).join('')}</ol>`
+  if (b.box) return `<div class="sp-box"><p class="sp-box-t">${inline(b.box.title)}</p><ul>${b.box.items.map((x) => `<li>${inline(x)}</li>`).join('')}</ul></div>`
+  if (b.example) {
+    const e = b.example
+    return `<div class="sp-eg"><p class="sp-eg-t">${esc(e.title)}</p>${e.rows.map(([n, d, p]) => `<div class="sp-eg-row"><b>${esc(n)}</b><em>${esc(p)}</em><span>${esc(d)}</span></div>`).join('')}${e.note ? `<p class="sp-eg-note">${esc(e.note)}</p>` : ''}</div>`
+  }
+  if (b.table) {
+    const t = b.table
+    return `<div class="sp-table"><table><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`
+  }
+  throw new Error('unknown block ' + JSON.stringify(b))
+}
+
+const textOf = (g) => [...g.intro, ...g.sections.flatMap((s) => [s.h2, ...s.body.flatMap((b) => (typeof b === 'string' ? [b] : b.h3 ? [b.h3] : b.ul || b.ol || (b.box ? b.box.items : b.example ? b.example.rows.flat() : b.table ? b.table.rows.flat() : [])))]), ...g.faq.flat()].join(' ')
+const readMins = (g) => Math.max(2, Math.round(textOf(g).split(/\s+/).length / 220))
+const niceDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+function guidePage(g) {
+  const crumbs = [['/', 'Home'], ['/guides', 'Guides'], [`/${g.slug}`, g.short]]
+  const article = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, url: `${SITE}/${g.slug}`, mainEntityOfPage: `${SITE}/${g.slug}`,
+    datePublished: g.published, dateModified: g.updated || g.published, inLanguage: 'en-AU', image: `${SITE}/og-image.png`,
+    author: { '@type': 'Person', name: 'Matthew Logan', jobTitle: 'Web designer', worksFor: { '@id': `${SITE}/#business` } },
+    publisher: { '@id': `${SITE}/#business`, '@type': 'Organization', name: 'On The Edge', url: `${SITE}/` },
+  }
+  const related = g.related.map((s) => GUIDES.find((x) => x.slug === s)).map((x) => `<li><a href="/${x.slug}"><b>${esc(x.h1)}</b><span>${esc(x.blurb)}</span></a></li>`).join('')
+  const sections = g.sections.map((s) => `<h2>${inline(s.h2)}</h2>\n        ${s.body.map(block).join('\n        ')}`).join('\n        ')
+  const check = g.checklist ? block({ box: { title: 'Quick checklist', items: g.checklist } }) : ''
+  return `${head({ title: g.title, desc: g.desc, slug: g.slug, extraLd: [article, faqLd(g.faq), crumbLd(crumbs)] }).replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />')}
+  <body>${HEADER}
+  <main>
+    <section class="sp-hero sp-guide-hero">
+      <div class="sp-wrap">
+        <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/guides">Guides</a> <span class="sep">/</span> <span aria-current="page">${esc(g.short)}</span></nav>
+        <h1>${esc(g.h1)}</h1>
+        <p class="sp-byline">By <b>Matthew Logan</b>, web designer on the Gold Coast · <time datetime="${g.updated || g.published}">${niceDate(g.updated || g.published)}</time> · ${readMins(g)} min read</p>
+        ${g.intro.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${inline(p)}</p>`).join('\n        ')}
+      </div>
+    </section>
+    <section class="sp-sec">
+      <div class="sp-wrap"><article class="sp-article">
+        ${sections}
+        ${check}
+      </article></div>
+    </section>${faqBlock('Questions people ask', g.faq)}
+    <section class="sp-sec sp-alt">
+      <div class="sp-wrap">
+        <h2>Read next</h2>
+        <ul class="sp-guides">${related}</ul>
+        <p class="sp-sample">Websites by trade: ${TRADES.map((t) => `<a href="/${t.slug}">${esc(t.short.toLowerCase())}</a>`).join(', ')}. <a href="/guides">All guides</a>.</p>
+      </div>
+    </section>${CTA_BAND}
+  </main>${footer()}
+  </body>
+</html>
+`
+}
+
+function guidesIndex(ix) {
+  const crumbs = [['/', 'Home'], ['/guides', 'Guides']]
+  const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: ix.h1, url: `${SITE}/guides`, description: ix.desc,
+    hasPart: GUIDES.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE}/${g.slug}` })) }
+  return `${head({ title: ix.title, desc: ix.desc, slug: ix.slug, extraLd: [list, crumbLd(crumbs)] })}
+  <body>${HEADER}
+  <main>
+    <section class="sp-hero">
+      <div class="sp-wrap">
+        <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <span aria-current="page">Guides</span></nav>
+        <h1>${esc(ix.h1)}</h1>
+        ${ix.lead.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${inline(p)}</p>`).join('\n        ')}
+      </div>
+    </section>
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>All guides</h2>
+        <ul class="sp-guides">${GUIDES.map((g) => `<li><a href="/${g.slug}"><b>${esc(g.h1)}</b><span>${esc(g.blurb)}</span></a></li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="sp-sec sp-alt">
+      <div class="sp-wrap">
+        <h2>Websites by trade</h2>
+        <ul class="sp-links">${TRADES.map((t) => `<li><a href="/${t.slug}">${esc(t.short)}</a></li>`).join('')}<li><a href="/websites-for-tradies">All tradies</a></li></ul>
+      </div>
+    </section>${CTA_BAND}
+  </main>${footer()}
+  </body>
+</html>
+`
+}
+
 // Per-route shells for the React pages: same as index.html, with the route's own title, description and canonical.
 function routeShell(r, base) {
   const url = `${SITE}/${r.path}`
@@ -273,11 +375,13 @@ function write(rel, content) {
 for (const t of TRADES) write(`${t.slug}/index.html`, tradePage(t))
 write(`${HUB.slug}/index.html`, hubPage(HUB))
 write(`${GOLD_COAST.slug}/index.html`, goldCoastPage(GOLD_COAST))
+write(`${GUIDES_INDEX.slug}/index.html`, guidesIndex(GUIDES_INDEX))
+for (const g of GUIDES) write(`${g.slug}/index.html`, guidePage(g))
 const base = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
 for (const r of ROUTES) write(`${r.path}/index.html`, routeShell(r, base))
 
 // Vite entries + Vercel rewrites + sitemap
-const staticSlugs = [HUB.slug, ...TRADES.map((t) => t.slug), GOLD_COAST.slug]
+const staticSlugs = [HUB.slug, ...TRADES.map((t) => t.slug), GOLD_COAST.slug, GUIDES_INDEX.slug, ...GUIDES.map((g) => g.slug)]
 const routeSlugs = ROUTES.map((r) => r.path)
 const allSlugs = [...staticSlugs, ...routeSlugs]
 fs.writeFileSync(path.join(ROOT, 'tools/seo-pages/entries.json'), JSON.stringify(allSlugs, null, 2) + '\n')
@@ -288,11 +392,14 @@ vercel.trailingSlash = false
 vercel.rewrites = [...allSlugs.map((s) => ({ source: `/${s}`, destination: `/${s}/index.html` })), { source: '/(.*)', destination: '/index.html' }]
 fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
+// lastmod: guides use their own published/updated date; everything else the date its content last changed.
+const SITE_LASTMOD = '2026-12-15'
 const urls = [['/', 'weekly', '1.0'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'],
+  ['/guides', 'monthly', '0.7'], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
   ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, f, p]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join('\n')}
+${urls.map(([u, f, p, d]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${d || SITE_LASTMOD}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join('\n')}
 </urlset>
 `
 fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), sitemap)

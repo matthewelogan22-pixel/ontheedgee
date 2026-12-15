@@ -107,7 +107,7 @@ h2 { font-size: clamp(30px, 4vw, 46px); max-width: 20ch; }
 
 /* footer */
 .sp-foot { background: var(--ink); color: #b9c4d8; padding-block: 56px 110px; font-size: 15.5px; }
-.sp-foot-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
+.sp-foot-cols { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1fr; gap: 36px; }
 .sp-foot ul { list-style: none; margin: 0; padding: 0; }
 .sp-foot li { margin-bottom: 8px; }
 .sp-foot li.h { color: #fff; font-weight: 700; }
@@ -115,12 +115,46 @@ h2 { font-size: clamp(30px, 4vw, 46px); max-width: 20ch; }
 .sp-foot a:hover { color: #fff; text-decoration: underline; }
 .sp-legal { margin: 36px 0 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; }
 
+/* guides */
+.sp-hero.sp-guide-hero h1 { font-size: clamp(36px, 5.2vw, 62px); max-width: 20ch; }
+.sp-byline { margin: 20px 0 0; font-size: 15px; color: var(--muted); }
+.sp-byline b { color: var(--ink); font-weight: 700; }
+.sp-article { max-width: 740px; }
+.sp-article h2 { font-size: clamp(26px, 3vw, 34px); max-width: none; margin: 56px 0 0; letter-spacing: -0.025em; line-height: 1.12; }
+.sp-article h2:first-child { margin-top: 0; }
+.sp-article h3 { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.25; margin: 32px 0 0; letter-spacing: -0.01em; }
+.sp-article p { margin: 16px 0 0; }
+.sp-article ul, .sp-article ol { margin: 16px 0 0; padding-left: 22px; }
+.sp-article li { margin: 0 0 10px; padding-left: 4px; }
+.sp-article li::marker { color: var(--accent); font-weight: 700; }
+.sp-box { margin: 28px 0 0; padding: 22px 24px; background: var(--surface); border-radius: 14px; }
+.sp-box .sp-box-t { margin: 0; font-family: var(--display); font-weight: 700; font-size: 19px; }
+.sp-box ul { list-style: none; padding: 0; }
+.sp-box ul li { position: relative; padding-left: 28px; }
+.sp-box ul li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 11px; height: 6px; border-left: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: rotate(-45deg); }
+.sp-eg { margin: 28px 0 0; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+.sp-eg-t { margin: 0 !important; padding: 12px 18px; background: var(--surface); font-weight: 700; font-size: 15px; color: var(--muted); }
+.sp-eg-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 18px; border-top: 1px solid var(--line); }
+.sp-eg-row b { font-family: var(--display); font-size: 18px; }
+.sp-eg-row span { grid-column: 1; color: var(--muted); font-size: 15.5px; }
+.sp-eg-row em { grid-column: 2; grid-row: 1; font-style: normal; font-family: var(--display); font-weight: 900; font-size: 20px; color: var(--navy); }
+.sp-eg-note { margin: 0 !important; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.sp-table { margin: 24px 0 0; overflow-x: auto; }
+.sp-table table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 16px; }
+.sp-table th, .sp-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sp-table th { font-family: var(--display); font-weight: 700; background: var(--surface); }
+.sp-guides { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.sp-guides a { display: block; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.sp-guides b { display: block; font-family: var(--display); font-size: 21px; line-height: 1.25; color: var(--accent-dark); }
+.sp-guides span { display: block; margin-top: 6px; color: var(--muted); font-size: 15.5px; }
+.sp-guides a:hover b { text-decoration: underline; }
+
 /* phone call bar */
 .sp-bar { display: none; }
 @media (max-width: 760px) {
   body { font-size: 16.5px; }
   .sp-head nav a:not(.sp-btn) { display: none; }
-  .sp-two, .sp-feats, .sp-steps, .sp-price-grid, .sp-trades, .sp-foot-cols { grid-template-columns: minmax(0, 1fr); }
+  .sp-two, .sp-feats, .sp-steps, .sp-price-grid, .sp-trades, .sp-guides, .sp-foot-cols { grid-template-columns: minmax(0, 1fr); }
   .sp-two { gap: 20px; }
   .sp-ctas .sp-btn { width: 100%; }
   .sp-bar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--ink); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -6px 18px rgba(11, 18, 32, .18); }

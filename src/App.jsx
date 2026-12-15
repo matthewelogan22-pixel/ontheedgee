@@ -502,7 +502,7 @@ function Footer() {
           </ul>
         </div>
         <p className="trades">
-          Websites for <a href="/websites-for-tradies">tradies</a>, <a href="/websites-for-driving-instructors">driving instructors</a>, <a href="/websites-for-mechanics">mechanics</a>, <a href="/websites-for-electricians">electricians</a>, <a href="/websites-for-plumbers">plumbers</a>, <a href="/websites-for-cleaners">cleaners</a>, <a href="/websites-for-hairdressers-and-barbers">hair salons and barbers</a>, <a href="/websites-for-landscapers">landscapers</a> and <a href="/websites-for-dog-groomers">dog groomers</a>.
+          Websites for <a href="/websites-for-tradies">tradies</a>, <a href="/websites-for-driving-instructors">driving instructors</a>, <a href="/websites-for-mechanics">mechanics</a>, <a href="/websites-for-electricians">electricians</a>, <a href="/websites-for-plumbers">plumbers</a>, <a href="/websites-for-cleaners">cleaners</a>, <a href="/websites-for-hairdressers-and-barbers">hair salons and barbers</a>, <a href="/websites-for-landscapers">landscapers</a> and <a href="/websites-for-dog-groomers">dog groomers</a>. Plain <a href="/guides">guides for tradies</a> on prices, Google and what a website should cost.
         </p>
         <p className="legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price.</p>
       </div>

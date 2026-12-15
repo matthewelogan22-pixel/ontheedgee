@@ -41,6 +41,34 @@
       "destination": "/web-design-gold-coast/index.html"
     },
     {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/guides/prices-and-service-areas",
+      "destination": "/guides/prices-and-service-areas/index.html"
+    },
+    {
+      "source": "/guides/local-google-searches-into-calls",
+      "destination": "/guides/local-google-searches-into-calls/index.html"
+    },
+    {
+      "source": "/guides/website-features-for-tradies",
+      "destination": "/guides/website-features-for-tradies/index.html"
+    },
+    {
+      "source": "/guides/website-photos-and-details-checklist",
+      "destination": "/guides/website-photos-and-details-checklist/index.html"
+    },
+    {
+      "source": "/guides/website-subscription-or-one-off-payment",
+      "destination": "/guides/website-subscription-or-one-off-payment/index.html"
+    },
+    {
+      "source": "/guides/facebook-page-vs-website",
+      "destination": "/guides/facebook-page-vs-website/index.html"
+    },
+    {
       "source": "/free-sample",
       "destination": "/free-sample/index.html"
     },
