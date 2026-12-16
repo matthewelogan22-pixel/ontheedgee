@@ -126,7 +126,7 @@ function UsForm({ id, subject, withBusiness }) {
 }
 
 function Hero() {
-  const { region, hero } = useCopy()
+  const { region, hero, heroPhones } = useCopy()
   return (
     <section className="hm-hero" id="top">
       <div className="hm-wrap grid">
@@ -137,12 +137,18 @@ function Hero() {
           {region === 'us' ? <UsForm id="hm-top" subject="US homepage request (/us, top)" /> : <HeroForm />}
           <ul className="facts">{hero.facts.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
-        <div className="phones3d" aria-hidden="true">
-          <img className="still" src="/video/hero-phones.jpg" width="888" height="688" alt="" />
-          <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-phones.jpg" width="888" height="688">
-            <source src="/video/hero-phones.mp4" type="video/mp4" />
-          </video>
-        </div>
+        {heroPhones ? (
+          <div className="phones" aria-hidden="true">
+            {heroPhones.map((name) => <div className="hm-phone" key={name}><img src={`/img/samples/${name}.webp`} width="390" height="844" alt="" /></div>)}
+          </div>
+        ) : (
+          <div className="phones3d" aria-hidden="true">
+            <img className="still" src="/video/hero-phones.jpg" width="888" height="688" alt="" />
+            <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-phones.jpg" width="888" height="688">
+              <source src="/video/hero-phones.mp4" type="video/mp4" />
+            </video>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -168,16 +174,16 @@ function Shorts() {
 }
 
 function Samples() {
-  const { samples, samplesIntro } = useCopy()
+  const { samples, samplesTitle, samplesIntro } = useCopy()
   return (
     <section className="hm-samples" id="samples">
       <div className="hm-wrap">
-        <h2>Eight trades, eight sample sites</h2>
+        <h2>{samplesTitle}</h2>
         <p className="intro">{samplesIntro}</p>
-        <div className="strip">
+        <div className={samples.length === 7 ? 'strip seven' : 'strip'}>
           {samples.map((s) => (
             <a key={s.slug} href={s.href}>
-              <div className="hm-phone"><img src={`/img/samples/${s.slug}.webp`} width="390" height="844" alt={`Sample homepage for a ${s.trade.toLowerCase()}`} loading="lazy" decoding="async" /></div>
+              <div className="hm-phone"><img src={`/img/samples/${s.slug}.webp`} width="390" height="844" alt={s.alt} loading="lazy" decoding="async" /></div>
               <span>{s.trade}</span>
             </a>
           ))}
@@ -188,14 +194,14 @@ function Samples() {
 }
 
 function Proof() {
-  const { proofIntro, ownWords } = useCopy()
+  const { proofIntro, ownWords, proofPictures = {} } = useCopy()
   return (
     <section className="hm-proof" id="what">
       <div className="hm-wrap">
         <h2>What every site gets</h2>
         <p className="intro">{proofIntro}</p>
         <div className="grid">
-          {PROOF.map((m) => (
+          {PROOF.map((item) => ({ ...item, ...proofPictures[item.img] })).map((m) => (
             <div className="item" key={m.img}>
               <div className="shot"><img src={`/img/proof/${m.img}.jpg`} width={m.w} height={m.h} alt={m.alt} loading="lazy" decoding="async" /></div>
               <h3>{m.words ? ownWords[0] : m.h3}</h3>

@@ -1,0 +1,56 @@
+// Sacramento, California. Larkspur Moving is a made-up business.
+// Checked 17 Dec 2026: for moves between states, federal rules make movers offer full value protection and
+// released value, which is at most 60 cents per pound per item (fmcsa.dot.gov, Protect Your Move).
+// Photos: photos/movers-*.jpg, all by hireahelper on Flickr, CC BY 2.0, cropped, credited on the page.
+const credit = (id) => `<a href="https://www.flickr.com/photos/158517012@N07/${id}" rel="noopener" target="_blank">hireahelper</a>, CC BY 2.0. Sample photo, cropped.`
+const was = (id) => `<a href="https://www.flickr.com/photos/128772241@N07/${id}" rel="noopener" target="_blank">sunset_removals</a>, CC BY 2.0. Sample photo.`
+
+export default {
+  source: 'sample-removalist.html',
+  phone: '(916) 555-0173',
+  photos: { 1: 'movers-1.jpg', 2: 'movers-2.jpg', 3: 'movers-3.jpg', 4: 'movers-4.jpg', 5: 'movers-5.jpg', 6: 'movers-6.jpg' },
+  swaps: [
+    ['Removalists, Local and Interstate | Larkspur Removals (sample)', 'Movers, Sacramento CA | Larkspur Moving (sample)'],
+    ['Sample website for a local removalist: itemised written quotes,', 'Sample website for a local moving company: itemized written quotes,'],
+    ["What a removalist's website could look like: example prices by home size, a written-quote layout and a quote form, answered before anyone has to ring.", "What a moving company's website could look like: example prices by home size, a written-quote layout and a quote form, answered before anyone has to call."],
+    ["built to show what a removalist's website", "built to show what a moving company's website"],
+    ['Larkspur Removals is a sample business. Nothing here is a real booking. ABN and business details go here on your site.', 'Larkspur Moving is a made-up business. Nothing here is a real booking. Your license or USDOT number goes here on your site.'],
+    [/Larkspur Removals/g, 'Larkspur Moving', 'all'],
+    ['Houses, units and offices, local or interstate.', 'Houses, apartments and offices, in Sacramento or out of state.'],
+    ['<div class="v">Local, interstate, office</div>', '<div class="v">Local, long distance, office</div>'],
+    ['Two removalists wheeling a strapped-up wardrobe on a hand trolley up a ramp into a removal truck, on a suburban street', 'A mover in a yellow shirt wheeling a stack of boxes on a hand truck toward an open moving truck, on a street of stucco houses'],
+    [was('15393079890'), credit('43692123825')],
+    ['Most units and small houses take about this long.', 'Most apartments and small houses take about this long.'],
+    ['Stairs, or no lift, at either end', 'Stairs, or no elevator, at either end'],
+    ['Example layout of a written removal quote', 'Example layout of a written moving quote'],
+    ['<span>Stairs, lifts, pianos</span>', '<span>Stairs, elevators, pianos</span>'],
+    ['<span>Insurance for your things</span>', '<span>Protection for your things</span>'],
+    ['A removalist in a hi-vis shirt kneeling to unscrew a timber bedhead from its base in an emptied bedroom', 'A red and silver hand truck standing next to taped-up boxes inside a wood-lined moving container'],
+    ['Taking a bed apart for the truck.', 'A hand truck and boxes, ready to roll.'],
+    [was('15392750669'), credit('31884831758')],
+    ['Big moves, small moves, one-off items.', 'Big moves, small moves, single items.'],
+    ['<h3>House and unit moves</h3>', '<h3>House and apartment moves</h3>'],
+    ['<h3>Interstate and long distance</h3>', '<h3>Long distance and out of state</h3>'],
+    ['Consumer guides, like the <a href="https://www.nsw.gov.au … tell people to check these four things before they book.', 'Get these four things in writing from any mover before you book. For moves between states, the federal <a href="https://www.fmcsa.dot.gov/protect-your-move" rel="noopener" target="_blank">Protect Your Move</a> site explains your rights.'],
+    ["<h3>Insurance, explained plainly</h3><p>Removalists aren't required … if you have it.</p>", '<h3>Protection, explained plainly</h3><p>On moves between states, movers have to offer two levels: full value protection, or basic coverage that pays no more than 60 cents a pound per item. We explain both, and what we offer on local moves, before you choose.</p><p class="ph">On your site: your real coverage, and your license or USDOT number.</p>'],
+    ['Stacks of quilted blue and grey furniture blankets inside a removal truck, with a mover unfolding one', 'The front seat of a moving truck, with quilted blue moving blankets and paperwork on the passenger side'],
+    ['Furniture blankets, folded and ready in the truck.', 'Blankets and the paperwork ride up front.'],
+    [was('15393345657'), credit('46788707202')],
+    ['Two removalists in hi-vis shirts tipping a timber chest of drawers to carry it down a footpath', 'A smiling mover bringing a stack of boxes down an outdoor staircase'],
+    ['Moving day, one piece at a time.', 'Moving day, one stack at a time.'],
+    [was('15575827211'), credit('42268867320')],
+    ['Your town and the towns around it.', 'Sacramento and the cities around it.'],
+    ['Your real suburbs and towns go here, so Google knows exactly where to show you. For the sample, it looks like this:', 'Your own service area goes here, listed by name, so people can see that you cover their street. For the sample:'],
+    ['<span class="chip">Town centre</span> … <span class="chip">Interstate on request</span>', '<span class="chip">Midtown</span><span class="chip">East Sacramento</span><span class="chip">Land Park</span><span class="chip">Natomas</span><span class="chip">Elk Grove</span><span class="chip">Folsom</span><span class="chip">Roseville</span><span class="chip">Out of state on request</span>'],
+    ['A plain white removal truck parked on a quiet suburban street under a cloudy sky', 'An open moving truck with its ramp down, and boxes and a black desk waiting on the driveway'],
+    [was('15393357227'), credit('43882695484')],
+    ["<p>Removalists aren't required by law to insure your belongings, and many only insure the truck. We'll tell you in writing what our cover includes, and you can arrange your own transit insurance if you want more.", "<p>Movers offer protection for your things, which isn't the same as insurance. We'll tell you in writing what ours pays if something breaks, and you can buy separate moving insurance if you want more."],
+    ["Late December and January are the busiest weeks of the year for moves, so book a few weeks ahead for summer. Other times, a week's notice is usually enough.", "Summer and the last few days of any month fill up first, so book a few weeks ahead for those. Other times, a week's notice is usually enough."],
+    ['Two removalists carrying a round timber table through a doorway while the owner looks on', 'Two movers lifting a tall wrapped cabinet into the back of a moving truck'],
+    ['Through the doorway, edge first.', 'Wrapped first, then lifted in.'],
+    [was('15392732977'), credit('43359473054')],
+    ['Mobile <span class="opt">(so we can text your quote)', 'Cell <span class="opt">(so we can text your quote)'],
+    ['e.g. North side to the river end', 'e.g. Midtown to Elk Grove'],
+  ],
+  banned: [[/\b(?:removals?\b(?!_)|interstate|lifts\b|bedhead|timber|trolley|ring\b(?=\.))/gi, 'Australian moving word']],
+}

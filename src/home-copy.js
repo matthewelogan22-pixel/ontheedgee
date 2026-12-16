@@ -5,7 +5,9 @@ import { US_PRICES, usd } from './region.js'
 export const PHONE = '+61468825328'
 export const EMAIL = 'ontheedgeai@ontheedgeau.com'
 
-const sample = (slug, trade, file = `sample-${slug}`) => ({ slug, trade, href: `/preview/${file}.html` })
+const sample = (slug, trade, file = `sample-${slug}`) => ({ slug, trade, href: `/preview/${file}.html`, alt: `Sample homepage for a ${trade.toLowerCase()}` })
+// The American copies are built from the Australian ones by tools/us-samples/build.mjs
+const usSample = (name, trade, what) => ({ slug: `us-${name}`, trade, href: `/preview/us-${name}.html`, alt: `Sample homepage for ${what}` })
 
 export const AU = {
   region: 'au',
@@ -16,6 +18,7 @@ export const AU = {
     lead: 'I build your homepage first, free, within two business days, with your real business details. Like it and it goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.',
     facts: ['Websites for small businesses in Australia and the United States', 'One person on the Gold Coast, so you deal with me', 'ABN 30 257 537 267'],
   },
+  samplesTitle: 'Eight trades, eight sample sites',
   samplesIntro: 'Each one is a made-up business built to show the idea. Tap one to open it. Yours would carry your name, your suburbs and your prices.',
   samples: [
     sample('pool-care', 'Pool care', 'showcase-pool-care'),
@@ -116,16 +119,18 @@ export const US = {
     lead: `I build your homepage first, within two business days, with your real business details. You only pay if you keep it: ${usd(p.setup)} when it goes live, then ${usd(p.monthly)} a month, and you can cancel any time.`,
     facts: ['For contractors and local service businesses in the United States', 'One person on the Gold Coast, Australia, so you deal with me', 'Prices in US dollars, and the domain is in your name'],
   },
-  samplesIntro: 'Each one is a made-up business built to show the idea, with Australian place names and phone numbers. Tap one to open it. Yours would carry your name, your service area and your prices.',
+  // First screens of three American samples, in place of the Australian phone video
+  heroPhones: ['us-mobile-mechanic', 'us-roofer', 'us-dog-groomer'],
+  samplesTitle: 'Seven trades, seven sample sites',
+  samplesIntro: 'Each one is a made-up business built to show the idea. Tap one to open it. Yours would carry your name, your service area and your prices.',
   samples: [
-    sample('pool-care', 'Pool service', 'showcase-pool-care'),
-    sample('driving-school', 'Driving school'),
-    sample('mobile-mechanic', 'Mechanic'),
-    sample('dog-groomer', 'Dog groomer'),
-    sample('concreter', 'Concrete'),
-    sample('removalist', 'Movers'),
-    sample('pest-control', 'Pest control'),
-    sample('roofer', 'Roofer'),
+    usSample('pool-service', 'Pool service', 'a pool service company'),
+    usSample('mobile-mechanic', 'Mechanic', 'a mobile mechanic'),
+    usSample('dog-groomer', 'Dog groomer', 'a dog groomer'),
+    usSample('concrete', 'Concrete', 'a concrete contractor'),
+    usSample('movers', 'Movers', 'a moving company'),
+    usSample('pest-control', 'Pest control', 'a pest control company'),
+    usSample('roofer', 'Roofer', 'a roofing company'),
   ],
   steps: [
     ['You tell me your trade and city', 'Use the form on this page. Nothing else is needed. I start from your Google listing and your Facebook page.'],
@@ -134,6 +139,13 @@ export const US = {
     ['It goes live on your own address', 'The domain is registered in your name. After that, you email me changes and I make them within two business days.'],
   ],
   proofIntro: 'A new customer is comparing you with two others. They want your prices, your service area and one button to tap. On a Facebook page they have to go looking for all three.',
+  // Proof pictures taken from the American samples, replacing the ones in App.jsx
+  proofPictures: {
+    'call-bar': { img: 'us-call-bar' },
+    'thumb-bar': { img: 'us-thumb-bar' },
+    'owner-words': { img: 'us-owner-words', h: 353, alt: "A moving company's headline reading Careful moves, quoted in writing, above a plain paragraph that names Sacramento" },
+    rating: { img: 'us-rating' },
+  },
   ownWords: ['Written in your words, for your service area', 'What you do, where, and what it costs, in plain sentences. The cities you serve are named because people search for them.'],
   price: {
     intro: 'Fixed prices in US dollars, and nothing to pay until you have seen your homepage.',
