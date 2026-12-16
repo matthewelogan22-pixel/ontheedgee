@@ -25,19 +25,11 @@ const WORK = [
   { key: 'genretro', name: 'Gen Retro Games', kind: 'Online store, my own', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
 ]
 
-const WHY = [
-  ['Your prices', 'A new customer wants to know what it costs without scrolling through months of posts.'],
-  ['Your suburbs', 'They want to know you come to them before they bother messaging.'],
-  ['One button', 'They want to call, text or book in one tap, while they are still comparing you with two others.'],
-]
-
-const TRADES = ['Driving schools', 'Mobile mechanics', 'Dog groomers', 'Cleaners', 'Hairdressers and barbers', 'Beauty and nails', 'Concreters', 'Roofers', 'Pest control', 'Removalists', 'Landscapers', 'Electricians', 'Plumbers', 'Carpenters', 'Car detailers', 'Tutors', 'Massage', 'Fencers']
-
 const PROOF = [
-  { img: 'call-bar', w: 780, h: 290, alt: 'A red tap-to-call bar showing a phone number, with Text us instead and What is it doing buttons beneath', h3: 'Tap to call from the first screen', p: 'The number is the biggest thing on the page and it dials when tapped. Texting is one tap too. No menus to open, no hunting for a contact page.' },
-  { img: 'thumb-bar', w: 780, h: 140, alt: 'A bar fixed to the bottom of a phone screen with Book, Call and Text buttons', h3: 'Call, text and book under the thumb', p: 'On a phone the three buttons stay at the bottom of the screen wherever the visitor has scrolled. Book goes to whatever you already use.' },
-  { img: 'owner-words', w: 780, h: 390, alt: "A headline reading Remedial massage, Gold Coast above a plain paragraph in the owner's words", h3: 'Written in your words, for your suburbs', p: 'The page says what you do, where, and what it costs, in plain sentences. Suburbs are named because that is what people search.' },
-  { img: 'rating', w: 780, h: 130, alt: 'A line with a star reading Your Google rating and review count show here, linked to your Google listing', h3: 'Your Google rating on the page', p: 'The star rating and review count sit under the headline and link to your Google listing, so the proof is yours, not mine.' },
+  { img: 'call-bar', w: 780, h: 290, alt: 'A red tap-to-call bar showing a phone number, with Text us instead and What is it doing buttons beneath', h3: 'Tap to call from the first screen', p: 'The number is the biggest thing on the page and it dials when tapped. Texting is one tap too.' },
+  { img: 'thumb-bar', w: 780, h: 140, alt: 'A bar fixed to the bottom of a phone screen with Book, Call and Text buttons', h3: 'Call, text and book under the thumb', p: 'The three buttons stay at the bottom of the phone screen. Book goes to whatever you already use.' },
+  { img: 'owner-words', w: 780, h: 390, alt: "A headline reading Remedial massage, Gold Coast above a plain paragraph in the owner's words", h3: 'Written in your words, for your suburbs', p: 'What you do, where, and what it costs, in plain sentences. Suburbs are named because people search for them.' },
+  { img: 'rating', w: 780, h: 130, alt: 'A line with a star reading Your Google rating and review count show here, linked to your Google listing', h3: 'Your Google rating on the page', p: 'Your stars and review count sit under the headline and link to your Google listing.' },
 ]
 
 const STEPS = [
@@ -48,18 +40,9 @@ const STEPS = [
 ]
 
 const OTHER_PLANS = [
-  { name: 'Own it', price: '$999 once', after: 'first year of hosting included, then $29 a month', text: 'The same site, yours outright from day one: your domain, your files, your copyright. That is $999 for the whole first year, $248 less than paying monthly. No contract.', cta: 'See a free sample first', href: '/free-sample' },
-  { name: 'Google Profile Fix', price: '$350 once', after: 'set up this week', text: 'Your Google Business Profile claimed and set up properly: categories, services, suburbs, photos, hours, plus a review QR code. Comes off the Get Found setup if you upgrade within 60 days.', cta: 'Ask about my profile', href: '#contact' },
+  { name: 'Own it', price: '$999 once', after: 'first year of hosting included, then $29 a month', text: 'The same site, yours outright from day one: domain, files and copyright. $248 less than paying monthly for the first year.', cta: 'See a free sample first', href: '/free-sample' },
+  { name: 'Google Profile Fix', price: '$350 once', after: 'set up this week', text: 'Your Google Business Profile claimed and set up properly, plus a review QR code. It comes off the Get Found setup if you upgrade within 60 days.', cta: 'Ask about my profile', href: '#contact' },
   { name: 'Quick jobs', price: 'from $49', after: 'fixed price, agreed before I start', text: 'Facebook Page tune-up $149. Website rescue $149 per fix. Review engine $49 a month. Missed-call text-back $149 setup.', cta: 'Ask about a quick job', href: '#contact' },
-]
-
-const SAMPLE_ADS = [
-  { id: 'mechanic', label: 'Mobile mechanic' },
-  { id: 'groomer', label: 'Dog groomer' },
-  { id: 'concreter', label: 'Concreter' },
-  { id: 'cleaner', label: 'End of lease cleaner' },
-  { id: 'driving', label: 'Driving school' },
-  { id: 'pest', label: 'Pest control' },
 ]
 
 const SHORTS = [
@@ -70,9 +53,15 @@ const SHORTS = [
 ]
 
 const ADS = [
-  { name: 'Ad Pack', price: '$249 once', text: 'Three short videos, three images and the wording for each, made for your business and sized for Facebook and Instagram. You run them yourself. I make the first video free so you can see it before you pay.', cta: 'Ask about an Ad Pack', href: '#contact' },
-  { name: 'Ads Kickstart', price: '$399 once', text: 'The Ad Pack, plus I set up one lead campaign in your own ad account on your own card, check it at day 7 and day 14, then hand it over with notes on what to do next.', cta: 'Ask about Ads Kickstart', href: '#contact' },
-  { name: 'Ads Care', price: '$249 a month', text: 'I look after your Facebook and Instagram ads every week, make two new ads a month and text you one line a month on what they brought in. No lock-in. Suits a budget of $20 a day or more.', cta: 'Ask about Ads Care', href: '#contact' },
+  ['Ad Pack', '$249 once', 'Three short videos, three images and the wording, ready for you to run.'],
+  ['Ads Kickstart', '$399 once', 'The Ad Pack, plus I set up one campaign in your own ad account.'],
+  ['Ads Care', '$249 a month', 'I look after your ads every week. No lock-in.'],
+]
+
+const DIY = [
+  ['/guides/google-business-profile-setup', 'google-business-profile', 'Set up your Google Business Profile', '1:36 video and steps'],
+  ['/guides/facebook-page-setup', 'facebook-page', 'Set up your Facebook page', '1:22 video and steps'],
+  ['/guides/how-to-build-a-website', 'build-a-website', 'Build your own website', '1:25 video and steps'],
 ]
 
 const FAQS = [
@@ -81,6 +70,7 @@ const FAQS = [
   ['Can you sort my Google listing on its own?', 'Yes, that is the $350 Google Profile Fix. If you take Get Found within 60 days, the $350 comes off the setup.'],
   ['How long does it take?', 'A free sample homepage in two business days. A full site live on your own domain about a week after you say yes, sooner if you send photos and prices quickly.'],
   ['Who owns the site and the domain?', 'The domain is registered in your name with your ABN from day one. On Get Found the files and copyright are yours after 12 monthly payments. Leave earlier and you keep the domain, and you can take the files by paying the rest of the 12 payments, never more than $948. On Own it they are yours from the start.'],
+  ['What is the 90-day promise?', 'If your site and Google profile have not brought you a real enquiry within 90 days of going live, the $79 a month pauses until one comes. Your site stays online. A real enquiry is a call of 60 seconds or more, a form or a Google message from a new customer. It is not a promise about Google rankings or a number of jobs.'],
   ['Is there a contract?', "No lock-in. Cancel Get Found any time with 30 days' notice, and there is no exit fee. The monthly price is fixed for the first 12 months, and the domain stays yours. Own it has no term at all."],
 ]
 
@@ -99,8 +89,8 @@ function Header() {
           <a href="#samples" onClick={close}>Samples</a>
           <a href="#how" onClick={close}>How it works</a>
           <a href="#price" onClick={close}>Pricing</a>
-          <a href="#ads" onClick={close}>Ads</a>
           <a href="#work" onClick={close}>Work</a>
+          <a href="#ads" onClick={close}>Ads</a>
           <a href="#faq" onClick={close}>Questions</a>
           <a href="/guides">Guides</a>
           <a href="#contact" onClick={close}>Contact</a>
@@ -159,8 +149,8 @@ function Shorts() {
   return (
     <section className="hm-shorts" id="watch">
       <div className="hm-wrap">
-        <h2>The short version</h2>
-        <p className="intro">Four videos, each under 30 seconds. Tap one and turn the sound on.</p>
+        <h2>Rather watch?</h2>
+        <p className="intro">Four videos, 30 seconds or less each. Tap one and turn the sound on.</p>
         <div className="strip">
           {SHORTS.map((v) => (
             <figure key={v.src}>
@@ -198,6 +188,7 @@ function Proof() {
     <section className="hm-proof" id="what">
       <div className="hm-wrap">
         <h2>What every site gets</h2>
+        <p className="intro">A new customer is comparing you with two others. They want your prices, your suburbs and one button to tap. On a Facebook page they have to go looking for all three.</p>
         <div className="grid">
           {PROOF.map((m) => (
             <div className="item" key={m.img}>
@@ -222,7 +213,6 @@ function How() {
             <li key={t}><span className="n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
           ))}
         </ol>
-        <div className="bubble"><b>You, to {PHONE_SHOWN}</b>Hi Matt, I'd like a free sample homepage. My business is Joe's Plumbing in Nerang.</div>
       </div>
     </section>
   )
@@ -248,7 +238,7 @@ function Pricing() {
               <li>Cancel any time on 30 days' notice, with no exit fee</li>
             </ul>
             <Link className="hm-btn light" to="/free-sample">See a free sample first</Link>
-            <p className="note">The domain is in your name from day one. The $79 is fixed for the first 12 months. After 12 monthly payments the files and copyright are yours. Leave earlier and you keep the domain, and taking the files with you never costs more than $948.</p>
+            <p className="note">The $79 is fixed for the first 12 months. After 12 monthly payments the files are yours. Leave earlier and you keep the domain. Taking the files too never costs more than $948.</p>
           </div>
           <div className="others">
             {OTHER_PLANS.map((p) => (
@@ -271,7 +261,7 @@ function Work() {
     <section className="hm-work" id="work">
       <div className="hm-wrap">
         <h2>Recent work</h2>
-        <p className="intro">Two live sites you can open and use. The sample sites above show what yours could look like for your trade.</p>
+        <p className="intro">Two live sites you can open and use. The samples above show what yours could look like for your trade.</p>
         {WORK.map((w, i) => (
           <article className={i % 2 ? 'feat flip' : 'feat'} key={w.key}>
             <a className="shots" href={w.href} {...ext(w.href)} aria-label={`Open ${w.name}`}>
@@ -291,109 +281,36 @@ function Work() {
   )
 }
 
-function Why() {
-  return (
-    <section className="hm-why" id="why">
-      <div className="hm-wrap cols">
-        <div className="vid">
-          <video controls preload="none" playsInline poster="/video/see-it-before-you-pay.jpg" src="/video/see-it-before-you-pay.mp4" aria-label="The offer explained in 27 seconds" />
-          <p>The offer in 27 seconds.</p>
-        </div>
-        <div className="text">
-          <h2>A Facebook page is not a website</h2>
-          <p className="intro">A Facebook page is great for regulars. A new customer comparing three businesses is looking for three things, fast.</p>
-          <ul>
-            {WHY.map(([t, d]) => (<li key={t}><h3>{t}</h3><p>{d}</p></li>))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Guarantee() {
-  return (
-    <section className="hm-band" id="guarantee">
-      <div className="hm-wrap cols">
-        <h2>No enquiry in 90 days? The monthly fee stops.</h2>
-        <div>
-          <p>If your site and Google profile have not brought you a real enquiry within 90 days of going live, the $79 a month pauses until one comes. Your site stays online.</p>
-          <p className="small">A real enquiry is a call of 60 seconds or more, a form or a Google message from a new customer. It is not a promise about Google rankings or a number of jobs.</p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Ads() {
   return (
     <section className="hm-ads" id="ads">
       <div className="hm-wrap">
-        <div className="head">
-          <div>
-            <h2>Ads for your business</h2>
-            <p className="intro">A website waits to be found. Ads go and find people. I make short videos and images for Facebook and Instagram, and I can set them up and run them for you.</p>
-          </div>
-          <div className="eg" aria-hidden="true">
-            <img src="/img/ads/ad-video.jpg" width="540" height="960" alt="" loading="lazy" decoding="async" />
-            <img src="/img/ads/ad-offer.png" width="540" height="540" alt="" loading="lazy" decoding="async" />
-            <img src="/img/ads/ad-price.png" width="540" height="540" alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-        <p className="cap">Above: ads I made for On The Edge.</p>
-        <div className="samples">
-          <h3>Sample ads, by trade</h3>
-          <p className="note">Each one is a sample for a made-up business, about 25 seconds, with sound. Yours uses your name, your prices and your own photos or clips.</p>
-          <div className="strip">
-            {SAMPLE_ADS.map((v) => (
-              <figure key={v.id}>
-                <video controls preload="none" playsInline poster={`/social/sample-ad-${v.id}.jpg`} src={`/social/sample-ad-${v.id}.mp4`} aria-label={`Sample ad for a made-up ${v.label.toLowerCase()}`} />
-                <figcaption>{v.label}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
+        <h2>Ads for your business</h2>
+        <p className="intro">A website waits to be found. Ads go and find people. I make short videos and images for Facebook and Instagram, and the first video is free.</p>
         <div className="rows">
-          {ADS.map((a) => (
-            <div className="row" key={a.name}>
-              <h3>{a.name}</h3>
-              <p className="price">{a.price}</p>
-              <p className="text">{a.text}</p>
-              <a className="link" href={a.href}>{a.cta}</a>
-            </div>
+          {ADS.map(([name, price, text]) => (
+            <div className="row" key={name}><h3>{name}</h3><p className="price">{price}</p><p className="text">{text}</p></div>
           ))}
         </div>
-        <ul className="rules">
-          <li>The ad account and the card are yours. You pay Facebook directly for the ad spend, and my fee is separate.</li>
-          <li>I do not promise a number of leads or sales. Nobody honestly can. I promise the work, and you see every ad before it runs.</li>
-          <li>Fixed prices, no GST added.</li>
-        </ul>
+        <p className="note">You pay Facebook for the ad spend on your own card. My fee is separate, and no GST is added.</p>
+        <Link className="hm-btn" to="/free-ad">See sample ads and get a free one</Link>
       </div>
     </section>
   )
 }
 
-function Trades() {
+function Diy() {
   return (
-    <section className="hm-trades" id="trades">
+    <section className="hm-diy" id="guides">
       <div className="hm-wrap">
-        <h2>Who I build for</h2>
-        <p className="intro">Any business whose customers find it on Google and then call or text. If yours is not here, ask.</p>
-        <ul>{TRADES.map((t) => <li key={t}>{t}</li>)}</ul>
-      </div>
-    </section>
-  )
-}
-
-function Refer() {
-  return (
-    <section className="hm-refer">
-      <div className="row">
-        <div>
-          <h2>Know a business with no website?</h2>
-          <p>Send them my way. If they become a client, I pay you $250 once they have paid, and I tell them about the fee up front.</p>
-        </div>
-        <Link className="hm-btn" to="/refer">How referrals work</Link>
+        <h2>Rather do it yourself?</h2>
+        <p className="intro">Free guides with short videos. No email address needed.</p>
+        <ul>
+          {DIY.map(([href, img, t, d]) => (
+            <li key={href}><a href={href}><img src={`/video/guides/${img}.jpg`} width="1280" height="720" alt="" loading="lazy" decoding="async" /><span><b>{t}</b>{d}</span></a></li>
+          ))}
+        </ul>
+        <a className="link" href="/guides">See all the guides</a>
       </div>
     </section>
   )
@@ -416,11 +333,10 @@ function About() {
         <div className="text">
           <h2>Who you are dealing with</h2>
           <p><b>Matthew Logan</b> builds every site from the Gold Coast, for trades and small businesses anywhere in Australia. I started with free sample homepages for businesses that only had a Facebook page.</p>
-          <p>That is still the deal: see it first, pay nothing unless you want it. Every site goes on a domain in your name, and small changes are done within two business days.</p>
+          <p>That is still the deal: see it first, pay nothing unless you want it.</p>
         </div>
         <dl>
           <div><dt>Based</dt><dd>Gold Coast, Queensland</dd></div>
-          <div><dt>Works with</dt><dd>Small businesses, Australia wide</dd></div>
           <div><dt>Size</dt><dd>One person, no staff</dd></div>
           <div><dt>Phone</dt><dd><a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a></dd></div>
           <div><dt>ABN</dt><dd>30 257 537 267</dd></div>
@@ -485,7 +401,7 @@ function Footer() {
             <li><a href="#samples">Samples</a></li>
             <li><a href="#price">Pricing</a></li>
             <li><a href="#work">Work</a></li>
-            <li><Link to="/refer">Refer a mate</Link></li>
+            <li><Link to="/refer">Refer a business, get $250</Link></li>
           </ul>
           <ul>
             <li>Reach Matt</li>
@@ -521,18 +437,15 @@ export default function App() {
       <main>
         <Hero />
         <Samples />
-        <Shorts />
-        <Why />
-        <Proof />
         <How />
+        <Proof />
         <Pricing />
-        <Guarantee />
-        <Ads />
         <Work />
-        <Trades />
+        <Shorts />
+        <Ads />
+        <Diy />
         <About />
         <Faq />
-        <Refer />
         <Contact />
       </main>
       <Footer />
