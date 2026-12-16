@@ -1,6 +1,8 @@
 // Content for the static SEO pages (trade pages, hub, Gold Coast page).
 // Rules: true statements only, no invented reviews, numbers or clients; no em dashes; Matt's first-person voice.
 
+import { US_PRICES, usd } from '../../src/region.js'
+
 export const PRICE_LINE = '$299 when it goes live, then $79 a month. No lock-in.'
 
 export const SHARED_FAQ = [
@@ -383,7 +385,35 @@ export const SEO_SERVICE = {
 }
 
 // Head details for the existing React routes (each gets its own HTML shell so the raw HTML carries the right title and canonical).
+// The American homepage. Its prices come from src/region.js, like the page itself.
+const usStart = `${usd(US_PRICES.setup)} when it goes live, then ${usd(US_PRICES.monthly)} a month`
+const US_ROUTE = {
+  path: 'us',
+  title: 'Websites for US contractors and local businesses | On The Edge',
+  desc: `Websites for contractors and local service businesses. See your homepage before you pay. ${usStart}, in US dollars. Built by one person in Australia.`,
+  image: 'og-image-us.png',
+  lang: 'en-US',
+  hreflang: true,
+  noscript: `
+      <h1>On The Edge: see your website before you pay</h1>
+      <p>Websites, Google Business Profiles and ads for contractors and local service businesses in the United States, built by Matthew Logan. One person on the Gold Coast, Australia, working online and by email.</p>
+      <p>I build your homepage first, within two business days, using your real business details. You only pay if you keep it: ${usStart} (${usd(US_PRICES.setup + US_PRICES.monthly)} for the first month, ${usd(US_PRICES.setup + 12 * US_PRICES.monthly)} for a full year).</p>
+      <h2>Prices in US dollars</h2>
+      <ul>
+        <li>Get Found: ${usd(US_PRICES.setup)} once when your site goes live, then ${usd(US_PRICES.monthly)} a month. Up to five pages on a domain in your name, tap-to-call, a quote form, your Google Business Profile set up, hosting and small changes within two business days. Cancel any time on 30 days' notice.</li>
+        <li>Own it: ${usd(US_PRICES.own)} once, first year of hosting included, then ${usd(US_PRICES.ownMonthly)} a month.</li>
+        <li>Google Profile Fix: ${usd(US_PRICES.profileFix)} once.</li>
+        <li>Quick jobs from ${usd(US_PRICES.quickFrom)}. Website rescue ${usd(US_PRICES.rescue)} per fix.</li>
+        <li>Ad Pack: ${usd(US_PRICES.adPack)} once for three short videos and three images. The first video is free. Ads Kickstart ${usd(US_PRICES.adsKickstart)} once. Ads Care ${usd(US_PRICES.adsCare)} a month.</li>
+      </ul>
+      <h2>Contact</h2>
+      <p>Email ontheedgeai@ontheedgeau.com with your business name, trade and city. I reply by the next US business day.</p>
+      <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/?region=au">Australian page</a></p>
+    `,
+}
+
 export const ROUTES = [
+  US_ROUTE,
   { path: 'free-sample', title: 'See your site first. Free sample homepage for your trade | On The Edge', desc: 'Tell me your trade and suburb and I build a homepage for your business, free, within two business days. See it on your phone before you pay anything.' },
   { path: 'free-ad', title: 'See your ad first. A free ad video for your business | On The Edge', desc: 'A free short ad video for your business, made before you pay anything. Then an Ad Pack of three videos and three images for $249 once if you want more.' },
   { path: 'review-card', title: 'Free Google review QR card maker for your business | On The Edge', desc: 'Make a printable QR card that takes customers straight to your Google review form. Free, made in your browser.' },

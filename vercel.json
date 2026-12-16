@@ -101,6 +101,10 @@
       "destination": "/guides/facebook-page-vs-website/index.html"
     },
     {
+      "source": "/us",
+      "destination": "/us/index.html"
+    },
+    {
       "source": "/free-sample",
       "destination": "/free-sample/index.html"
     },

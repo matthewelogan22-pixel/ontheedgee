@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from '@formspree/react'
+import { chooseRegion, sendToRegion } from '../region.js'
 import '../free-sample.css'
 
 const PHONE = '+61468825328'
@@ -344,6 +345,9 @@ export default function FreeSample() {
     if (t && TRADES[t.toLowerCase()]) setTrade(TRADES[t.toLowerCase()])
   }, [])
 
+  // This page is Australian. An American visitor gets /us, which has its own form.
+  useEffect(() => { sendToRegion() }, [])
+
   useEffect(() => {
     document.title = 'See your site first. Free sample homepage for your trade | On The Edge'
     let meta = document.querySelector('meta[name="description"]')
@@ -529,6 +533,7 @@ export default function FreeSample() {
                 <li><Link to="/refer">Refer a mate</Link></li>
                 <li><a href="#price">Price</a></li>
                 <li><a href="#faq">Questions</a></li>
+                <li><a href="/us" onClick={() => chooseRegion('us')}>United States</a></li>
               </ul>
             </div>
             <div>

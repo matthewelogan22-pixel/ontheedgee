@@ -1,6 +1,6 @@
 # On The Edge
 
-> On The Edge is Matthew Logan, a one-person web designer on the Gold Coast, Queensland, Australia (ABN 30 257 537 267). He builds websites and sets up Google Business Profiles for Australian tradies and local service businesses. He builds the homepage first, free, within two business days, so the owner sees it before paying anything.
+> On The Edge is Matthew Logan, a one-person web designer on the Gold Coast, Queensland, Australia (ABN 30 257 537 267). He builds websites and sets up Google Business Profiles for tradies, contractors and local service businesses in Australia and the United States, working online. He builds the homepage first, free, within two business days, so the owner sees it before paying anything.
 
 ## Prices (AUD, no GST added)
 - Get Found: $299 once when the site goes live, then $79 a month, no lock-in. Up to five pages on a domain registered in the owner's name, tap-to-call, a quote form, Google Business Profile set up, hosting, and small changes within two business days. If the site has not brought a real enquiry within 90 days of going live, the monthly fee stops until one comes.
@@ -8,11 +8,16 @@
 - Google Profile Fix: $350 once.
 - SEO (more clicks from Google without paying for ads): Google Business Profile, service pages, titles, speed, reviews and Search Console. He looks first, then gives one fixed price before starting. No ranking promises.
 
+## Prices for the United States (US dollars)
+- The same plans at the same numbers, in US dollars, on https://ontheedge.app/us. He works from Australia, has no US office, and replies to email by the next US business day.
+
 ## Contact
-- Text or call 0468 825 328, weekdays 9am to 6pm Queensland time.
+- Australia: text or call 0468 825 328, weekdays 9am to 6pm Queensland time.
+- United States: email ontheedgeai@ontheedgeau.com or use the form on https://ontheedge.app/us
 
 ## Pages
 - [Home](https://ontheedge.app/): the offer, samples, pricing and questions
+- [United States](https://ontheedge.app/us): the same for American contractors and local businesses
 - [Websites for tradies](https://ontheedge.app/websites-for-tradies): what every tradie website needs, by trade
 - [Websites for driving instructors](https://ontheedge.app/websites-for-driving-instructors)
 - [Websites for mechanics](https://ontheedge.app/websites-for-mechanics)

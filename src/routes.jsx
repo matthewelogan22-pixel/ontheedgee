@@ -9,12 +9,13 @@ import FreeAd from './pages/FreeAd.jsx'
 import ReviewCard from './pages/ReviewCard.jsx'
 
 // Shared by the browser entry (main.jsx) and the build-time prerender (entry-server.jsx).
-export const PRERENDER_ROUTES = ['/', '/privacy', '/terms', '/refer', '/free-sample', '/free-ad', '/review-card']
+export const PRERENDER_ROUTES = ['/', '/us', '/privacy', '/terms', '/refer', '/free-sample', '/free-ad', '/review-card']
 
 export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<App />} />
+      <Route path="/us" element={<App region="us" />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/refer" element={<Refer />} />

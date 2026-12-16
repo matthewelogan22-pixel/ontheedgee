@@ -14,13 +14,14 @@ export default function Terms() {
         Back to home
       </Link>
       <h1 className="font-display font-bold text-4xl mb-4">Terms</h1>
-      <p className="text-muted leading-relaxed mb-8">Plain words, no fine print. Last updated 8 November 2026.</p>
+      <p className="text-muted leading-relaxed mb-8">Plain words, no fine print. Last updated 17 December 2026.</p>
 
       <H>Who you are dealing with</H>
       <P>On The Edge is Matthew Logan, a sole trader on the Gold Coast, Queensland, ABN 30 257 537 267. Text or call 0468 825 328, or email ontheedgeai@ontheedgeau.com. Using this site or buying a service means you accept these terms. If a signed agreement says something different, the agreement wins.</P>
 
       <H>Prices</H>
       <P>Every price on this site is the full price. No GST is added, because On The Edge is not registered for GST. The Get Found plan is $299 when your site goes live, then $79 a month. The $299 is invoiced when the site goes live on your own domain, not upfront. A full first year comes to $1,247. Own It is $999 once, which includes the first 12 months of hosting and care, then $29 a month. The Google Profile Fix is $350 once. Quick jobs are quoted as fixed prices before any work starts.</P>
+      <P>Customers in the United States: the prices on the <a href="/us" className="underline underline-offset-4">United States page</a> are in US dollars, and no Australian GST is added to them.</P>
 
       <H>Referral partners</H>
       <P>Some clients come to On The Edge through a partner business, such as a sign writer, printer, bookkeeper or accountant. If a partner introduced you, On The Edge pays that partner a referral fee of $250 (including any GST) after your first payment. You pay nothing extra for this: the price is the same with or without a partner. The partner's name is written on your agreement so you know who was paid, and a bookkeeper or accountant who refers you must also tell you about the fee under their own professional rules.</P>

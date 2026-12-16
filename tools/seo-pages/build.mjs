@@ -502,6 +502,14 @@ function routeShell(r, base) {
     .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(r.title)}" />`)
     .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(r.desc)}" />`)
   if (!html.includes(`href="${url}"`)) throw new Error(`canonical not replaced for ${r.path}`)
+  if (!r.hreflang) html = html.replace(/ *<!-- \/ and \/us only[^\n]*\n(?: *<link rel="alternate" hreflang[^\n]*\n)+/, '')
+  if (html.includes('hreflang') !== Boolean(r.hreflang)) throw new Error(`hreflang lines wrong for ${r.path}`)
+  if (r.lang) html = html.replace('<html lang="en-AU">', `<html lang="${r.lang}">`)
+  if (r.image) html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, (_, tag) => `${tag}${SITE}/${r.image}"`)
+  if (r.noscript) {
+    html = html.replace(/<noscript>[\s\S]*<\/noscript>/, () => `<noscript>${r.noscript}</noscript>`)
+      .replace(/"description": "[^"]*"/, () => `"description": ${JSON.stringify(r.desc)}`)
+  }
   return html
 }
 
@@ -520,7 +528,7 @@ write(`${SEO_SERVICE.slug}/index.html`, seoPage(SEO_SERVICE))
 write('404.html', notFoundPage())
 write(`${GUIDES_INDEX.slug}/index.html`, guidesIndex(GUIDES_INDEX))
 for (const g of GUIDES) write(`${g.slug}/index.html`, guidePage(g))
-const base = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+const base = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\n')
 for (const r of ROUTES) write(`${r.path}/index.html`, routeShell(r, base))
 
 // Vite entries + Vercel rewrites + sitemap
@@ -539,9 +547,9 @@ fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
 const SITE_LASTMOD = '2026-12-15'
-const urls = [['/', 'weekly', '1.0'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
+const urls = [['/', 'weekly', '1.0', '2026-12-17'], ['/us', 'weekly', '0.9', '2026-12-17'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
   ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
-  ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3']]
+  ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3', '2026-12-17']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f, p, d]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${d || SITE_LASTMOD}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join('\n')}

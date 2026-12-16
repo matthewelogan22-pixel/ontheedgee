@@ -85,6 +85,18 @@
   .hm-head nav a:first-child { border-top: 0; }
 }
 
+/* Australia / United States: in the footer, and in the phone menu */
+.hm-region { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.hm-region a, .hm-region b { padding: 10px 0; font-weight: 700; }
+.hm-region a { text-decoration: underline; text-underline-offset: 4px; }
+.hm-head nav .hm-region { display: none; }
+.hm-foot .hm-region b { color: #fff; }
+.hm-foot .hm-region a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1180px) {
+  .hm-head nav .hm-region { display: flex; border-top: 1px solid var(--line); }
+  .hm-head nav .hm-region a { padding: 14px 0; border-top: 0; color: var(--accent); }
+}
+
 /* hero */
 .hm .hm-hero { padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 104px); overflow: hidden; }
 .hm-hero .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: center; }
@@ -98,6 +110,7 @@
 .hm-hero .hform input { flex: 1; min-width: 0; height: 58px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; }
 .hm-hero .hform input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
 .hm-hero .hform .hm-btn { border: 0; cursor: pointer; white-space: nowrap; font-family: inherit; font-weight: 700; }
+.hform .field + .field { margin-top: 16px; }
 .hm-hero .hform .small { margin-top: 10px; font-size: 15.5px; color: var(--muted); }
 .hm-hero .hform .small a { color: var(--ink); font-weight: 700; }
 .hm-hero .hform-done { margin-top: 30px; padding: 18px 20px; border-radius: 12px; background: var(--accent-soft); font-weight: 700; max-width: 540px; }
@@ -287,6 +300,7 @@
 .hm-mbar { display: none; }
 @media (max-width: 760px) {
   .hm-mbar { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); }
+  .hm-mbar.two { grid-template-columns: 1.5fr 1fr; }
   .hm-mbar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; text-decoration: none; }
   .hm-mbar a.main { background: var(--accent); color: #fff; }
   .hm-foot { padding-bottom: 104px; }
@@ -323,7 +337,17 @@
 .hm-contact .way b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.03em; line-height: 1.1; }
 .hm-contact .way span { display: block; margin-top: 6px; font-size: 16px; opacity: 0.9; overflow-wrap: anywhere; }
 .hm-contact .copy { margin-top: 22px; background: none; border: 0; padding: 8px 0; color: #fff; font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-@media (max-width: 760px) { .hm-contact .ways { grid-template-columns: 1fr; } }
+/* the American page has its form here, because /free-sample is Australian */
+.hm-contact .way.still:hover { background: #fff; border-color: #fff; }
+.hm-contact .stack { display: grid; gap: 16px; align-content: start; }
+.hm-contact .hform label { display: block; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.hm-contact .hform input { width: 100%; min-width: 0; height: 56px; padding: 0 16px; border: 2px solid var(--navy); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.hm-contact .hform .row { display: grid; gap: 14px; }
+.hm-contact .hform .hm-btn { font-weight: 700; }
+.hm-contact .hform .small { margin-top: 14px; font-size: 16px; color: var(--muted); }
+.hm-contact .hform .small a { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
+.hm-contact .hform-done { font-weight: 700; font-size: 20px; }
+@media (max-width: 760px) { .hm-contact .ways { grid-template-columns: minmax(0, 1fr); } }
 
 /* footer */
 .hm-foot { background: var(--navy); color: #c3d2f5; padding: 64px 0 28px; font-size: 16px; }
