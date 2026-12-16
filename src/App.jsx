@@ -58,6 +58,13 @@ const ADS = [
   ['Ads Care', '$249 a month', 'I look after your ads every week. No lock-in.'],
 ]
 
+const SEO = [
+  ['Your Google profile', 'Set up so you can show on Google Maps for what you do and where you work.'],
+  ['Pages people search for', 'A clear page for each main job, with your real suburbs on it.'],
+  ['Titles worth clicking', 'The line people see on Google, rewritten to say what you do, where, and why to call you.'],
+  ['More reviews', 'A link and a QR code that go straight to your Google review form.'],
+]
+
 const DIY = [
   ['/guides/google-business-profile-setup', 'google-business-profile', 'Set up your Google Business Profile', '1:36 video and steps'],
   ['/guides/facebook-page-setup', 'facebook-page', 'Set up your Facebook page', '1:22 video and steps'],
@@ -70,6 +77,7 @@ const FAQS = [
   ['Can you sort my Google listing on its own?', 'Yes, that is the $350 Google Profile Fix. If you take Get Found within 60 days, the $350 comes off the setup.'],
   ['How long does it take?', 'A free sample homepage in two business days. A full site live on your own domain about a week after you say yes, sooner if you send photos and prices quickly.'],
   ['Who owns the site and the domain?', 'The domain is registered in your name with your ABN from day one. On Get Found the files and copyright are yours after 12 monthly payments. Leave earlier and you keep the domain, and you can take the files by paying the rest of the 12 payments, never more than $948. On Own it they are yours from the start.'],
+  ['Can you get me more clicks without ads?', 'Yes, that is SEO. I work on your Google profile, your page titles, your service pages and your reviews. It usually takes months, and nobody can promise you first place on Google. I show you the numbers from Google as we go.'],
   ['What is the 90-day promise?', 'If your site and Google profile have not brought you a real enquiry within 90 days of going live, the $79 a month pauses until one comes. Your site stays online. A real enquiry is a call of 60 seconds or more, a form or a Google message from a new customer. It is not a promise about Google rankings or a number of jobs.'],
   ['Is there a contract?', "No lock-in. Cancel Get Found any time with 30 days' notice, and there is no exit fee. The monthly price is fixed for the first 12 months, and the domain stays yours. Own it has no term at all."],
 ]
@@ -90,6 +98,7 @@ function Header() {
           <a href="#how" onClick={close}>How it works</a>
           <a href="#price" onClick={close}>Pricing</a>
           <a href="#work" onClick={close}>Work</a>
+          <a href="#seo" onClick={close}>SEO</a>
           <a href="#ads" onClick={close}>Ads</a>
           <a href="#faq" onClick={close}>Questions</a>
           <a href="/guides">Guides</a>
@@ -281,6 +290,20 @@ function Work() {
   )
 }
 
+function Seo() {
+  return (
+    <section className="hm-seo" id="seo">
+      <div className="hm-wrap">
+        <h2>More clicks without paying for ads</h2>
+        <p className="intro">This is called SEO. I set up your website and Google profile so more people can find you when they search. You do not pay Google for those clicks.</p>
+        <dl>{SEO.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <p className="note">It takes months, not days, and nobody can promise you first place. Your Google profile and pages for your suburbs already come with the $79 plan. Already have a website? I look first, then give you one fixed price.</p>
+        <a className="hm-btn" href="/seo-for-small-business">See how SEO works</a>
+      </div>
+    </section>
+  )
+}
+
 function Ads() {
   return (
     <section className="hm-ads" id="ads">
@@ -401,6 +424,7 @@ function Footer() {
             <li><a href="#samples">Samples</a></li>
             <li><a href="#price">Pricing</a></li>
             <li><a href="#work">Work</a></li>
+            <li><a href="/seo-for-small-business">SEO for small business</a></li>
             <li><Link to="/refer">Refer a business, get $250</Link></li>
           </ul>
           <ul>
@@ -442,6 +466,7 @@ export default function App() {
         <Pricing />
         <Work />
         <Shorts />
+        <Seo />
         <Ads />
         <Diy />
         <About />

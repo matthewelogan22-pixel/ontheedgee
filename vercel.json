@@ -41,6 +41,10 @@
       "destination": "/web-design-gold-coast/index.html"
     },
     {
+      "source": "/seo-for-small-business",
+      "destination": "/seo-for-small-business/index.html"
+    },
+    {
       "source": "/guides",
       "destination": "/guides/index.html"
     },

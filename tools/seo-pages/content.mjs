@@ -326,6 +326,62 @@ export const GOLD_COAST = {
   ],
 }
 
+// The SEO service page. Nothing here promises a position on Google.
+export const SEO_SERVICE = {
+  slug: 'seo-for-small-business',
+  short: 'SEO for small business',
+  title: 'SEO for Small Business, More Clicks Without Ads | On The Edge',
+  desc: 'SEO for Australian small businesses: your Google profile, your pages and your suburbs set up so more people find you without paying for ads. Fixed price first.',
+  h1: 'SEO for small businesses: more clicks without paying for ads',
+  lead: [
+    'SEO means setting up your website and Google profile so people find you when they search for what you do. You do not pay Google for those clicks.',
+    'I fix the parts that matter for a local business, in plain words, for a fixed price agreed before I start.',
+  ],
+  sms: "Hi Matt, can you look at how my business shows up on Google? My website or business name is ",
+  workTitle: 'What I work on',
+  work: [
+    ['Your Google Business Profile', 'This is what shows on Google Maps. I set up your categories, services, suburbs, hours and photos, so Google knows what you do and where.'],
+    ['A page for each main service', 'One page that lists everything is hard to find. A clear page for each main job gives Google something to match when a person searches for it.'],
+    ['The suburbs you really work in', 'Your real service area goes in plain sentences. I do not make fifty copies of one page with the suburb name swapped, because Google treats those as spam.'],
+    ['Titles people want to click', 'The blue heading and the two lines under it decide who gets the click. I rewrite yours to say what you do, where, and why to pick you.'],
+    ['Speed and phones', 'Slow pages and tiny buttons lose people after they click. I shrink heavy pictures and put Call and Text where a thumb can reach.'],
+    ['Reviews, asked for properly', 'I give you a link and a QR code that go straight to your Google review form. No fake reviews and no paying for them.'],
+    ['Answers to what customers ask', 'Short, useful pages on prices, timing and common problems bring in people who are still deciding.'],
+    ['Checking it in Google', 'I set up Google Search Console in your name, so you can see which searches show your business and which ones get clicks.'],
+  ],
+  compareTitle: 'SEO or ads?',
+  compare: {
+    head: ['', 'SEO', 'Ads'],
+    rows: [
+      ['Cost per click', 'Nothing to Google', 'You pay each time, or for each view'],
+      ['How fast', 'Slow. Think months', 'Can start the same week'],
+      ['When you stop paying', 'Your pages stay up and can keep bringing people', 'The clicks stop'],
+      ['Best for', 'Steady work over time', 'Filling the next few weeks'],
+    ],
+  },
+  compareNote: 'Plenty of businesses do the basics of SEO first, then use ads for quiet weeks. I do both, so ask me which suits you.',
+  truthTitle: 'What nobody can promise',
+  truth: [
+    'No one can promise you first place on Google. Google says so itself, and says to find someone else if an SEO guarantees it.',
+    'It takes time, and it depends on your trade, your suburb and who else is there. I will tell you what I changed and show you the numbers from Google, good or bad.',
+  ],
+  priceTitle: 'What it costs',
+  prices: [
+    ['Already in the $79 a month website plan', 'Your Google Business Profile set up, and pages written for your trade and your suburbs. Plus $299 once, when your site goes live.'],
+    ['Google Profile Fix, $350 once', 'Only the Google Maps side, set up properly, with a review QR code.'],
+    ['Website Rescue, $149 per fix', 'You have a site and one thing is wrong with it. The price is agreed before I start.'],
+    ['A bigger SEO job', 'New service pages, rewritten titles, speed and Search Console on the site you already have. I look first, then give you one fixed price before any work starts.'],
+  ],
+  faq: [
+    ['How long does SEO take?', 'Usually months, not days. Google has to find the changes, and then compare you with everyone else nearby. A Google Business Profile often moves sooner than a website.'],
+    ['Can you get me to number one on Google?', 'Nobody can promise that, and Google warns people about anyone who does. What I can do is fix what is holding you back and show you the numbers.'],
+    ['Do you work on a website somebody else built?', 'Yes, as long as you can give me access. I look at it first and tell you if it is worth fixing or cheaper to replace.'],
+    ['Do I need SEO if I only have a Facebook page?', 'Start with a Google Business Profile, because it is free to have and it shows on Maps. A website comes next, so your services and suburbs have pages of their own.'],
+    ['Can I do it myself?', 'A lot of it, yes. My free guides cover the Google profile, reviews and prices step by step. I am here for when you would rather be on the tools.'],
+  ],
+  related: ['guides/google-business-profile-setup', 'guides/local-google-searches-into-calls', 'guides/get-more-google-reviews', 'guides/lower-your-bounce-rate'],
+}
+
 // Head details for the existing React routes (each gets its own HTML shell so the raw HTML carries the right title and canonical).
 export const ROUTES = [
   { path: 'free-sample', title: 'See your site first. Free sample homepage for your trade | On The Edge', desc: 'Tell me your trade and suburb and I build a homepage for your business, free, within two business days. See it on your phone before you pay anything.' },

@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { TRADES, HUB, GOLD_COAST, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES } from './content.mjs'
+import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES } from './content.mjs'
 import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
 import { SETUP_GUIDES } from './guides-setup.mjs'
 
@@ -86,7 +86,7 @@ function footer() {
         </div>
         <ul><li class="h">Websites by trade</li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
         <ul><li class="h">Guides</li>${GUIDES.slice(0, 8).map((g) => `<li><a href="/${g.slug}">${esc(g.short)}</a></li>`).join('')}<li><a href="/guides">All ${GUIDES.length} guides</a></li></ul>
-        <ul><li class="h">Reach Matt</li><li><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text ${PHONE_SHOWN}</a></li><li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li><li><a href="/web-design-gold-coast">Gold Coast, Queensland</a></li><li><a href="/refer">Refer a business, get $250</a></li></ul>
+        <ul><li class="h">Reach Matt</li><li><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text ${PHONE_SHOWN}</a></li><li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li><li><a href="/web-design-gold-coast">Gold Coast, Queensland</a></li><li><a href="/seo-for-small-business">SEO for small business</a></li><li><a href="/refer">Refer a business, get $250</a></li></ul>
       </div>
       <p class="sp-legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
     </div>
@@ -248,6 +248,68 @@ function goldCoastPage(g) {
         <p>Browse by trade: ${TRADES.map((t) => `<a href="/${t.slug}">${esc(t.short.toLowerCase())}</a>`).join(', ')}.</p></div>
       </div>
     </section>${HOW}${PRICE}${faqBlock('Questions Gold Coast businesses ask', faq)}${CTA_BAND}
+  </main>${footer()}
+  </body>
+</html>
+`
+}
+
+// The SEO service page: its own buttons, because a visitor here wants their Google results looked at, not a sample homepage.
+function seoPage(s) {
+  const crumbs = [['/', 'Home'], [`/${s.slug}`, s.short]]
+  const service = { '@context': 'https://schema.org', '@type': 'Service', name: 'SEO for small business', serviceType: 'Search engine optimisation', description: s.desc, url: `${SITE}/${s.slug}`, provider: PROVIDER, areaServed: { '@type': 'Country', name: 'Australia' } }
+  const related = s.related.map((x) => GUIDES.find((g) => g.slug === x)).map((g) => `<li><a href="/${g.slug}"><b>${esc(g.h1)}</b><span>${esc(g.blurb)}</span></a></li>`).join('')
+  const feats = (rows) => `<dl class="sp-feats">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`
+  return `${head({ title: s.title, desc: s.desc, slug: s.slug, extraLd: [service, faqLd(s.faq), crumbLd(crumbs)] })}
+  <body>${HEADER}
+  <main>
+    <section class="sp-hero">
+      <div class="sp-wrap">
+        <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <span aria-current="page">${esc(s.short)}</span></nav>
+        <h1>${esc(s.h1)}</h1>
+        ${s.lead.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${esc(p)}</p>`).join('\n        ')}
+        <div class="sp-ctas">
+          <a class="sp-btn" href="${SMS(s.sms)}">Text me your website</a>
+          <a class="sp-btn sp-btn-ghost" href="tel:${PHONE}">Call ${PHONE_SHOWN}</a>
+        </div>
+        <p class="sp-price-line">No website yet? Text me your business name instead.</p>
+      </div>
+    </section>
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>${esc(s.workTitle)}</h2>
+        ${feats(s.work)}
+      </div>
+    </section>
+    <section class="sp-sec sp-alt">
+      <div class="sp-wrap"><div class="sp-article">
+        <h2>${esc(s.compareTitle)}</h2>
+        ${block({ table: s.compare }).replace('class="sp-table"', 'class="sp-table fit"')}
+        <p>${esc(s.compareNote)}</p>
+        <h2>${esc(s.truthTitle)}</h2>
+        ${s.truth.map((p) => `<p>${esc(p)}</p>`).join('')}
+        <p class="sp-sources">From Google: <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo" rel="noopener">Do you need an SEO?</a></p>
+      </div></div>
+    </section>
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>${esc(s.priceTitle)}</h2>
+        ${feats(s.prices)}
+      </div>
+    </section>${faqBlock('Questions people ask about SEO', s.faq)}
+    <section class="sp-sec sp-alt">
+      <div class="sp-wrap">
+        <h2>Rather do it yourself?</h2>
+        <ul class="sp-guides">${related}</ul>
+      </div>
+    </section>
+    <section class="sp-band">
+      <div class="sp-wrap">
+        <h2>Want me to look at how you show up on Google?</h2>
+        <p>Text me your website or business name. I will tell you what I would fix and what it costs before any work starts.</p>
+        <div class="sp-ctas"><a class="sp-btn sp-btn-light" href="${SMS(s.sms)}">Text ${PHONE_SHOWN}</a><a class="sp-btn sp-btn-ghost-light" href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></div>
+      </div>
+    </section>
   </main>${footer()}
   </body>
 </html>
@@ -454,6 +516,7 @@ function write(rel, content) {
 for (const t of TRADES) write(`${t.slug}/index.html`, tradePage(t))
 write(`${HUB.slug}/index.html`, hubPage(HUB))
 write(`${GOLD_COAST.slug}/index.html`, goldCoastPage(GOLD_COAST))
+write(`${SEO_SERVICE.slug}/index.html`, seoPage(SEO_SERVICE))
 write('404.html', notFoundPage())
 write(`${GUIDES_INDEX.slug}/index.html`, guidesIndex(GUIDES_INDEX))
 for (const g of GUIDES) write(`${g.slug}/index.html`, guidePage(g))
@@ -461,7 +524,7 @@ const base = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
 for (const r of ROUTES) write(`${r.path}/index.html`, routeShell(r, base))
 
 // Vite entries + Vercel rewrites + sitemap
-const staticSlugs = [HUB.slug, ...TRADES.map((t) => t.slug), GOLD_COAST.slug, GUIDES_INDEX.slug, ...GUIDES.map((g) => g.slug)]
+const staticSlugs = [HUB.slug, ...TRADES.map((t) => t.slug), GOLD_COAST.slug, SEO_SERVICE.slug, GUIDES_INDEX.slug, ...GUIDES.map((g) => g.slug)]
 const routeSlugs = ROUTES.map((r) => r.path)
 const allSlugs = [...staticSlugs, ...routeSlugs]
 fs.writeFileSync(path.join(ROOT, 'tools/seo-pages/entries.json'), JSON.stringify(allSlugs, null, 2) + '\n')
@@ -476,7 +539,7 @@ fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
 const SITE_LASTMOD = '2026-12-15'
-const urls = [['/', 'weekly', '1.0'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'],
+const urls = [['/', 'weekly', '1.0'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
   ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
   ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
