@@ -45,6 +45,34 @@
       "destination": "/guides/index.html"
     },
     {
+      "source": "/guides/google-business-profile-setup",
+      "destination": "/guides/google-business-profile-setup/index.html"
+    },
+    {
+      "source": "/guides/facebook-page-setup",
+      "destination": "/guides/facebook-page-setup/index.html"
+    },
+    {
+      "source": "/guides/how-to-build-a-website",
+      "destination": "/guides/how-to-build-a-website/index.html"
+    },
+    {
+      "source": "/guides/website-cost-australia",
+      "destination": "/guides/website-cost-australia/index.html"
+    },
+    {
+      "source": "/guides/get-more-google-reviews",
+      "destination": "/guides/get-more-google-reviews/index.html"
+    },
+    {
+      "source": "/guides/choose-a-domain-name",
+      "destination": "/guides/choose-a-domain-name/index.html"
+    },
+    {
+      "source": "/guides/lower-your-bounce-rate",
+      "destination": "/guides/lower-your-bounce-rate/index.html"
+    },
+    {
       "source": "/guides/prices-and-service-areas",
       "destination": "/guides/prices-and-service-areas/index.html"
     },

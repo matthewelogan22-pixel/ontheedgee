@@ -4,7 +4,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { TRADES, HUB, GOLD_COAST, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES } from './content.mjs'
-import { GUIDES, GUIDES_INDEX } from './guides.mjs'
+import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
+import { SETUP_GUIDES } from './guides-setup.mjs'
+
+const GUIDES = [...SETUP_GUIDES, ...WEBSITE_GUIDES]
+// Length and transcript of each guide video. Written by brand/video/guides/make.py in the outreach repo.
+const VIDEOS = JSON.parse(fs.readFileSync(new URL('./videos.json', import.meta.url), 'utf8'))
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const SITE = 'https://ontheedge.app'
@@ -80,7 +85,7 @@ function footer() {
           <p>Websites for small businesses, Australia wide. You see yours before you pay.</p>
         </div>
         <ul><li class="h">Websites by trade</li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
-        <ul><li class="h">Guides</li>${GUIDES.map((g) => `<li><a href="/${g.slug}">${esc(g.short)}</a></li>`).join('')}<li><a href="/guides">All guides</a></li></ul>
+        <ul><li class="h">Guides</li>${GUIDES.slice(0, 8).map((g) => `<li><a href="/${g.slug}">${esc(g.short)}</a></li>`).join('')}<li><a href="/guides">All ${GUIDES.length} guides</a></li></ul>
         <ul><li class="h">Reach Matt</li><li><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text ${PHONE_SHOWN}</a></li><li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li><li><a href="/web-design-gold-coast">Gold Coast, Queensland</a></li><li><a href="/refer">Refer a business, get $250</a></li></ul>
       </div>
       <p class="sp-legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
@@ -254,6 +259,29 @@ const inline = (s) => esc(s)
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>')
 
+const clock = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`
+
+function videoBlock(g) {
+  const v = VIDEOS[g.video]
+  return `
+    <section class="sp-sec sp-video">
+      <div class="sp-wrap">
+        <h2>Watch how it is done (${clock(v.seconds)})</h2>
+        <video controls preload="none" playsinline width="1280" height="720" poster="/video/guides/${g.video}.jpg" aria-label="${esc(v.title)}">
+          <source src="/video/guides/${g.video}.mp4" type="video/mp4" />
+          <track kind="captions" src="/video/guides/${g.video}.vtt" srclang="en-AU" label="English" default />
+        </video>
+        <details class="sp-transcript"><summary>Read the words instead (${clock(v.seconds)})</summary>${v.lines.map((l) => `<p>${esc(l)}</p>`).join('')}<p class="note">Computer voice. Businesses shown are made up.</p></details>
+      </div>
+    </section>`
+}
+
+const videoLd = (g) => {
+  const v = VIDEOS[g.video]
+  return { '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.desc, thumbnailUrl: [`${SITE}/video/guides/${g.video}.jpg`], uploadDate: `${g.published}T09:00:00+10:00`,
+    duration: `PT${Math.floor(v.seconds / 60)}M${Math.round(v.seconds % 60)}S`, contentUrl: `${SITE}/video/guides/${g.video}.mp4`, inLanguage: 'en-AU', transcript: v.lines.join(' '), publisher: { '@id': `${SITE}/#business` } }
+}
+
 function block(b) {
   if (typeof b === 'string') return `<p>${inline(b)}</p>`
   if (b.h3) return `<h3>${inline(b.h3)}</h3>`
@@ -286,7 +314,7 @@ function guidePage(g) {
   const related = g.related.map((s) => GUIDES.find((x) => x.slug === s)).map((x) => `<li><a href="/${x.slug}"><b>${esc(x.h1)}</b><span>${esc(x.blurb)}</span></a></li>`).join('')
   const sections = g.sections.map((s) => `<h2>${inline(s.h2)}</h2>\n        ${s.body.map(block).join('\n        ')}`).join('\n        ')
   const check = g.checklist ? block({ box: { title: 'Quick checklist', items: g.checklist } }) : ''
-  return `${head({ title: g.title, desc: g.desc, slug: g.slug, extraLd: [article, faqLd(g.faq), crumbLd(crumbs)] }).replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />')}
+  return `${head({ title: g.title, desc: g.desc, slug: g.slug, extraLd: [article, ...(g.video ? [videoLd(g)] : []), faqLd(g.faq), crumbLd(crumbs)] }).replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />')}
   <body>${HEADER}
   <main>
     <section class="sp-hero sp-guide-hero">
@@ -296,11 +324,12 @@ function guidePage(g) {
         <p class="sp-byline">By <b>Matthew Logan</b>, web designer on the Gold Coast · <time datetime="${g.updated || g.published}">${niceDate(g.updated || g.published)}</time> · ${readMins(g)} min read</p>
         ${g.intro.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${inline(p)}</p>`).join('\n        ')}
       </div>
-    </section>
+    </section>${g.video ? videoBlock(g) : ''}
     <section class="sp-sec">
       <div class="sp-wrap"><article class="sp-article">
         ${sections}
         ${check}
+        ${g.sources ? `<p class="sp-sources">Checked ${niceDate(g.updated || g.published)} against: ${g.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join(', ')}.</p>` : ''}
       </article></div>
     </section>${faqBlock('Questions people ask', g.faq)}
     <section class="sp-sec sp-alt">
@@ -315,6 +344,8 @@ function guidePage(g) {
 </html>
 `
 }
+
+const guideList = (list) => list.map((g) => `<li><a href="/${g.slug}"><b>${esc(g.h1)}</b><span>${esc(g.blurb)}</span></a></li>`).join('')
 
 function guidesIndex(ix) {
   const crumbs = [['/', 'Home'], ['/guides', 'Guides']]
@@ -332,8 +363,20 @@ function guidesIndex(ix) {
     </section>
     <section class="sp-sec">
       <div class="sp-wrap">
-        <h2>All guides</h2>
-        <ul class="sp-guides">${GUIDES.map((g) => `<li><a href="/${g.slug}"><b>${esc(g.h1)}</b><span>${esc(g.blurb)}</span></a></li>`).join('')}</ul>
+        <h2>Start here: three jobs to do yourself</h2>
+        <ul class="sp-vids">${GUIDES.filter((g) => g.video).map((g) => `<li><a href="/${g.slug}"><img src="/video/guides/${g.video}.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" /><b>${esc(g.h1)}</b><span>${clock(VIDEOS[g.video].seconds)} video and full steps</span></a></li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>Costs, reviews and getting found</h2>
+        <ul class="sp-guides">${guideList(SETUP_GUIDES.filter((g) => !g.video))}</ul>
+      </div>
+    </section>
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>Get more from your website</h2>
+        <ul class="sp-guides">${guideList(WEBSITE_GUIDES)}</ul>
       </div>
     </section>
     <section class="sp-sec sp-alt">
@@ -434,7 +477,7 @@ fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
 const SITE_LASTMOD = '2026-12-15'
 const urls = [['/', 'weekly', '1.0'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'],
-  ['/guides', 'monthly', '0.7'], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
+  ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
   ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -4,12 +4,12 @@
 
 export const GUIDES_INDEX = {
   slug: 'guides',
-  title: 'Website Guides for Tradies and Small Businesses | On The Edge',
-  desc: 'Plain guides on getting more calls from your website: prices, service areas, Google, photos, and what a website should cost. Written by a Gold Coast web designer.',
+  title: 'Free Website and Google Guides for Small Business | On The Edge',
+  desc: 'Free how-to guides and videos for small businesses: set up your Google profile and Facebook page, build a website, get reviews, and what it should cost.',
   h1: 'Guides for tradies and small businesses',
   lead: [
-    'Short, practical guides on getting more calls and quote requests from your website. No jargon, and nothing you need to pay for to use them.',
-    'I am Matthew Logan, a web designer on the Gold Coast. I build websites for tradies and local service businesses across Australia, and these are the questions they ask me most.',
+    'Free guides and short videos on getting found and getting more calls: your Google profile, your Facebook page and your website. No jargon, and no email address needed.',
+    'I am Matthew Logan, a web designer on the Gold Coast. I build websites for tradies and local service businesses across Australia. These guides cover the parts you can do yourself.',
   ],
 }
 
@@ -216,7 +216,7 @@ export const GUIDES = [
       ['How long until my website shows up on Google?', 'Google often finds a new page within days or a few weeks once it knows the page exists. Ranking well for busy searches takes longer, often months, and depends on your competition and your reviews.'],
       ['Should I pay for Google Ads instead?', 'Ads can bring calls straight away, but they stop the day you stop paying, and they work best when the page they send people to already does the jobs in this guide. Get the website right first.'],
     ],
-    related: ['guides/prices-and-service-areas', 'guides/facebook-page-vs-website'],
+    related: ['guides/google-business-profile-setup', 'guides/lower-your-bounce-rate', 'guides/prices-and-service-areas', 'guides/facebook-page-vs-website'],
   },
 
   {
@@ -492,7 +492,7 @@ export const GUIDES = [
       ['Can I switch from monthly to owning it later?', 'With me, yes. On Get Found the site\'s files become yours after 12 monthly payments. If you leave earlier you keep your domain, and you can take the files by paying the rest of the 12 payments. Other designers have their own rules, so ask.'],
       ['What does a small business website cost in Australia?', 'It varies a lot, from free do-it-yourself builders to many thousands for a custom build. For a small service business, compare the total cost over two years and what is included, not just the headline price.'],
     ],
-    related: ['guides/website-photos-and-details-checklist', 'guides/facebook-page-vs-website'],
+    related: ['guides/website-cost-australia', 'guides/website-photos-and-details-checklist'],
   },
 
   {
@@ -546,7 +546,7 @@ export const GUIDES = [
       {
         h2: 'Use both, for different jobs',
         body: [
-          'The strongest setup is usually all three: a Google Business Profile so you show up on the map, a website that answers questions and gets the call, and a Facebook page for regulars and community groups. Link each one to the others, and keep your name, phone number and areas the same on all three.',
+          'The strongest setup is usually all three: a Google Business Profile so you show up on the map, a website that answers questions and gets the call, and a Facebook page for regulars and community groups. Link each one to the others, and keep your name, phone number and areas the same on all three. There are step-by-step guides for the [Google profile](/guides/google-business-profile-setup) and the [Facebook page](/guides/facebook-page-setup).',
         ],
       },
       {
@@ -567,6 +567,6 @@ export const GUIDES = [
       ['What is the cheapest way to get a website?', 'Do-it-yourself builders cost little but take time to set up well. Paying someone costs more and saves the time. Either way, get the domain in your own name.'],
       ['Can my Facebook page link to my website?', 'Yes. Add your website address to your page details, and put your Facebook link on your website.'],
     ],
-    related: ['guides/local-google-searches-into-calls', 'guides/website-subscription-or-one-off-payment'],
+    related: ['guides/facebook-page-setup', 'guides/google-business-profile-setup', 'guides/local-google-searches-into-calls', 'guides/website-cost-australia'],
   },
 ]

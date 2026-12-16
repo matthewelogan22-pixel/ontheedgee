@@ -47,6 +47,10 @@
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 .hm-btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+/* .hm a sets color: inherit and outranks .hm-btn, which left link buttons with dark text on blue */
+.hm a.hm-btn { color: #fff; }
+.hm a.hm-btn.ghost { color: var(--accent); }
+.hm a.hm-btn.light { color: var(--navy); }
 .hm-btn:active { transform: scale(0.98); }
 .hm-btn.ghost { background: transparent; color: var(--accent); }
 .hm-btn.ghost:hover { background: var(--accent-soft); }

@@ -149,12 +149,28 @@ h2 { font-size: clamp(30px, 4vw, 46px); max-width: 20ch; }
 .sp-guides span { display: block; margin-top: 6px; color: var(--muted); font-size: 15.5px; }
 .sp-guides a:hover b { text-decoration: underline; }
 
+/* guide videos */
+.sp-video { background: var(--surface); border-top: 0; padding-block: clamp(40px, 6vw, 72px); }
+.sp-video video { display: block; width: 100%; max-width: 920px; height: auto; aspect-ratio: 16 / 9; margin: 26px 0 0; border-radius: 14px; background: var(--navy); }
+.sp-transcript { max-width: 740px; margin: 18px 0 0; }
+.sp-transcript summary { cursor: pointer; font-weight: 700; padding: 10px 0; color: var(--accent-dark); }
+.sp-transcript p { margin: 10px 0 0; }
+.sp-transcript .note { color: var(--muted); font-size: 15px; }
+.sp-sources { margin: 40px 0 0 !important; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.sp-vids { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.sp-vids a { display: block; position: relative; color: var(--ink); text-decoration: none; }
+.sp-vids a::after { content: ""; position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 44 44%27%3E%3Cpath d=%27M17 13l15 9-15 9z%27 fill=%27%23fff%27/%3E%3C/svg%3E"); }
+.sp-vids img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; }
+.sp-vids b { display: block; margin-top: 14px; font-family: var(--display); font-size: 21px; line-height: 1.25; color: var(--accent-dark); }
+.sp-vids span { display: block; margin-top: 6px; color: var(--muted); font-size: 15.5px; }
+.sp-vids a:hover b { text-decoration: underline; }
+
 /* phone call bar */
 .sp-bar { display: none; }
 @media (max-width: 760px) {
   body { font-size: 16.5px; }
   .sp-head nav a:not(.sp-btn) { display: none; }
-  .sp-two, .sp-feats, .sp-steps, .sp-price-grid, .sp-trades, .sp-guides, .sp-foot-cols { grid-template-columns: minmax(0, 1fr); }
+  .sp-two, .sp-feats, .sp-steps, .sp-price-grid, .sp-trades, .sp-guides, .sp-vids, .sp-foot-cols { grid-template-columns: minmax(0, 1fr); }
   .sp-two { gap: 20px; }
   .sp-ctas .sp-btn { width: 100%; }
   .sp-bar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--ink); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -6px 18px rgba(11, 18, 32, .18); }

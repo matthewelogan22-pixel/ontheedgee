@@ -38,7 +38,7 @@
 .fs p { margin: 0; }
 .fs h1, .fs h2, .fs h3 { margin: 0; font-family: var(--display); font-weight: 900; letter-spacing: -0.03em; line-height: 0.92; text-wrap: balance; }
 .fs img { display: block; max-width: 100%; height: auto; }
-.fs button { font: inherit; color: inherit; }
+:where(.fs) button { font: inherit; color: inherit; }
 .fs :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .fs .wrap { padding-left: var(--m); padding-right: var(--m); }
 .fs .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }

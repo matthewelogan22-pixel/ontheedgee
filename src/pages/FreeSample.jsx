@@ -118,7 +118,7 @@ function PhoneDemo() {
         <div className="fs-screen">
           <img
             className={swapping ? 'swapping' : ''}
-            src={`/img/samples/${s.slug}.jpg`}
+            src={`/img/samples/${s.slug}.webp`}
             width="780"
             height="1688"
             alt={`The sample homepage for ${s.name}, as it looks on a phone`}
@@ -429,7 +429,7 @@ export default function FreeSample() {
         {SAMPLES.map((s, n) => (
           <img
             key={s.slug}
-            src={`/img/samples/${s.slug}.jpg`}
+            src={`/img/samples/${s.slug}.webp`}
             width="390"
             height="844"
             alt={`The sample homepage for ${s.name}`}

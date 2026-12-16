@@ -102,6 +102,7 @@ function Header() {
           <a href="#ads" onClick={close}>Ads</a>
           <a href="#work" onClick={close}>Work</a>
           <a href="#faq" onClick={close}>Questions</a>
+          <a href="/guides">Guides</a>
           <a href="#contact" onClick={close}>Contact</a>
         </nav>
         <a className="tel" href={`tel:${PHONE}`}>{PHONE_SHOWN}</a>
@@ -182,7 +183,7 @@ function Samples() {
         <div className="strip">
           {SAMPLES.map((s) => (
             <a key={s.slug} href={s.href || `/preview/sample-${s.slug}.html`}>
-              <div className="hm-phone"><img src={`/img/samples/${s.slug}.jpg`} width="390" height="844" alt={`Sample homepage for a ${s.trade.toLowerCase()}`} loading="lazy" decoding="async" /></div>
+              <div className="hm-phone"><img src={`/img/samples/${s.slug}.webp`} width="390" height="844" alt={`Sample homepage for a ${s.trade.toLowerCase()}`} loading="lazy" decoding="async" /></div>
               <span>{s.trade}</span>
             </a>
           ))}
@@ -502,7 +503,7 @@ function Footer() {
           </ul>
         </div>
         <p className="trades">
-          Websites for <a href="/websites-for-tradies">tradies</a>, <a href="/websites-for-driving-instructors">driving instructors</a>, <a href="/websites-for-mechanics">mechanics</a>, <a href="/websites-for-electricians">electricians</a>, <a href="/websites-for-plumbers">plumbers</a>, <a href="/websites-for-cleaners">cleaners</a>, <a href="/websites-for-hairdressers-and-barbers">hair salons and barbers</a>, <a href="/websites-for-landscapers">landscapers</a> and <a href="/websites-for-dog-groomers">dog groomers</a>. Plain <a href="/guides">guides for tradies</a> on prices, Google and what a website should cost.
+          Websites for <a href="/websites-for-tradies">tradies</a>, <a href="/websites-for-driving-instructors">driving instructors</a>, <a href="/websites-for-mechanics">mechanics</a>, <a href="/websites-for-electricians">electricians</a>, <a href="/websites-for-plumbers">plumbers</a>, <a href="/websites-for-cleaners">cleaners</a>, <a href="/websites-for-hairdressers-and-barbers">hair salons and barbers</a>, <a href="/websites-for-landscapers">landscapers</a> and <a href="/websites-for-dog-groomers">dog groomers</a>. Free <a href="/guides">guides and videos</a>: <a href="/guides/google-business-profile-setup">set up your Google profile</a>, <a href="/guides/facebook-page-setup">set up a Facebook page</a>, <a href="/guides/how-to-build-a-website">build a website</a> and <a href="/guides/website-cost-australia">what a website costs</a>.
         </p>
         <p className="legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price.</p>
       </div>

@@ -19,10 +19,10 @@ export default {
         deep: '#0A1F5C',
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', 'serif'],
-        body: ['"Inter"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Red Hat Display"', 'system-ui', 'sans-serif'],
+        serif: ['"Red Hat Display"', 'sans-serif'],
+        body: ['"Red Hat Text"', 'system-ui', 'sans-serif'],
+        mono: ['"Red Hat Text"', 'sans-serif'],
       },
       borderRadius: {
         '2.5xl': '1.25rem',

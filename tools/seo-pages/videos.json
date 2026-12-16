@@ -1,0 +1,49 @@
+{
+  "google-business-profile": {
+    "title": "How to set up a Google Business Profile",
+    "desc": "Set up a free Google Business Profile step by step: name, category, service area, video verification, photos and reviews. For Australian small businesses.",
+    "seconds": 96,
+    "lines": [
+      "When someone searches for a plumber near them, Google shows a map with a few businesses on it. A free Google Business Profile is how you get on that map. Here is how to set one up.",
+      "Step one. On a computer, sign in to a Google account you will keep, and go to business.google.com. Type your business name exactly as it appears on your invoices. Do not add extra keywords, because that can get you suspended.",
+      "Step two. Choose your main category. This tells Google which searches you belong in, so pick the most specific one. Plumber, not contractor. Pet groomer, not pet store.",
+      "Step three. If customers come to you, add your address. If you go to them, say no to a shopfront and list the suburbs you cover instead. If you work from home, keep your home address hidden.",
+      "Step four. Add the phone number you actually answer, and your website if you have one.",
+      "Step five. Verify the business. Google picks the method, and it is often a video. Film for at least thirty seconds in one go on your phone. Show a street sign near you, then your tools or your van, then something that proves it is yours, like unlocking the van or showing an invoice. The check can take up to five working days.",
+      "Step six. Add your hours, your services, and photos of your own work. Then ask every customer for a review. Never offer a discount for one. Google bans it.",
+      "Google says you cannot pay for a better spot on the map. A complete profile and honest reviews are what help. The full written steps are at ontheedge.app."
+    ]
+  },
+  "facebook-page": {
+    "title": "How to set up a Facebook page for your business",
+    "desc": "Set up a Facebook page for a small business: create the page, write the bio, add the call button, post three things first, and protect it from hackers.",
+    "seconds": 82,
+    "lines": [
+      "Someone hears about your business and looks you up on Facebook. If the page is empty, they start to wonder if you are still trading. Here is how to set one up properly.",
+      "Step one. On a computer, log in to Facebook and click Pages. Then click Create page, choose Public page, and get started.",
+      "Step two. Add your business name and a category, then write a short bio. Say what you do, where you do it, and how to book. Skip the slogan.",
+      "Step three. Add your phone number, your hours, and your website if you have one. If you work from home, leave your street address out and just name your area.",
+      "Step four. Use your logo or your face as the profile picture, and a photo of your own work as the cover.",
+      "Step five. Set the button at the top of your page. For most trades and services, make it call you. Then test it on your phone.",
+      "Step six. Before you invite anyone, put up three posts. Who you are, a job you have finished, and how to book.",
+      "Step seven. Protect the page. Turn on two-factor authentication for your own account, and give one person you trust full control, so you never get locked out.",
+      "Last, link it to your website and your Google profile, with the same name, phone number and area on all of them. The full written steps are at ontheedge.app."
+    ]
+  },
+  "build-a-website": {
+    "title": "How to build a website for your small business",
+    "desc": "How to build a small business website in Australia, in order: one goal, a domain in your own name, builder or designer, words and photos, testing, and telling Google.",
+    "seconds": 85,
+    "lines": [
+      "Thinking about a website for your business? Here is what to do, in order, whether you build it yourself or pay someone.",
+      "Step one. Decide the one thing you want visitors to do. Call, book, or buy. Everything on the site should lead to that.",
+      "Step two. Get a domain name. For a .com.au you need an ABN or ACN, and the name has to connect to your business. Register it in your own name, even if someone else builds the site.",
+      "Step three. Choose who builds it. A website builder costs less money and more of your time. A designer costs more money and less of your time. Both are fine. A half-finished site is not.",
+      "Step four. Collect your services, your prices, the suburbs you cover, your hours, and photos of your own work. This is the part that holds most people up.",
+      "Step five. Write the top of your homepage first. On a phone, without scrolling, people should see what you do, where you do it, and how to call you.",
+      "Step six. Test it on your own phone. Tap the number and check it rings. Send yourself the form and check it arrives.",
+      "Step seven. Add the website to your Google Business Profile and your Facebook page, and set up Google Search Console, which is free.",
+      "If you only remember one thing, start with the words, not the colours. The full written steps are at ontheedge.app."
+    ]
+  }
+}
