@@ -216,7 +216,7 @@ export default function ReviewCard() {
   }
 
   return (
-    <div className="fs js fa rc">
+    <div className="fs fa rc">
       <header className="wrap rc-head">
         <div className="fs-top">
           <Link to="/" className="mark">On The Edge</Link>

@@ -80,7 +80,7 @@ export default function FreeAd() {
   }, [])
 
   return (
-    <div className="fs js fa" ref={rootRef}>
+    <div className="fs fa" ref={rootRef}>
       <header className="fs-hero wrap">
         <div className="fs-top">
           <Link to="/" className="mark">On The Edge</Link>

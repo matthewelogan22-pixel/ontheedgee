@@ -66,6 +66,10 @@ function useReveal(rootRef) {
     const root = rootRef.current
     if (!root || !('IntersectionObserver' in window)) return
     const els = root.querySelectorAll('[data-reveal]')
+    // Anything already on screen stays put; only sections further down fade in. Adding "js" first would make
+    // the page the visitor is already reading vanish and come back.
+    els.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in') })
+    root.classList.add('js')
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -380,7 +384,7 @@ export default function FreeSample() {
   }, [])
 
   return (
-    <div className="fs js" ref={rootRef}>
+    <div className="fs" ref={rootRef}>
       <header className="fs-hero wrap">
         <div className="fs-top">
           <Link to="/" className="mark">On The Edge</Link>
