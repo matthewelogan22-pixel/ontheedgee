@@ -16,7 +16,7 @@ export const TRADES = [
   {
     slug: 'websites-for-driving-instructors',
     short: 'Driving instructors',
-    title: 'Websites for Driving Instructors | On The Edge',
+    title: 'Driving School Websites, Free Homepage First | On The Edge',
     desc: 'A driving school website that shows your prices, packages and suburbs, with booking in a tap. See your homepage free first. $299 when live, then $79 a month.',
     h1: 'Websites for driving instructors',
     lead: [
@@ -41,17 +41,52 @@ export const TRADES = [
       ['Your Google rating up top', 'Your star rating sits on the first screen, where a nervous learner looks for it.'],
     ],
     sample: { href: '/preview/sample-driving-school.html', label: 'driving school' },
+    updated: '2026-12-17',
+    shot: { src: '/img/samples/driving-school.webp', alt: 'First screen of a sample driving school website on a phone' },
+    more: [
+      { h2: 'What a price list can look like', body: [
+        'Learners compare price, suburb and the next free time. A short list they can read without zooming does more than a paragraph about your passion for road safety.',
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Single lesson, 60 minutes', 'Auto. Pick-up from home, school or work in your area.', '$80'],
+          ['Five-lesson pack', 'Five 60-minute lessons, used within six months.', '$380'],
+          ['Test-day package', 'A 45-minute warm-up, the car for the test, and a lift home.', '$210'],
+        ], note: 'Add your cancellation rule in one line underneath, so nobody is surprised.' } },
+      ] },
+      { h2: 'Answer the logbook question once', body: [
+        'Parents often ask how lessons count. In Queensland, an hour with an accredited driver trainer counts as three hours in the logbook, for up to 10 hours of lessons. That is 30 of the 100 hours. A trip at night can count as triple time or as night hours, but not both.',
+        'Other states have their own rules, so your page should explain yours. Two or three lines in plain words save you the phone call, and give Google a useful page to show.',
+      ] },
+      { h2: 'Searches worth writing for', body: [
+        'Each of these deserves its own line or section on your site, with the real suburbs you drive to:',
+        { ul: ['driving lessons, plus a suburb', 'automatic or manual driving instructor near me', 'driving test package, plus the test centre', 'refresher driving lessons for adults', 'driving lessons for nervous learners', 'overseas licence conversion lessons'] },
+        'Only list what you really teach. A page for a suburb you never drive to brings calls you have to turn down.',
+      ] },
+      { h2: 'A booking platform or your own site', body: [
+        { table: { head: ['', 'Booking platform', 'Your own site'], rows: [
+          ['Who else is on it', 'Other instructors near you', 'Only you'],
+          ['Who sets the rules', 'The platform', 'You'],
+          ['Good for', 'Filling gaps when you are new', 'People searching for your name or suburb'],
+        ] } },
+        'You do not have to pick one. Keep the platform for quiet weeks and send everyone else to your own site. Facebook is still good for photos of learners who passed, if they are happy for you to post them.',
+      ] },
+      { h2: 'What I need from you', body: [
+        { ol: ['Your business name and the suburbs you cover.', 'Your prices, or a photo of your price list.', 'One photo of you with the car. A phone photo in daylight is fine.', 'How you take bookings now: text, phone or an app.'] },
+        'That is enough for the free homepage. If you are not sure what to write, send me a text the way you would explain it to a parent.',
+      ] },
+    ],
+    sources: [['Queensland Government, learner logbook', 'https://www.qld.gov.au/transport/licensing/getting/learner-logbook']],
     faq: [
       ['I get bookings through Facebook and a booking app. Do I need a website?', 'Keep both. Booking apps and marketplaces charge a commission on every lesson, and Facebook pages rarely show up when someone searches "driving instructor near me". Your own site is what Google shows for that search, and learners who find you there book you directly.'],
       ['Can it show my test-day package and logbook lessons?', 'Yes. Each package gets its own line with what is included and the price, in your words.'],
+      ['I run a school with several instructors. Does it still suit?', 'Yes. Each instructor can have a short profile with their car, their suburbs and auto or manual, so learners pick the right person first time.'],
     ],
   },
   {
     slug: 'websites-for-mechanics',
     short: 'Mechanics',
-    title: 'Websites for Mechanics and Mobile Mechanics | On The Edge',
+    title: 'Mobile Mechanic Websites, Free Homepage First | On The Edge',
     desc: 'A mechanic website that says what you fix, where you are or which suburbs you cover, and gets the call. See your homepage free first. $299, then $79 a month.',
-    h1: 'Websites for mechanics and mobile mechanics',
+    h1: 'Websites for mobile mechanics and workshops',
     lead: [
       'When a car will not start or a warning light comes on, people search on their phone and call the first mechanic who looks close, open and trustworthy. Your site has a few seconds to show what you fix and where you are.',
       'I build websites for workshops and mobile mechanics that put your phone number, your services and your suburbs on the first screen. Your homepage is built first, free, so you see it before you pay.',
@@ -74,8 +109,47 @@ export const TRADES = [
       ['A big phone number', 'Tap-to-call in the header and a Call and Text bar on phones.'],
     ],
     sample: { href: '/preview/sample-mobile-mechanic.html', label: 'mobile mechanic' },
+    updated: '2026-12-17',
+    shot: { src: '/img/samples/mobile-mechanic.webp', alt: 'First screen of a sample mobile mechanic website on a phone' },
+    more: [
+      { h2: 'Mobile or workshop: what changes', body: [
+        { table: { head: ['', 'Mobile mechanic', 'Workshop'], rows: [
+          ['First line', 'Your car, fixed in your driveway', 'Where you are and when you open'],
+          ['Main button', 'Tell me what it is doing', 'Book a service'],
+          ['Location', 'The suburbs you drive to', 'Address, map and parking'],
+          ['Google profile', 'Service area, home address hidden', 'Street address showing'],
+        ] } },
+        'Do both? The homepage can ask "come to you, or bring it in?" and send people the right way.',
+      ] },
+      { h2: 'The message that saves a wasted trip', body: [
+        'Half the job is knowing what you are driving to. The form on your site can ask for exactly what you would ask on the phone:',
+        { ul: ['Make, model, year and rego', 'What it is doing: will not start, a noise, a warning light, overheating', 'Where the car is, and if there is room to work on it', 'Whether it can be driven', 'A photo of the dash, if a light is on'] },
+        'It arrives as a text or an email, so you can answer between jobs.',
+      ] },
+      { h2: 'What a price list can look like', body: [
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Logbook service', 'Four-cylinder petrol. Oil, filter and the checks in your book.', 'from $280'],
+          ['Pre-purchase inspection', 'Written report and photos the same day.', '$220'],
+          ['Call-out and diagnosis', 'Comes off the bill if you go ahead with the repair.', '$110'],
+        ], note: 'A "from" price is fine. No price at all sends people to the next result.' } },
+        'More on this in my guide to [listing prices and service areas](/guides/prices-and-service-areas).',
+      ] },
+      { h2: 'Searches worth writing for', body: [
+        { ul: ['mobile mechanic, plus a suburb', 'car will not start, mechanic near me', 'logbook service, plus a make of car', 'pre-purchase car inspection', 'brake pads replaced at home', 'roadworthy or safety certificate, plus a suburb'] },
+        'Each job you want more of gets its own section, in those words. Leave out the ones you do not do.',
+      ] },
+      { h2: 'Put your licence number where people look', body: [
+        'In New South Wales and Western Australia, a motor repair business needs a licence, and that includes mobile repairers. If you hold one, the number goes near the top of the page and in the footer. Trade qualifications and insurance can sit beside it.',
+      ] },
+      { h2: 'What I need from you', body: [
+        { ol: ['Your business name, and the suburbs you cover or your address.', 'The jobs you want more of, and the ones you would rather skip.', 'Your usual prices, even rough ones.', 'Two or three photos: you, the van or workshop, and a job in progress.'] },
+        'That is enough for the free homepage. I work out the rest from your Google listing and your Facebook page.',
+      ] },
+    ],
+    sources: [['NSW Government, motor vehicle repairer licence', 'https://www.nsw.gov.au/business-and-economy/running-a-business/industry-specific-business-requirements/working-as-a-motor-vehicle-repairer/motor-vehicle-repairer-licence'], ['WA Government, motor vehicle repair business licence', 'https://www.wa.gov.au/government/multi-step-guides/motor-vehicle-repair-business-licence']],
     faq: [
       ['I am mobile with no workshop. Can I still show up on Google Maps?', 'Yes. Google lets businesses that travel to customers set a service area and hide their home address. Setting up your Google Business Profile that way is part of Get Found.'],
+      ['I only want certain jobs. Can the site filter people out?', 'Yes. The site can say what you do not work on, such as trucks, tyres or body work, so those calls never reach you.'],
       ['Can customers book a service online?', 'Yes. They choose the service and a day, and the request comes to you by text or email. You confirm the time.'],
     ],
   },
@@ -146,7 +220,7 @@ export const TRADES = [
   {
     slug: 'websites-for-cleaners',
     short: 'Cleaners',
-    title: 'Websites for Cleaning Businesses | On The Edge',
+    title: 'Cleaning Business Websites, Free Homepage First | On The Edge',
     desc: 'A cleaning business website where customers tick what they need and send you the list, so you can quote fast. See your homepage free first. $299, then $79 a month.',
     h1: 'Websites for cleaning businesses',
     lead: [
@@ -170,8 +244,43 @@ export const TRADES = [
       ['Trust details up front', 'Insurance, police checks and how long you have been cleaning, in your words.'],
       ['Regular cleans', 'Weekly or fortnightly options, so one-off customers can become regulars.'],
     ],
+    updated: '2026-12-17',
+    more: [
+      { h2: 'What a price list can look like', body: [
+        'Cleaning is hard to price unseen, so show a starting price by home size and say what changes it.',
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Regular clean, 2 bed 1 bath', 'Fortnightly. Kitchen, bathroom, floors and dusting.', 'from $120'],
+          ['Regular clean, 4 bed 2 bath', 'Fortnightly. Same list, more of it.', 'from $190'],
+          ['End-of-lease clean, 2 bed', 'Oven, inside cupboards and windows. Carpets quoted separately.', 'from $380'],
+        ], note: 'Then one line on what costs extra: pets, blinds, a first clean after a long gap.' } },
+      ] },
+      { h2: 'The message that lets you quote in one go', body: [
+        'One "how much for a clean?" text can take five replies to answer. Your site can collect the answers first:',
+        { ul: ['Bedrooms, bathrooms and the suburb', 'One-off, weekly, fortnightly or end-of-lease', 'When it was last cleaned properly', 'Extras: oven, windows, inside the fridge, carpets', 'Pets, parking and how you get in', 'The date it has to be done by'] },
+        'They tick boxes, it arrives as one text, and you send one price.',
+      ] },
+      { h2: 'End-of-lease cleans: renters can choose you', body: [
+        'In Queensland, the tenancy authority (RTA) says tenants can clean the place themselves, hire a professional, or do a bit of both. A property manager can recommend a cleaner, but cannot make a tenant use the one they pick.',
+        'So renters can shop around, often in a hurry and on a phone. A section that says what is included, what a re-clean covers, and how soon you can come is what they compare.',
+      ] },
+      { h2: 'Give people a reason to let you in', body: [
+        'You are asking to be alone in someone\'s house. Say these things plainly, if they are true for you:',
+        { ul: ['You are insured, and for what', 'You have a current police check', 'The same person comes each time', 'What happens with keys and alarm codes', 'What you do if something gets broken or missed'] },
+        'A photo of you beats a stock photo of rubber gloves.',
+      ] },
+      { h2: 'Searches worth writing for', body: [
+        { ul: ['house cleaner, plus a suburb', 'end of lease or bond cleaning, plus a suburb', 'regular cleaner near me', 'oven cleaning', 'Airbnb cleaner, plus a suburb', 'office cleaning for small offices'] },
+        'Only the jobs you want. If you would rather have regulars than one-offs, the page can lead with that.',
+      ] },
+      { h2: 'What I need from you', body: [
+        { ol: ['Your business name and the suburbs you cover.', 'What you charge now, by the hour or by the job.', 'What is included in a normal clean, and what is extra.', 'A photo of you, and any before and after photos you are allowed to share.'] },
+        'That is enough for the free homepage.',
+      ] },
+    ],
+    sources: [['Residential Tenancies Authority Queensland, vacating a rental property', 'https://www.rta.qld.gov.au/podcast/vacating-a-rental-property']],
     faq: [
       ['Can customers get a price online?', 'They can see your "from" prices and send you exactly what they need in one message. You reply with the final quote.'],
+      ['I am nearly booked out. Is a website still worth it?', 'It can help you choose. Put your prices up front, name the suburbs you want, and ask for regular cleans first. The people who do not fit will not message.'],
       ['I also do office cleaning. Can that go on the site?', 'Yes. Home and commercial cleaning can each have their own section or page.'],
     ],
   },
@@ -323,7 +432,7 @@ export const GOLD_COAST = {
   ],
   areas: ['Southport', 'Surfers Paradise', 'Broadbeach', 'Robina', 'Burleigh Heads', 'Palm Beach', 'Coolangatta', 'Nerang', 'Helensvale', 'Coomera', 'Ormeau', 'Mudgeeraba'],
   faq: [
-    ['Can we meet in person?', 'Most clients never need to, because everything happens by text and phone and you see the work on your own phone. If you would like to talk it through face to face on the Gold Coast, ask.'],
+    ['Can we meet in person?', 'Yes. I can come to you anywhere on the Gold Coast, at your workshop, your shop or a cafe nearby. Text me a time that suits. If you would rather do it all by text and phone, that works too.'],
     ['Do you only work with Gold Coast businesses?', 'No. I am based on the Gold Coast and work with businesses anywhere in Australia.'],
   ],
 }

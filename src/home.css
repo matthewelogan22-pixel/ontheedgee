@@ -223,7 +223,12 @@
 }
 
 /* ads */
-.hm .hm-shorts { padding: clamp(48px, 6vw, 88px) 0; }
+.hm .hm-shorts { margin-top: 8px; }
+.hm-shorts summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.hm-shorts summary::-webkit-details-marker { display: none; }
+.hm-more .price { white-space: normal; }
+.hm-more .link { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.hm-more .row { scroll-margin-top: 90px; }
 .hm-shorts .strip { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .hm-shorts figure { margin: 0; }
 .hm-shorts video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #0a1f5c; border: 1px solid var(--line); }
@@ -260,21 +265,6 @@
   .hm-seo .hm-btn { width: 100%; }
 }
 
-/* do it yourself */
-.hm .hm-diy { background: var(--surface); }
-.hm-diy ul { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.hm-diy li a { display: block; text-decoration: none; color: var(--muted); font-size: 15.5px; }
-.hm-diy li img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid var(--line); }
-.hm-diy li span { display: block; margin-top: 12px; }
-.hm-diy li b { display: block; font-family: var(--display); font-size: 20px; line-height: 1.25; color: var(--accent-dark); }
-.hm-diy li a:hover b { text-decoration: underline; }
-.hm-diy .link { display: inline-block; margin-top: 18px; padding: 10px 0; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 760px) {
-  .hm-diy ul { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
-  .hm-diy li a { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; }
-  .hm-diy li span { margin-top: 0; }
-  .hm-diy li b { font-size: 18px; }
-}
 
 /* phone: shorter page */
 @media (max-width: 760px) {

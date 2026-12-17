@@ -180,3 +180,8 @@ h2 { font-size: clamp(30px, 4vw, 46px); max-width: 20ch; }
   .sp-bar a:last-child { border-right: 0; background: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* picture of the sample on the longer trade pages */
+.sp-shot { display: block; width: min(240px, 62vw); margin: 40px 0 0; }
+.sp-shot img { display: block; width: 100%; height: auto; border: 8px solid var(--ink); border-radius: 30px; }
+.sp-shot + .sp-sample { margin-top: 20px; padding-top: 0; border-top: 0; }

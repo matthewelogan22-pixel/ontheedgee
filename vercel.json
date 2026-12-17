@@ -1,4 +1,96 @@
 {
+  "redirects": [
+    {
+      "source": "/fb",
+      "destination": "/?utm_source=facebook&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/fb/:page*",
+      "destination": "/:page*?utm_source=facebook&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/ig",
+      "destination": "/?utm_source=instagram&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/ig/:page*",
+      "destination": "/:page*?utm_source=instagram&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "/?utm_source=tiktok&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/tt/:page*",
+      "destination": "/:page*?utm_source=tiktok&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/li",
+      "destination": "/?utm_source=linkedin&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/li/:page*",
+      "destination": "/:page*?utm_source=linkedin&utm_medium=social",
+      "permanent": false
+    },
+    {
+      "source": "/g",
+      "destination": "/?utm_source=google&utm_medium=business_profile",
+      "permanent": false
+    },
+    {
+      "source": "/g/:page*",
+      "destination": "/:page*?utm_source=google&utm_medium=business_profile",
+      "permanent": false
+    },
+    {
+      "source": "/txt",
+      "destination": "/?utm_source=text&utm_medium=sms",
+      "permanent": false
+    },
+    {
+      "source": "/txt/:page*",
+      "destination": "/:page*?utm_source=text&utm_medium=sms",
+      "permanent": false
+    },
+    {
+      "source": "/em",
+      "destination": "/?utm_source=email&utm_medium=email",
+      "permanent": false
+    },
+    {
+      "source": "/em/:page*",
+      "destination": "/:page*?utm_source=email&utm_medium=email",
+      "permanent": false
+    },
+    {
+      "source": "/card",
+      "destination": "/?utm_source=card&utm_medium=print",
+      "permanent": false
+    },
+    {
+      "source": "/card/:page*",
+      "destination": "/:page*?utm_source=card&utm_medium=print",
+      "permanent": false
+    },
+    {
+      "source": "/list",
+      "destination": "/?utm_source=directory&utm_medium=listing",
+      "permanent": false
+    },
+    {
+      "source": "/list/:page*",
+      "destination": "/:page*?utm_source=directory&utm_medium=listing",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/websites-for-tradies",

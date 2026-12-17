@@ -11,12 +11,12 @@ const usSample = (name, trade, what) => ({ slug: `us-${name}`, trade, href: `/pr
 
 export const AU = {
   region: 'au',
-  title: 'On The Edge: websites for small businesses in Australia and the US',
+  title: 'Websites for Tradies: See Yours Before You Pay | On The Edge',
   phoneShown: '0468 825 328',
   cta: { href: '/free-sample', header: 'Free sample', plan: 'See a free sample first' },
   hero: {
     lead: 'I build your homepage first, free, within two business days, with your real business details. Like it and it goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.',
-    facts: ['Websites for small businesses in Australia and the United States', 'One person on the Gold Coast, so you deal with me', 'ABN 30 257 537 267'],
+    facts: ['Websites for small businesses in Australia and the United States', 'One person on the Gold Coast, and happy to meet in person', 'ABN 30 257 537 267'],
   },
   samplesTitle: 'Eight trades, eight sample sites',
   samplesIntro: 'Each one is a made-up business built to show the idea. Tap one to open it. Yours would carry your name, your suburbs and your prices.',
@@ -62,6 +62,12 @@ export const AU = {
   work: [
     { key: 'gc-massage', name: 'Natalie Barton Remedial Massage', kind: 'Client site, Burleigh Waters, Gold Coast', text: 'A remedial massage therapist who works from a home studio and travels to clients. The first screen lets you pick studio or your place and see the price straight away, with one button to book and one to call.', href: '/clients/gc-massage/', cta: 'Open the site' },
     { key: 'genretro', name: 'Gen Retro Games', kind: 'Online store, my own', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
+  ],
+  // The short list that replaces the long SEO, ads, videos and guides sections on the Australian page
+  more: [
+    { id: 'seo', name: 'More clicks without ads', price: 'fixed quote first', text: 'This is called SEO. I set up your Google profile, your titles and a page for each main job, so more people can find you. It takes months, and nobody can promise you first place.', cta: 'See how SEO works', href: '/seo-for-small-business' },
+    { id: 'ads', name: 'Facebook and Instagram ads', price: 'from $249 once', text: 'Three short videos, three images and the wording, ready to run. The first video is free. You pay Facebook for the ad spend on your own card.', cta: 'See sample ads and get a free one', href: '/free-ad' },
+    { id: 'guides', name: 'Do it yourself', price: 'free', text: 'Step-by-step guides with short videos: your Google profile, your Facebook page and building your own website. No email address needed.', cta: 'See all the guides', href: '/guides' },
   ],
   seo: {
     list: [

@@ -27,12 +27,6 @@ const SHORTS = [
   { src: '/social/video-10-now-doing-ads.mp4', poster: '/video/now-doing-ads.jpg', label: 'Ads as well', secs: 22 },
 ]
 
-const DIY = [
-  ['/guides/google-business-profile-setup', 'google-business-profile', 'Set up your Google Business Profile', '1:36 video and steps'],
-  ['/guides/facebook-page-setup', 'facebook-page', 'Set up your Facebook page', '1:22 video and steps'],
-  ['/guides/how-to-build-a-website', 'build-a-website', 'Build your own website', '1:25 video and steps'],
-]
-
 function Cta({ href, className = 'hm-btn', children }) {
   return href.startsWith('/') ? <Link className={className} to={href}>{children}</Link> : <a className={className} href={href}>{children}</a>
 }
@@ -61,8 +55,8 @@ function Header() {
           <a href="#how" onClick={close}>How it works</a>
           <a href="#price" onClick={close}>Pricing</a>
           <a href="#work" onClick={close}>Work</a>
-          <a href="#seo" onClick={close}>SEO</a>
-          <a href="#ads" onClick={close}>Ads</a>
+          <a href={region === 'au' ? '/seo-for-small-business' : '#seo'} onClick={close}>SEO</a>
+          {region === 'au' ? <Link to="/free-ad" onClick={close}>Ads</Link> : <a href="#ads" onClick={close}>Ads</a>}
           <a href="#faq" onClick={close}>Questions</a>
           {region === 'au' && <a href="/guides">Guides</a>}
           <a href="#contact" onClick={close}>Contact</a>
@@ -154,12 +148,32 @@ function Hero() {
   )
 }
 
+// SEO, ads and guides in three rows, each with its own page. The short videos sit folded up underneath.
+function More() {
+  const { more } = useCopy()
+  return (
+    <section className="hm-ads hm-more" id="more">
+      <div className="hm-wrap">
+        <h2>More ways I can help</h2>
+        <div className="rows">
+          {more.map((m) => (
+            <div className="row" id={m.id} key={m.id}>
+              <h3>{m.name}</h3><p className="price">{m.price}</p>
+              <p className="text">{m.text} <Cta className="link" href={m.href}>{m.cta}</Cta></p>
+            </div>
+          ))}
+        </div>
+        <Shorts />
+      </div>
+    </section>
+  )
+}
+
 function Shorts() {
   return (
-    <section className="hm-shorts" id="watch">
-      <div className="hm-wrap">
-        <h2>Rather watch?</h2>
-        <p className="intro">Four videos, 30 seconds or less each. Tap one and turn the sound on.</p>
+    <details className="hm-shorts" id="watch">
+      <summary>Rather watch? Four videos, 30 seconds or less each</summary>
+      <div>
         <div className="strip">
           {SHORTS.map((v) => (
             <figure key={v.src}>
@@ -169,7 +183,7 @@ function Shorts() {
           ))}
         </div>
       </div>
-    </section>
+    </details>
   )
 }
 
@@ -319,23 +333,6 @@ function Ads() {
         </div>
         <p className="note">{ads.note}</p>
         <Cta href={ads.href}>{ads.cta}</Cta>
-      </div>
-    </section>
-  )
-}
-
-function Diy() {
-  return (
-    <section className="hm-diy" id="guides">
-      <div className="hm-wrap">
-        <h2>Rather do it yourself?</h2>
-        <p className="intro">Free guides with short videos. No email address needed.</p>
-        <ul>
-          {DIY.map(([href, img, t, d]) => (
-            <li key={href}><a href={href}><img src={`/video/guides/${img}.jpg`} width="1280" height="720" alt="" loading="lazy" decoding="async" /><span><b>{t}</b>{d}</span></a></li>
-          ))}
-        </ul>
-        <a className="link" href="/guides">See all the guides</a>
       </div>
     </section>
   )
@@ -533,11 +530,11 @@ export default function App({ region = 'au' }) {
         <Hero />
         <Samples />
         <How />
-        <Proof />
+        {region === 'us' && <Proof />}
         <Pricing />
         <Work />
-        {region === 'au' && <Shorts />}
-        {region === 'us' ? <><Ads /><Seo /></> : <><Seo /><Ads /><Diy /></>}
+        {region === 'au' && <Proof />}
+        {region === 'us' ? <><Ads /><Seo /></> : <More />}
         <About />
         <Faq />
         {region === 'us' ? <UsContact /> : <Contact />}

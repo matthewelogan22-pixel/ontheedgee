@@ -173,6 +173,15 @@ function tradePage(t) {
   const sample = t.sample
     ? `<p class="sp-sample">See an example: <a href="${t.sample.href}">a sample ${esc(t.sample.label)} website</a>. It is a made-up business, built to show what yours could look like.</p>`
     : `<p class="sp-sample">Want to see one for your business? <a href="/free-sample">Ask for a free sample homepage</a> and I will build it with your real details.</p>`
+  // Longer trade pages: extra sections in the same blocks as the guides, with a picture of the sample beside the link.
+  const shot = t.shot ? `<a class="sp-shot" href="${t.sample.href}"><img src="${t.shot.src}" width="390" height="844" alt="${esc(t.shot.alt)}" loading="lazy" decoding="async" /></a>` : ''
+  const more = t.more ? `
+    <section class="sp-sec">
+      <div class="sp-wrap"><div class="sp-article">
+        ${t.more.map((s) => `<h2>${inline(s.h2)}</h2>\n        ${s.body.map(block).join('\n        ').replaceAll('class="sp-table"', 'class="sp-table fit"')}`).join('\n        ')}
+        ${t.sources ? `<p class="sp-sources">Checked ${niceDate(t.updated)} against: ${t.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join(', ')}.</p>` : ''}
+      </div></div>
+    </section>` : ''
   return `${head({ title: t.title, desc: t.desc, slug: t.slug, extraLd: [serviceLd(t.h1, t.slug), faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
   <main>${heroBlock({ h1: t.h1, lead: t.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is ` })}
@@ -186,9 +195,9 @@ function tradePage(t) {
       <div class="sp-wrap">
         <h2>${esc(t.featuresTitle)}</h2>
         <dl class="sp-feats">${t.features.map(([h, p]) => `<div><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
-        ${sample}
+        ${shot}${sample}
       </div>
-    </section>${HOW}${PRICE}${faqBlock(`Questions ${t.short.toLowerCase()} ask`, faq)}
+    </section>${more}${HOW}${PRICE}${faqBlock(`Questions ${t.short.toLowerCase()} ask`, faq)}
     <section class="sp-sec sp-more">
       <div class="sp-wrap">
         <h2>Websites for other trades</h2>
@@ -547,7 +556,7 @@ fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
 const SITE_LASTMOD = '2026-12-15'
-const urls = [['/', 'weekly', '1.0', '2026-12-17'], ['/us', 'weekly', '0.9', '2026-12-17'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8']), ['/web-design-gold-coast', 'monthly', '0.8'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
+const urls = [['/', 'weekly', '1.0', '2026-12-17'], ['/us', 'weekly', '0.9', '2026-12-17'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
   ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
   ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3', '2026-12-17']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
