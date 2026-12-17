@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES } from './content.mjs'
+import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES, HUB_SHOTS } from './content.mjs'
 import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
 import { SETUP_GUIDES } from './guides-setup.mjs'
 
@@ -166,6 +166,18 @@ const CTA_BAND = `
       </div>
     </section>`
 
+// Longer sections shared by the trade pages, the tradies hub and the Gold Coast page.
+function moreBlock(t) {
+  if (!t.more) return ''
+  return `
+    <section class="sp-sec">
+      <div class="sp-wrap"><div class="sp-article">
+        ${t.more.map((s) => `<h2>${inline(s.h2)}</h2>\n        ${s.body.map(block).join('\n        ').replaceAll('class="sp-table"', 'class="sp-table fit"')}`).join('\n        ')}
+        ${t.sources ? `<p class="sp-sources">Checked ${niceDate(t.updated)} against: ${t.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join(', ')}.</p>` : ''}
+      </div></div>
+    </section>`
+}
+
 function tradePage(t) {
   const crumbs = [['/', 'Home'], ['/websites-for-tradies', 'Websites for tradies'], [`/${t.slug}`, t.short]]
   const faq = [...t.faq, ...SHARED_FAQ]
@@ -175,13 +187,7 @@ function tradePage(t) {
     : `<p class="sp-sample">Want to see one for your business? <a href="/free-sample">Ask for a free sample homepage</a> and I will build it with your real details.</p>`
   // Longer trade pages: extra sections in the same blocks as the guides, with a picture of the sample beside the link.
   const shot = t.shot ? `<a class="sp-shot" href="${t.sample.href}"><img src="${t.shot.src}" width="390" height="844" alt="${esc(t.shot.alt)}" loading="lazy" decoding="async" /></a>` : ''
-  const more = t.more ? `
-    <section class="sp-sec">
-      <div class="sp-wrap"><div class="sp-article">
-        ${t.more.map((s) => `<h2>${inline(s.h2)}</h2>\n        ${s.body.map(block).join('\n        ').replaceAll('class="sp-table"', 'class="sp-table fit"')}`).join('\n        ')}
-        ${t.sources ? `<p class="sp-sources">Checked ${niceDate(t.updated)} against: ${t.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join(', ')}.</p>` : ''}
-      </div></div>
-    </section>` : ''
+  const more = moreBlock(t)
   return `${head({ title: t.title, desc: t.desc, slug: t.slug, extraLd: [serviceLd(t.h1, t.slug), faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
   <main>${heroBlock({ h1: t.h1, lead: t.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is ` })}
@@ -214,7 +220,8 @@ function hubPage(h) {
   const crumbs = [['/', 'Home'], [`/${h.slug}`, 'Websites for tradies']]
   const faq = [...h.faq, ...SHARED_FAQ]
   const tradeList = TRADES.map((t) => `<li><a href="/${t.slug}"><b>${esc(t.short)}</b><span>${esc(t.checks[0])}</span></a></li>`).join('')
-  const more = MORE_SAMPLES.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join(', ')
+  const more = MORE_SAMPLES.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join(' and a ')
+  const shots = HUB_SHOTS.map(([href, img, label]) => `<li><a href="${href}"><img src="/img/samples/${img}.webp" width="390" height="844" alt="First screen of a sample ${esc(label.toLowerCase())} website on a phone" loading="lazy" decoding="async" /><b>${esc(label)}</b></a></li>`).join('')
   return `${head({ title: h.title, desc: h.desc, slug: h.slug, extraLd: [serviceLd('Websites for tradies', h.slug), faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
   <main>${heroBlock({ h1: h.h1, lead: h.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is ` })}
@@ -228,9 +235,15 @@ function hubPage(h) {
       <div class="sp-wrap">
         <h2>Websites by trade</h2>
         <ul class="sp-trades">${tradeList}</ul>
-        <p class="sp-sample">More sample sites, each a made-up business: ${more}.</p>
       </div>
-    </section>${HOW}${PRICE}${faqBlock('Questions tradies ask', faq)}${CTA_BAND}
+    </section>
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2>Open one on your phone</h2>
+        <p class="sp-note">These are made-up businesses, built to show what yours could look like. There is also a ${more}.</p>
+        <ul class="sp-shots">${shots}</ul>
+      </div>
+    </section>${moreBlock(h)}${HOW}${PRICE}${faqBlock('Questions tradies ask', faq)}${CTA_BAND}
   </main>${footer()}
   </body>
 </html>
@@ -256,7 +269,8 @@ function goldCoastPage(g) {
         <div><p>${g.areas.map(esc).join(', ')}, and every suburb in between. Not on the Gold Coast? I build for businesses all over Australia.</p>
         <p>Browse by trade: ${TRADES.map((t) => `<a href="/${t.slug}">${esc(t.short.toLowerCase())}</a>`).join(', ')}.</p></div>
       </div>
-    </section>${HOW}${PRICE}${faqBlock('Questions Gold Coast businesses ask', faq)}${CTA_BAND}
+    </section>
+    <figure class="sp-fig"><img src="/img/burleigh-heads-960.jpg" width="960" height="643" alt="The beach and Norfolk pines at Burleigh Heads on the Gold Coast" loading="lazy" decoding="async" /><figcaption>Burleigh Heads. Photo: <a href="https://commons.wikimedia.org/w/index.php?curid=35488852" rel="noopener">Nick Pitsas, CSIRO</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a></figcaption></figure>${moreBlock(g)}${HOW}${PRICE}${faqBlock('Questions Gold Coast businesses ask', faq)}${CTA_BAND}
   </main>${footer()}
   </body>
 </html>
@@ -556,7 +570,7 @@ fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
 const SITE_LASTMOD = '2026-12-15'
-const urls = [['/', 'weekly', '1.0', '2026-12-17'], ['/us', 'weekly', '0.9', '2026-12-17'], ['/websites-for-tradies', 'monthly', '0.9'], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
+const urls = [['/', 'weekly', '1.0', '2026-12-17'], ['/us', 'weekly', '0.9', '2026-12-17'], ['/websites-for-tradies', 'monthly', '0.9', HUB.updated], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
   ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
   ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3', '2026-12-17']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

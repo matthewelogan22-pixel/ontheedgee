@@ -156,7 +156,7 @@ export const TRADES = [
   {
     slug: 'websites-for-electricians',
     short: 'Electricians',
-    title: 'Websites for Electricians | On The Edge',
+    title: 'Electrician Websites, Free Homepage First | On The Edge',
     desc: 'An electrician website with your licence number, the jobs you do and the suburbs you cover, built for the phone. See your homepage free first. $299, then $79 a month.',
     h1: 'Websites for electricians',
     lead: [
@@ -180,15 +180,51 @@ export const TRADES = [
       ['Photos of your work', 'Switchboards, lighting jobs and installs from your own phone. Real photos beat stock pictures.'],
       ['Your suburbs and your rating', 'A plain list of the areas you cover and your Google stars near the top.'],
     ],
+    updated: '2026-12-17',
+    more: [
+      { h2: 'Your licence number has to be on there', body: [
+        'A website counts as advertising, so your licence details are more than a nice touch.',
+        { ul: ['**Queensland:** the Electrical Safety Office says to include your registered name and electrical contractor licence number on your advertising, and lists websites, flyers, vehicle signs and radio. They have to be easy to read.', '**New South Wales:** the licence holder\'s name (or their registered business name) and licence number must be shown in all advertising, and you cannot advertise electrical wiring of any value without a current contractor licence.', '**Other states** have their own rules, so check with your regulator.'] },
+        'I put your licence name and number in the first screen and again at the bottom of every page. In Queensland your Facebook posts do not have to repeat them if they link to a website that shows them.',
+      ] },
+      { h2: 'What a price list can look like', body: [
+        'You cannot price every job unseen, but a few common ones with a clear starting point stop people ringing three sparkies just to get a rough idea.',
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Call-out and first half hour', 'Weekdays, within 20 km.', '$140'],
+          ['Ceiling fan, supplied by you', 'Existing wiring, standard ceiling.', 'from $160'],
+          ['Safety switch', 'One circuit, supplied and tested.', 'from $220'],
+          ['Switchboard upgrade', 'Send a photo for a price.', 'quote'],
+        ], note: 'Show prices with GST already in them. If a call-out fee goes on top, show the total as clearly as the first price.' } },
+      ] },
+      { h2: 'Photos that save you a trip', body: [
+        'Most jobs can be half quoted from pictures. The Text button on your site can ask for the right ones:',
+        { ul: ['The switchboard, with the door open', 'The light, fan or power point to be replaced', 'Where the new one should go', 'The ceiling height, and whether there is roof space', 'For an EV charger, the car park and how far it is from the switchboard'] },
+        'Tell people to take photos only, and to leave covers on. If something is hot, buzzing or sparking, the page tells them to keep clear and call.',
+      ] },
+      { h2: 'Searches worth writing for', body: [
+        { ul: ['electrician, plus a suburb', 'emergency electrician near me', 'ceiling fan installation', 'switchboard upgrade cost', 'smoke alarm installation, plus a suburb', 'EV charger installation at home', 'power point not working'] },
+        'Pick the jobs you like and that pay. Each one can have its own short section, with what is involved and a price or a quote button.',
+      ] },
+      { h2: 'What I need from you', body: [
+        { ol: ['Your business name, licence name and licence number.', 'The suburbs you cover and whether you do after-hours work.', 'The five jobs you want more of.', 'A handful of photos from your phone. Neat switchboards are good ones.'] },
+        'That is enough for the free homepage.',
+      ] },
+    ],
+    sources: [
+      ['Electrical Safety Office Queensland, licences and advertising', 'https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe-electrical/2024-newsletters/april-2024/understanding-qbcc-and-electrical-workers-licences-and-advertising'],
+      ['NSW Government, building trade advertisements', 'https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements'],
+      ['business.gov.au, displaying prices', 'https://business.gov.au/legal/fair-trading/display-prices'],
+    ],
     faq: [
       ['Can customers send me photos of the job?', 'Yes. The Text button opens a message to you, so they can attach photos of the switchboard or fitting straight away.'],
       ['I mainly do commercial work. Is this for me?', 'It suits sole traders and small crews who get work from local searches. If most of your work comes from builders and tenders, a site still helps them check you out, and the same price applies.'],
+      ['Can the site say I am licensed if I work under a company?', 'Yes, and it should show the name the licence is in. If you trade under a different name, I put both on the page so customers can look you up.'],
     ],
   },
   {
     slug: 'websites-for-plumbers',
     short: 'Plumbers',
-    title: 'Websites for Plumbers | On The Edge',
+    title: 'Plumber Websites, Free Homepage First | On The Edge',
     desc: 'A plumber website built for urgent calls: your licence, the jobs you do, your suburbs and a call button that stays on screen. See it free first. $299, then $79 a month.',
     h1: 'Websites for plumbers',
     lead: [
@@ -212,9 +248,45 @@ export const TRADES = [
       ['Call and Text, always in reach', 'A bar along the bottom of the phone screen with Call and Text, so nobody has to scroll back up.'],
       ['Suburbs and rating near the top', 'Your areas in plain words and your Google stars on the first screen.'],
     ],
+    updated: '2026-12-17',
+    more: [
+      { h2: 'The licence details your website must show', body: [
+        'Your website is advertising, and the building regulators treat it that way.',
+        { ul: ['**Queensland:** the QBCC says your website, Facebook page and hipages profile must show the name your licence is in, say you are QBCC licensed, and give the number. An ad with only a trading name will most likely break the rules.', '**New South Wales:** the licence holder\'s name (or their registered business name) and licence number must be in all advertising, and you cannot advertise plumbing, draining or gas fitting of any value without a current contractor licence.', '**Other states** have their own rules, so check with your regulator.'] },
+        'So if you trade under a business name but the licence is in your own name, both go on the page. I set that up from the start.',
+      ] },
+      { h2: 'What a price list can look like', body: [
+        'The first question on every plumbing call is "what is your call-out fee?". Answer it on the page and the calls you get are from people who are fine with it.',
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Call-out, weekdays', 'Includes the first 30 minutes.', '$130'],
+          ['Call-out, nights and weekends', 'Includes the first 30 minutes.', '$240'],
+          ['Blocked drain', 'Machine clear, one access point.', 'from $220'],
+          ['Hot water replacement', 'Send a photo of the old unit and its label.', 'quote'],
+        ], note: 'Show prices with GST already in them, and say what would make the job cost more.' } },
+      ] },
+      { h2: 'Help people while the water is running', body: [
+        'Someone with a burst pipe is standing in water with a phone in one hand. A short "do this first" list near the call button helps them and shows you know the job:',
+        { ol: ['Turn the water off at the meter.', 'If water is near power points or lights, stay out of it and turn the power off at the switchboard if you can reach it safely.', 'Call, and say what is leaking and where the meter is.'] },
+        'You can word it your own way. If you do not take emergency work, leave it off, and the page can say when you can usually get there instead.',
+      ] },
+      { h2: 'Searches worth writing for', body: [
+        { ul: ['plumber, plus a suburb', 'emergency plumber near me', 'blocked drain, plus a suburb', 'hot water system replacement', 'leaking toilet repair', 'gas fitter near me', 'tap dripping'] },
+        'Drains and hot water usually deserve their own section each, because people search for the problem and not the trade.',
+      ] },
+      { h2: 'What I need from you', body: [
+        { ol: ['Your business name, the name on your licence, and the number.', 'The suburbs you cover, and your hours.', 'Your call-out fee, if you are happy to show it.', 'A few photos: you, the van, and a tidy finished job.'] },
+        'That is enough for the free homepage.',
+      ] },
+    ],
+    sources: [
+      ['QBCC, advertising', 'https://www.qbcc.qld.gov.au/running-business/advertising'],
+      ['NSW Government, building trade advertisements', 'https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements'],
+      ['business.gov.au, displaying prices', 'https://business.gov.au/legal/fair-trading/display-prices'],
+    ],
     faq: [
       ['Should I show prices?', 'Many plumbers show a call-out fee or a "from" price for common jobs like a hot water replacement, and quote the rest. It is your call. The site can show either, or just "free quotes".'],
       ['Can I keep my existing phone number and email?', 'Yes. The site uses your current number and email. Nothing changes for your customers except that they can find you.'],
+      ['I do gas as well. Can it show both licences?', 'Yes. Each licence can sit next to the work it covers, so gas customers see the gas licence and drain customers see the plumbing one.'],
     ],
   },
   {
@@ -287,7 +359,7 @@ export const TRADES = [
   {
     slug: 'websites-for-hairdressers-and-barbers',
     short: 'Hairdressers and barbers',
-    title: 'Websites for Hair Salons and Barbers | On The Edge',
+    title: 'Hair Salon and Barber Websites, Free Homepage First | On The Edge',
     desc: 'A salon or barber website with your services, prices, hours and your Fresha, Timely or Square booking link. See your homepage free first. $299, then $79 a month.',
     h1: 'Websites for hair salons and barbers',
     lead: [
@@ -311,15 +383,46 @@ export const TRADES = [
       ['A gallery of your work', 'Photos from your own phone or Instagram, laid out so they load fast.'],
       ['Book, Call and Text bar', 'Along the bottom of the phone screen, always in reach.'],
     ],
+    updated: '2026-12-17',
+    more: [
+      { h2: 'What a price list can look like', body: [
+        'The price list is the part most people came for. Put it in words on the page, not in a photo of the board on the wall, so it can be read on a phone and picked up by Google.',
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Women\'s cut and blow wave', 'About 60 minutes. Longer for thick hair.', 'from $85'],
+          ['Half head of foils', 'About 2 hours, toner included.', 'from $160'],
+          ['Skin fade', 'About 40 minutes.', '$45'],
+          ['Kids under 12', 'Weekdays before 3 pm.', '$28'],
+        ], note: 'Say what "from" depends on: length, thickness, or who does the cut.' } },
+      ] },
+      { h2: 'Card fees: check your old price list', body: ['Since 1 October 2026, businesses in Australia cannot add a surcharge for paying by eftpos, Visa, Mastercard or American Express. If your website, booking page or front counter still says "1.5% card fee", take it off.', 'You can still charge more on weekends or public holidays, but customers have to be told clearly before they book. One line above the price list does it, such as "A 15% surcharge applies on Sundays", with your own number and day.'] },
+      { h2: 'Answer the questions people are shy about', body: [
+        'A new client is a bit nervous. The site can settle that before they walk in:',
+        { ul: ['How much notice you need to cancel, and whether you take a deposit', 'Whether a colour needs a patch test or a consult first', 'What happens if they are not happy with the cut or colour', 'Whether you do curly hair, textured hair, or beards', 'Whether kids, prams and wheelchairs can get in easily', 'Quiet appointments, if you offer them'] },
+        'Only what is true for your shop. Short answers are fine.',
+      ] },
+      { h2: 'Searches worth writing for', body: [
+        { ul: ['hairdresser, plus a suburb', 'barber near me open now', 'balayage, plus a suburb', 'curly hair specialist near me', 'skin fade, plus a suburb', 'kids haircut near me', 'walk in barber'] },
+        'If you are known for one thing, give it its own section with your own photos. "Balayage in Robina" is easier to be found for than "hairdresser".',
+      ] },
+      { h2: 'What I need from you', body: [
+        { ol: ['Your shop name, address and hours.', 'Your price list. A photo of the board is enough for me to type it up.', 'Your booking link, if you have one.', 'Six to ten photos of your work that clients are happy for you to use.'] },
+        'That is enough for the free homepage.',
+      ] },
+    ],
+    sources: [
+      ['Australian Small Business Ombudsman, card surcharging fact sheet', 'https://www.asbfeo.gov.au/sites/default/files/2026-09/Card%20surcharging%20key%20messages%20and%20fact%20sheet%20only.pdf'],
+      ['business.gov.au, displaying prices', 'https://business.gov.au/legal/fair-trading/display-prices'],
+    ],
     faq: [
       ['I already use Fresha (or Timely, or Square). Why do I need a website?', 'Keep it. Your booking link sits behind the Book button. The website is what Google shows when someone searches "hairdresser near me" or "barber near me", and it shows your work, prices and hours before they book.'],
       ['Can it show my Instagram?', 'Yes. Your best photos go on the site itself, which loads faster than an embedded feed, with a link to your Instagram.'],
+      ['I rent a chair. Can I have my own site?', 'Yes. It can have your name, your prices and your own booking link, and say which salon you work from. Check with the salon owner before you use their name or photos.'],
     ],
   },
   {
     slug: 'websites-for-landscapers',
     short: 'Landscapers',
-    title: 'Websites for Landscapers and Gardeners | On The Edge',
+    title: 'Landscaping Websites, Free Homepage First | On The Edge',
     desc: 'A landscaping website that shows your finished jobs, the work you take on and your suburbs, with a quick quote request. See it free first. $299, then $79 a month.',
     h1: 'Websites for landscapers and gardeners',
     lead: [
@@ -343,15 +446,52 @@ export const TRADES = [
       ['Maintenance plans', 'If you mow, prune and tidy on a schedule, a section for regular maintenance turns one-off jobs into ongoing work.'],
       ['Suburbs and rating', 'Where you work and your Google stars near the top.'],
     ],
+    updated: '2026-12-17',
+    more: [
+      { h2: 'Say which work you are licensed for', body: [
+        'Mowing and planting are one thing. Building is another, and customers do not always know the difference. In Queensland, the QBCC\'s structural landscaping licence covers decking, fences, pergolas, retaining walls that do not need engineering certification, paving that cars will not drive on, and garden drainage.',
+        { ul: ['**If you hold it,** your website has to show the name it is in, that you are QBCC licensed, and the number.', '**If you do not,** and you advertise building work, the page has to say so. The QBCC gives the wording: "Only work valued at $3,300 or less."', '**Outside Queensland,** check with your own state\'s regulator, because the limits and licences are different.'] },
+        'I build the right line into the page, so a customer comparing three quotes can see where you stand.',
+      ] },
+      { h2: 'Show one job properly', body: [
+        'Thirty loose photos do less than one job told well. For each job you are proud of, the site can show:',
+        { ol: ['The yard before you started, even a bad photo.', 'What the owner wanted fixed.', 'What you built, with the materials and the size.', 'How long it took.', 'The finished job, taken from the same spot as the first photo.'] },
+        'Three of those is a good start. Ask the owner first, and leave out house numbers and anything that shows the address.',
+      ] },
+      { h2: 'What a price guide can look like', body: [
+        'You cannot price a backyard without seeing it, but you can tell people what sort of money they are talking about.',
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Turf, laid', 'Old grass out, soil levelled, new turf down.', 'from $35 a m²'],
+          ['Garden tidy', 'Half a day, two people, green waste gone.', 'from $420'],
+          ['Regular maintenance', 'Fortnightly mow, edge and weed.', 'from $85 a visit'],
+          ['Retaining wall', 'Depends on height, length and access.', 'site visit'],
+        ], note: 'Show prices with GST already in them. A starting price also saves you quoting jobs that were never going to happen.' } },
+      ] },
+      { h2: 'A quote request that tells you enough', body: [
+        'Your site can ask for the things you would ask on the phone anyway:',
+        { ul: ['The suburb', 'Rough size of the area, even in steps', 'Three photos: one wide, one of the access, one of the problem spot', 'Whether a machine can get in, and how wide the gate is', 'A budget range, if they have one', 'When they want it done'] },
+        'You can knock back the wrong jobs from the couch and spend your site visits on the right ones.',
+      ] },
+      { h2: 'Searches worth writing for', body: [
+        { ul: ['landscaper, plus a suburb', 'retaining wall builder near me', 'turf laying, plus a suburb', 'garden clean up', 'lawn mowing, plus a suburb', 'backyard makeover ideas for small yards', 'paving contractor near me'] },
+        'Building work and garden care bring different customers, so I keep them in separate sections.',
+      ] },
+    ],
+    sources: [
+      ['QBCC, structural landscaping licence', 'https://www.qbcc.qld.gov.au/node/1056'],
+      ['QBCC, advertising', 'https://www.qbcc.qld.gov.au/running-business/advertising'],
+      ['business.gov.au, displaying prices', 'https://business.gov.au/legal/fair-trading/display-prices'],
+    ],
     faq: [
       ['I do not have many photos. Is that a problem?', 'Start with what you have on your phone, even five or six good jobs. New photos can be added any time as part of the small changes the monthly plan covers.'],
       ['Can it show my landscape design work separately?', 'Yes. Design and construction can have their own section, with maintenance on another.'],
+      ['Can I turn garden maintenance work on and off?', 'Yes. If your round is full, text me and that section says you are not taking new regulars, or comes off until you are. That is a small change, so it is part of the monthly plan.'],
     ],
   },
   {
     slug: 'websites-for-dog-groomers',
     short: 'Dog groomers',
-    title: 'Websites for Dog Groomers | On The Edge',
+    title: 'Dog Grooming Websites, Free Homepage First | On The Edge',
     desc: 'A dog grooming website where owners pick their dog\'s size and see the price, then book. Salon or mobile van. See your homepage free first. $299, then $79 a month.',
     h1: 'Websites for dog groomers',
     lead: [
@@ -376,24 +516,92 @@ export const TRADES = [
       ['Mobile van details', 'If you come to them, the suburbs you cover and what you need on the day, such as power and water.'],
     ],
     sample: { href: '/preview/sample-dog-groomer.html', label: 'dog groomer' },
+    updated: '2026-12-17',
+    shot: { src: '/img/samples/dog-groomer.webp', alt: 'First screen of a sample dog grooming website on a phone' },
+    more: [
+      { h2: 'What a price list can look like', body: [
+        'Size is the easiest way for owners to find their dog. Add a couple of breeds to each size, because plenty of people are not sure what counts as medium.',
+        { example: { title: 'Example only. The prices are made up, yours go here.', rows: [
+          ['Small, up to 10 kg', 'Maltese, shih tzu, mini poodle. Full groom.', 'from $80'],
+          ['Medium, 10 to 25 kg', 'Cocker, staffy, cavoodle. Full groom.', 'from $100'],
+          ['Large, 25 to 40 kg', 'Labrador, groodle. Full groom.', 'from $130'],
+          ['Nails only', 'Any size, no booking on Saturdays.', '$20'],
+        ], note: 'Then one line on what costs more: matted coats, double coats, dogs that need two people.' } },
+      ] },
+      { h2: 'Have the matting talk before they arrive', body: [
+        'The hardest chat in a salon is telling someone their fluffy dog has to be shaved. A short section on the website does some of it for you:',
+        { ul: ['What matting is, and why it hurts to brush out', 'When you clip short instead of brushing', 'What a matted coat adds to the price, so there is no surprise', 'How often their type of coat should come in'] },
+        'Owners who have read it arrive knowing what might happen.',
+      ] },
+      { h2: 'Booking questions that save a phone call', body: [
+        'A booking request can ask for what you need to set the right time aside:',
+        { ul: ['Name, breed, age and rough weight', 'When the dog was last groomed', 'Any matting, with a photo', 'Anything sore, any health issues, and any medication', 'Whether the dog has ever snapped at a groomer', 'Vaccination status, if you ask for it'] },
+        'You see it all in one message and can reply with a time and a price.',
+      ] },
+      { h2: 'Salon or van: different pages', body: ['**If you have a salon,** people want the address, parking, drop-off times and how long the dog stays.', '**If you come to them,** they want the suburbs, which days you are in their area, and what you need on site, such as a tap, a power point or a place to park the van. "Tuesdays in Robina and Varsity Lakes" fills a run better than "servicing the Gold Coast".'] },
+      { h2: 'Searches worth writing for', body: [
+        { ul: ['dog groomer, plus a suburb', 'mobile dog grooming near me', 'dog nail clipping near me', 'puppy first groom', 'cavoodle groomer, plus a suburb', 'dog wash near me'] },
+        'Breeds are worth a mention in your own words. Owners search for someone who knows their kind of dog.',
+      ] },
+      { h2: 'What I need from you', body: [
+        { ol: ['Your business name, and your suburb or the areas your van covers.', 'Your prices by size, or a photo of your price list.', 'How people book now.', 'Photos of dogs you have groomed, with their owners\' okay.'] },
+        'That is enough for the free homepage.',
+      ] },
+    ],
+    sources: [
+      ['business.gov.au, displaying prices', 'https://business.gov.au/legal/fair-trading/display-prices'],
+      ['Australian Small Business Ombudsman, card surcharging fact sheet', 'https://www.asbfeo.gov.au/sites/default/files/2026-09/Card%20surcharging%20key%20messages%20and%20fact%20sheet%20only.pdf'],
+    ],
     faq: [
       ['Can owners book online?', 'Yes. They send a request with their dog\'s details and a preferred time, or go straight to your booking app if you have one. You confirm it.'],
       ['Can it show different prices for different breeds?', 'Yes. Prices can go by size, by breed, or by coat type, whichever way you charge.'],
+      ['Can I charge extra for card payments?', 'Not any more. Since 1 October 2026, Australian businesses cannot add a surcharge for paying by card. If your price list still mentions one, I will leave it off your site.'],
     ],
   },
 ]
 
 // Trades that have a public sample but no page of their own yet (linked from the hub).
 export const MORE_SAMPLES = [
-  ['/preview/sample-concreter.html', 'Concreter'],
-  ['/preview/sample-pest-control.html', 'Pest control'],
-  ['/preview/sample-removalist.html', 'Removalist'],
-  ['/preview/sample-roofer.html', 'Roofer'],
+  ['/preview/sample-concreter.html', 'concreter sample'],
+  ['/preview/sample-pest-control.html', 'pest control sample'],
+]
+
+// Phone pictures of the samples on the hub: [link, picture name in /img/samples, label]
+export const HUB_SHOTS = [
+  ['/preview/sample-mobile-mechanic.html', 'mobile-mechanic', 'Mobile mechanic'],
+  ['/preview/sample-driving-school.html', 'driving-school', 'Driving school'],
+  ['/preview/sample-roofer.html', 'roofer', 'Roofer'],
+  ['/preview/sample-removalist.html', 'removalist', 'Removalist'],
 ]
 
 export const HUB = {
+  updated: '2026-12-17',
+  more: [
+    { h2: 'Three things the rules say about your website', body: [
+      'A website is advertising, and tradies have a few extra rules. These three are easy to miss.',
+      { ol: ['**Show your licence.** In Queensland, anyone with a QBCC licence has to show the name it is in and the number on their website and Facebook page. Electrical contractors have the same duty. In New South Wales the licence holder\'s name (or registered business name) and number must be in all building trade advertising.', '**No card surcharge.** Since 1 October 2026, you cannot add a fee for paying by card. Take any "1.5% card fee" line off your site, quotes and invoices.', '**Show the whole price.** If you show a price, GST has to be in it. If a compulsory fee goes on top, the total has to be as easy to see as the first price.'] },
+      'Other states have their own licence rules, so check with your regulator. I build all three into your site from the start.',
+    ] },
+    { h2: 'One job, start to finish', body: [
+      'This is what the site is for. Someone in your area has a problem:',
+      { ol: ['They search on their phone, for the trade and the suburb.', 'They see your Google profile and your site, and open one or two others as well.', 'On yours, the first screen says what you do, where, and that you are licensed.', 'They tap the job they need. It opens a text to you with the job already written.', 'They add a photo and press send. You reply when you are off the ladder.'] },
+      'If any of those steps needs pinching, scrolling or a form with twelve boxes, they go back and try the next one.',
+    ] },
+    { h2: 'What it costs, next to the alternatives', body: ['I compared published Australian prices over three years, with mine in the same table, in [how much a website costs in Australia](/guides/website-cost-australia). If you are deciding between a monthly plan and paying once, read [subscription or one-off payment](/guides/website-subscription-or-one-off-payment).'] },
+    { h2: 'Not ready for a website yet?', body: [
+      'Start with the free things. They help whether you ever hire me or not.',
+      { ul: ['[Set up your Google Business Profile](/guides/google-business-profile-setup), which puts you on Google Maps.', '[Get more Google reviews the right way](/guides/get-more-google-reviews), and print a [free QR review card](/review-card).', '[Register your .com.au domain](/guides/choose-a-domain-name) before somebody else does.'] },
+    ] },
+  ],
+  sources: [
+    ['QBCC, advertising', 'https://www.qbcc.qld.gov.au/running-business/advertising'],
+    ['Electrical Safety Office Queensland, licences and advertising', 'https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe-electrical/2024-newsletters/april-2024/understanding-qbcc-and-electrical-workers-licences-and-advertising'],
+    ['NSW Government, building trade advertisements', 'https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements'],
+    ['Australian Small Business Ombudsman, card surcharging fact sheet', 'https://www.asbfeo.gov.au/sites/default/files/2026-09/Card%20surcharging%20key%20messages%20and%20fact%20sheet%20only.pdf'],
+    ['business.gov.au, displaying prices', 'https://business.gov.au/legal/fair-trading/display-prices'],
+  ],
   slug: 'websites-for-tradies',
-  title: 'Websites for Tradies in Australia | On The Edge',
+  title: 'Websites for Tradies in Australia, See Yours First | On The Edge',
   desc: 'Websites for Australian tradies that get the call: tap-to-call, your jobs, suburbs and Google rating up front. See your homepage free first. $299, then $79 a month.',
   h1: 'Websites for tradies in Australia',
   lead: [
@@ -416,8 +624,26 @@ export const HUB = {
 }
 
 export const GOLD_COAST = {
+  updated: '2026-12-17',
+  more: [
+    { h2: 'How meeting in person works', body: [
+      'Some people would rather sort this out across a table. That suits me too.',
+      { ol: ['Text me your business name and a time. I come to you, or we meet at a cafe near you.', 'I ask what work you want more of, and we look at what comes up when people search for you.', 'Within two business days you get a link to your homepage. You decide after you have seen it.'] },
+      'There is no charge for the meeting, and no contract to sign on the day.',
+    ] },
+    { h2: 'Name your suburbs, not just "Gold Coast"', body: [
+      'The Gold Coast is long, and people look for someone close. A Coomera customer does not want to wait for somebody driving up from Coolangatta.',
+      { ul: ['Put your real run on the page: "Robina, Varsity Lakes, Mudgeeraba and Burleigh", not "all areas".', 'If you work over the border, say so. Tweed Heads is in New South Wales, where some licences are different and daylight saving changes the clock for half the year.', 'If you charge travel to the hinterland, show it.', 'Use the same suburbs on your website and your Google Business Profile.'] },
+      'There is more on this in [how to list your prices and service areas](/guides/prices-and-service-areas).',
+    ] },
+    { h2: 'What other Gold Coast prices look like', body: ['Some Gold Coast agencies only give a price once you ask for a quote. Two that publish their hosting list it from $39.95 and $45 a month, on top of the build.', 'My prices are on this page, and [what a website costs in Australia](/guides/website-cost-australia) puts them beside other published ones over three years. For a big online store or custom software, an agency with a team is a better fit, and I will tell you so.'] },
+    { h2: 'What I need from you', body: [
+      { ol: ['Your business name and what you do.', 'The suburbs you want work in.', 'A phone number that gets answered.', 'A few photos. Phone photos are fine.'] },
+      'That is enough to build the first version. You can fix or add anything after you have seen it.',
+    ] },
+  ],
   slug: 'web-design-gold-coast',
-  title: 'Affordable Web Design on the Gold Coast | On The Edge',
+  title: 'Web Design Gold Coast, See Your Homepage First | On The Edge',
   desc: 'Gold Coast web designer Matthew Logan builds websites for local tradies and small businesses. See your homepage free first. $299 when live, then $79 a month.',
   h1: 'Web design on the Gold Coast',
   lead: [
