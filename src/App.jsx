@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom'
 import { useForm } from '@formspree/react'
 import { AU, US, EMAIL, PHONE } from './home-copy.js'
 import { chooseRegion, sendToRegion } from './region.js'
-import { BEFORE_SHARE } from './seo-proof.js'
+import { HOME_SHOT_FILES, barWidth } from './seo-proof.js'
 import './home.css'
 import './seo-proof.css'
 
-// Screenshots found in public/proof/ when the site was built (vite.config.js). Empty until Matt adds them.
+// Screenshots found in public/proof/ when the site was built (vite.config.js).
 // eslint-disable-next-line no-undef
 const PROOF_SHOTS = typeof __PROOF_SHOTS__ !== 'undefined' ? __PROOF_SHOTS__ : []
 
@@ -310,7 +310,7 @@ function Work() {
   )
 }
 
-// The numbers from my own store (src/seo-proof.js): two headline figures and two bars on one scale.
+// The numbers from my own store (src/seo-proof.js): the headline figures, then two pairs of bars, each pair on its own scale.
 function ProofCard({ p }) {
   return (
     <div className="pf-card">
@@ -319,16 +319,17 @@ function ProofCard({ p }) {
       </dl>
       <figure className="pf-chart">
         <figcaption className="pf-chart-t">{p.chartTitle}</figcaption>
-        <div className="pf-row">
-          <span className="pf-label">{p.before}</span>
-          <span className="pf-track" aria-hidden="true"><span className="pf-bar was" style={{ width: `${BEFORE_SHARE.toFixed(1)}%` }} /></span>
-          <span className="pf-val"><span className="pf-sr">Google does not show this number</span></span>
-        </div>
-        <div className="pf-row">
-          <span className="pf-label">{p.after}</span>
-          <span className="pf-track" aria-hidden="true"><span className="pf-bar" style={{ width: '100%' }} /></span>
-          <span className="pf-val">{p.afterValue}</span>
-        </div>
+        {p.bars.map((b) => (
+          <div className="pf-group" key={b.group}>
+            <p className="pf-group-t">{b.group}</p>
+            {[b.before, b.after].map(([label, n], i) => (
+              <div className="pf-row" key={label}>
+                <span className="pf-label">{label}</span>
+                <span className="pf-track"><span className={i ? 'pf-bar' : 'pf-bar was'} aria-hidden="true" style={{ width: barWidth(n, b.max) }} /><span className="pf-val">{n}</span></span>
+              </div>
+            ))}
+          </div>
+        ))}
         <p className="pf-src">{p.source}</p>
       </figure>
     </div>
@@ -340,26 +341,44 @@ function ProofFull({ p }) {
   return (
     <>
       <ProofCard p={p} />
-      <p className="pf-start">{p.start}</p>
       <h4 className="pf-sub">{p.scTitle}</h4>
-      <ul className="pf-pair">
-        {p.sc.map((s) => <li key={s.when}><small>{s.when}</small><b>{s.n}<span>{s.unit}</span></b><p>{s.more}</p></li>)}
-      </ul>
+      <p className="pf-when">{p.sc.when}</p>
+      <dl className="pf-figs">{p.sc.figures.map(([n, d]) => <div key={d}><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
       <p className="pf-sc-note">{p.scNote}</p>
       <h4 className="pf-sub">{p.stepsTitle}</h4>
       <dl className="pf-steps">{p.steps.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       {PROOF_SHOTS.length > 0 && (
         <div className="pf-shots">
-          {PROOF_SHOTS.map((s) => (
-            <figure className="pf-shot" key={s.file}>
-              <img src={`/proof/${s.file}`} width={s.w || undefined} height={s.h || undefined} alt={p.shots[s.file].alt} loading="lazy" decoding="async" />
-              <figcaption>{p.shots[s.file].caption}</figcaption>
-            </figure>
-          ))}
+          {PROOF_SHOTS.map((s) => <ProofShot key={s.file} s={s} p={p} />)}
         </div>
       )}
       <p className="pf-note">{p.note}</p>
     </>
+  )
+}
+
+// One screenshot, linked to the full-size file. Only files that exist in public/proof/ reach here (vite.config.js).
+function ProofShot({ s, p }) {
+  return (
+    <figure className="pf-shot">
+      <a href={`/proof/${s.file}`}><img src={`/proof/${s.file}`} width={s.w || undefined} height={s.h || undefined} alt={p.shots[s.file].alt} loading="lazy" decoding="async" /></a>
+      <figcaption>{p.shots[s.file].caption}</figcaption>
+    </figure>
+  )
+}
+
+// The homepage graphs sit side by side on a computer. Columns follow the pictures' proportions and the row is no wider
+// than the shortest picture allows, so both end up the same height and neither is stretched.
+function HomeShots({ p }) {
+  const shots = PROOF_SHOTS.filter((s) => HOME_SHOT_FILES.includes(s.file))
+  if (!shots.length) return null
+  const sized = shots.every((s) => s.w && s.h)
+  const cols = shots.map((s) => `minmax(0, ${sized ? (s.w / s.h).toFixed(3) : 1}fr)`).join(' ')
+  const max = sized ? `${Math.floor(Math.min(...shots.map((s) => s.h)) * shots.reduce((t, s) => t + s.w / s.h, 0)) + 28 * (shots.length - 1)}px` : 'none'
+  return (
+    <div className="pf-shots pf-shots-home" style={{ '--pf-cols': cols, '--pf-max': max }}>
+      {shots.map((s) => <ProofShot key={s.file} s={s} p={p} />)}
+    </div>
   )
 }
 
@@ -373,6 +392,7 @@ function SeoProof() {
         <h2>{proof.title}</h2>
         <p className="pf-intro">{proof.intro}</p>
         <ProofCard p={proof} />
+        <HomeShots p={proof} />
         <p className="pf-note">{proof.note}</p>
         <div className="pf-acts">
           <a className="hm-btn" href="#contact">{proof.cta}</a>

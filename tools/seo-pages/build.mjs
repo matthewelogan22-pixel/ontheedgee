@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES, HUB_SHOTS } from './content.mjs'
 import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
 import { SETUP_GUIDES } from './guides-setup.mjs'
-import { PROOF_AU, PROOF_SHOT_FILES, BEFORE_SHARE } from '../../src/seo-proof.js'
+import { PROOF_AU, PROOF_SHOT_FILES, barWidth } from '../../src/seo-proof.js'
 
 const GUIDES = [...SETUP_GUIDES, ...WEBSITE_GUIDES]
 // Length and transcript of each guide video. Written by brand/video/guides/make.py in the outreach repo.
@@ -282,7 +282,11 @@ function goldCoastPage(g) {
 // styles (src/seo-proof.css). Screenshots are marked so vite.config.js can leave out any file not in public/proof/.
 function proofSection(p, smsBody) {
   const shots = PROOF_SHOT_FILES.map((file) => `
-          <!--proof-shot:${file}--><figure class="pf-shot"><img src="/proof/${file}" alt="${esc(p.shots[file].alt)}" loading="lazy" decoding="async" /><figcaption>${esc(p.shots[file].caption)}</figcaption></figure><!--/proof-shot-->`).join('')
+          <!--proof-shot:${file}--><figure class="pf-shot"><a href="/proof/${file}"><img src="/proof/${file}" alt="${esc(p.shots[file].alt)}" loading="lazy" decoding="async" /></a><figcaption>${esc(p.shots[file].caption)}</figcaption></figure><!--/proof-shot-->`).join('')
+  const bars = p.bars.map((b) => `
+            <div class="pf-group"><p class="pf-group-t">${esc(b.group)}</p>${[b.before, b.after].map(([label, n], i) => `
+              <div class="pf-row"><span class="pf-label">${esc(label)}</span><span class="pf-track"><span class="${i ? 'pf-bar' : 'pf-bar was'}" aria-hidden="true" style="width:${barWidth(n, b.max)}"></span><span class="pf-val">${n}</span></span></div>`).join('')}
+            </div>`).join('')
   return `
     <section class="sp-sec sp-alt" id="proof">
       <div class="sp-wrap pf">
@@ -292,15 +296,13 @@ function proofSection(p, smsBody) {
         <div class="pf-card">
           <dl class="pf-kpis">${p.kpis.map(([n, d]) => `<div class="pf-kpi"><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
           <figure class="pf-chart">
-            <figcaption class="pf-chart-t">${esc(p.chartTitle)}</figcaption>
-            <div class="pf-row"><span class="pf-label">${esc(p.before)}</span><span class="pf-track" aria-hidden="true"><span class="pf-bar was" style="width:${BEFORE_SHARE.toFixed(1)}%"></span></span><span class="pf-val"><span class="pf-sr">Google does not show this number</span></span></div>
-            <div class="pf-row"><span class="pf-label">${esc(p.after)}</span><span class="pf-track" aria-hidden="true"><span class="pf-bar" style="width:100%"></span></span><span class="pf-val">${esc(p.afterValue)}</span></div>
+            <figcaption class="pf-chart-t">${esc(p.chartTitle)}</figcaption>${bars}
             <p class="pf-src">${esc(p.source)}</p>
           </figure>
         </div>
-        <p class="pf-start">${esc(p.start)}</p>
         <h3 class="pf-sub">${esc(p.scTitle)}</h3>
-        <ul class="pf-pair">${p.sc.map((x) => `<li><small>${esc(x.when)}</small><b>${esc(x.n)}<span>${esc(x.unit)}</span></b><p>${esc(x.more)}</p></li>`).join('')}</ul>
+        <p class="pf-when">${esc(p.sc.when)}</p>
+        <dl class="pf-figs">${p.sc.figures.map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
         <p class="pf-sc-note">${esc(p.scNote)}</p>
         <h3 class="pf-sub">${esc(p.stepsTitle)}</h3>
         <dl class="pf-steps">${p.steps.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
