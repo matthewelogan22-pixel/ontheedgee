@@ -261,7 +261,7 @@ function Contact() {
       <div className="col">
         {state.succeeded ? (
           <div>
-            <p className="done" data-reveal>
+            <p className="done" role="status">
               Done. I&rsquo;ll text you in business hours.
             </p>
             {moreSent ? (
