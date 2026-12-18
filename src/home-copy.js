@@ -17,7 +17,7 @@ export const AU = {
   cta: { href: '/free-sample', header: 'Free sample', plan: 'See a free sample first' },
   hero: {
     lead: 'I build your homepage first, free, within two business days, with your real business details. Like it and it goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.',
-    facts: ['Websites for small businesses in Australia and the United States', 'One person on the Gold Coast, and happy to meet in person', 'ABN 30 257 537 267'],
+    facts: ['Websites for small businesses in Australia and anywhere in the world', 'One person on the Gold Coast, and happy to meet in person', 'ABN 30 257 537 267'],
   },
   samplesTitle: 'Eight trades, eight sample sites',
   samplesIntro: 'Each one is a made-up business built to show the idea. Tap one to open it. Yours would carry your name, your suburbs and your prices.',
@@ -95,7 +95,7 @@ export const AU = {
     href: '/free-ad',
   },
   about: {
-    text: 'builds every site from the Gold Coast, for trades and small businesses in Australia and the United States. I started with free sample homepages for businesses that only had a Facebook page.',
+    text: 'builds every site from the Gold Coast, for trades and small businesses in Australia and around the world. I started with free sample homepages for businesses that only had a Facebook page.',
     deal: 'That is still the deal: see it first, pay nothing unless you want it.',
     facts: [['Based', 'Gold Coast, Queensland'], ['Size', 'One person, no staff'], ['Phone', '0468 825 328', `tel:${PHONE}`], ['ABN', '30 257 537 267']],
   },
@@ -111,7 +111,7 @@ export const AU = {
   ],
   contactTitle: 'Tell me your trade and your suburb. I will do the rest.',
   footer: {
-    tagline: 'Websites for small businesses in Australia and the United States. You see yours before you pay.',
+    tagline: 'Websites for small businesses in Australia and anywhere in the world. You see yours before you pay.',
     legal: 'Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price.',
   },
 }
@@ -122,12 +122,12 @@ const yearOfMonthly = usd(12 * p.monthly)
 
 export const US = {
   region: 'us',
-  title: 'Websites for US contractors and local businesses | On The Edge',
+  title: 'Websites for Small Businesses Anywhere in the World | On The Edge',
   phoneShown: '+61 468 825 328',
   cta: { href: '#contact', header: 'Get a sample', plan: 'See your homepage first' },
   hero: {
     lead: `I build your homepage first, within two business days, with your real business details. You only pay if you keep it: ${usd(p.setup)} when it goes live, then ${usd(p.monthly)} a month, and you can cancel any time.`,
-    facts: ['For contractors and local service businesses in the United States', 'One person on the Gold Coast, Australia, so you deal with me', 'Prices in US dollars, and the domain is in your name'],
+    facts: ['For small businesses anywhere in the world, not just Australia', 'One person on the Gold Coast, Australia, so you deal with me', 'Prices in US dollars, and the domain is in your name'],
   },
   // First screens of three American samples, in place of the Australian phone video
   heroPhones: ['us-mobile-mechanic', 'us-roofer', 'us-dog-groomer'],
@@ -206,13 +206,13 @@ export const US = {
     href: '#contact',
   },
   about: {
-    text: 'builds every site from the Gold Coast, Australia, for contractors and small businesses in the United States and Australia. There is no US office. Everything happens online and by email.',
+    text: 'builds every site from the Gold Coast, Australia, for small businesses anywhere in the world. Everything happens online and by email, so it works the same in New York, London or Auckland.',
     deal: 'The deal is simple: see your homepage first, and pay nothing unless you want it.',
-    facts: [['Based', 'Gold Coast, Australia'], ['Size', 'One person, no staff'], ['Reply time', 'By the next US business day'], ['Email', EMAIL, `mailto:${EMAIL}`]],
+    facts: [['Based', 'Gold Coast, Australia'], ['Size', 'One person, no staff'], ['Reply time', 'By your next business day'], ['Email', EMAIL, `mailto:${EMAIL}`]],
   },
   faqs: [
     ['Do you only build for contractors?', 'No. I build for contractors and local services: mechanics, driving schools, groomers, concrete, cleaning, salons, massage. It suits any business whose customers find it on Google and then call or text.'],
-    ['You are in Australia. How does that work?', 'We do it all online and by email, so you do not need to catch me live. Your Monday evening is my Tuesday morning, and I reply by the next US business day. The site, your Google Business Profile and the domain in your name work the same wherever I am.'],
+    ['You are in Australia. How does that work?', 'We do it all online and by email, so you do not need to catch me live. Time zones do not matter: I reply by your next business day. The site, your Google Business Profile and the domain in your name work the same wherever I am.'],
     ['I already have a site. Can you fix it instead?', `Yes. Website Rescue is ${usd(p.rescue)} per fix, with the price agreed before I start. If the site is hacked or the platform is dead, I look first and quote after.`],
     ['Can you fix my Google Business Profile on its own?', `Yes, that is the ${usd(p.profileFix)} Google Profile Fix. If you take Get Found within 60 days, the ${usd(p.profileFix)} comes off the setup.`],
     ['How long does it take?', 'A sample homepage in two business days. A full site live on your own domain about a week after you say yes, sooner if you send photos and prices quickly.'],
@@ -223,7 +223,7 @@ export const US = {
   ],
   contactTitle: 'Tell me your trade and your city. I will do the rest.',
   footer: {
-    tagline: 'Websites for small businesses in the United States and Australia. You see yours before you pay.',
-    legal: 'Matthew Logan trading as On The Edge, Gold Coast, Queensland, Australia. Australian business number 30 257 537 267. Prices on this page are in US dollars.',
+    tagline: 'Websites for small businesses anywhere in the world. You see yours before you pay.',
+    legal: 'Matthew Logan trading as On The Edge, Gold Coast, Queensland, Australia. Australian business number 30 257 537 267. Prices on this page are in US dollars, for customers outside Australia.',
   },
 }

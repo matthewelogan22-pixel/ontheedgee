@@ -720,18 +720,18 @@ export const SEO_SERVICE = {
 }
 
 // Head details for the existing React routes (each gets its own HTML shell so the raw HTML carries the right title and canonical).
-// The American homepage. Its prices come from src/region.js, like the page itself.
+// The homepage for everyone outside Australia (US dollars). Its prices come from src/region.js, like the page itself.
 const usStart = `${usd(US_PRICES.setup)} when it goes live, then ${usd(US_PRICES.monthly)} a month`
 const US_ROUTE = {
   path: 'us',
-  title: 'Websites for US contractors and local businesses | On The Edge',
-  desc: `Websites for contractors and local service businesses. See your homepage before you pay. ${usStart}, in US dollars. Built by one person in Australia.`,
+  title: 'Websites for Small Businesses Anywhere in the World | On The Edge',
+  desc: `Websites for small businesses anywhere in the world. See your homepage before you pay. ${usStart}, in US dollars. Built by one person in Australia, all online.`,
   image: 'og-image-us.png',
   lang: 'en-US',
   hreflang: true,
   noscript: `
       <h1>On The Edge: see your website before you pay</h1>
-      <p>Websites, Google Business Profiles and ads for contractors and local service businesses in the United States, built by Matthew Logan. One person on the Gold Coast, Australia, working online and by email.</p>
+      <p>Websites, Google Business Profiles and ads for small businesses anywhere in the world, built by Matthew Logan. One person on the Gold Coast, Australia, working online and by email.</p>
       <p>I build your homepage first, within two business days, using your real business details. You only pay if you keep it: ${usStart} (${usd(US_PRICES.setup + US_PRICES.monthly)} for the first month, ${usd(US_PRICES.setup + 12 * US_PRICES.monthly)} for a full year).</p>
       <h2>Prices in US dollars</h2>
       <ul>

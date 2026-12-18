@@ -43,7 +43,7 @@ function RegionSwitch() {
     <p className="hm-region">
       {region === 'us' ? <a href="/?region=au">Australia</a> : <b aria-current="page">Australia</b>}
       <span aria-hidden="true">/</span>
-      {region === 'us' ? <b aria-current="page">United States</b> : <a href="/us" onClick={() => chooseRegion('us')}>United States</a>}
+      {region === 'us' ? <b aria-current="page">Rest of the world (US$)</b> : <a href="/us" onClick={() => chooseRegion('us')}>Rest of the world (US$)</a>}
     </p>
   )
 }

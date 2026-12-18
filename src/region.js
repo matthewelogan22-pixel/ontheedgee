@@ -1,4 +1,4 @@
-// The two versions of the site: / is Australian, /us is American.
+// The two versions of the site: / is Australian (A$), /us is for everyone else in the world (US$).
 
 // Every US price on the site, in US dollars. Change a number here, run
 // `node tools/seo-pages/build.mjs`, and the page, its description and its no-JavaScript copy all follow.
@@ -25,7 +25,7 @@ export function chooseRegion(region) {
   try { localStorage.setItem(KEY, region) } catch (e) { /* storage blocked: the link still opens the right page */ }
 }
 
-// Sends a visitor in an American time zone from / or /free-sample to /us. It replaces the page, so Back still
+// Sends a visitor outside Australia from / or /free-sample to /us, the US-dollar page for the rest of the world. It replaces the page, so Back still
 // works. It leaves alone anyone who picked Australia, and search engine bots, which must see / as it is.
 // The footer link to the Australian version is /?region=au, so it works with storage blocked and in a new tab.
 // vite.config.js also puts this function's source in the <head> of those two pages, so it runs before anything
@@ -47,7 +47,8 @@ export function sendToRegion(inHead) {
   if (/bot|crawl|spider|slurp|lighthouse|mediapartners|facebookexternalhit|headless|preview/i.test(navigator.userAgent)) return
   var zone = ''
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch (e) { /* unknown */ }
-  if (!/^(US\/.+|Pacific\/Honolulu|America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Atka|Boise|Menominee|Shiprock|Louisville|Fort_Wayne|Indianapolis|Knox_IN|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+))$/.test(zone)) return
+  // Outside Australia (any known time zone that is not Australia/...) gets the US-dollar page, which is for everyone else in the world.
+  if (!zone || /^(Australia\/|Antarctica\/|Etc\/|UTC$|GMT$)/.test(zone)) return
   // Visitor stats read the referrer on /us, so carry over where this person really came from.
   if (inHead) { try { sessionStorage.setItem('ote-ref', document.referrer) } catch (e) { /* stats only */ } }
   location.replace('/us' + location.search + location.hash)

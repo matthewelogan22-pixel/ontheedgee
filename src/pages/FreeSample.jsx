@@ -533,7 +533,7 @@ export default function FreeSample() {
                 <li><Link to="/refer">Refer a mate</Link></li>
                 <li><a href="#price">Price</a></li>
                 <li><a href="#faq">Questions</a></li>
-                <li><a href="/us" onClick={() => chooseRegion('us')}>United States</a></li>
+                <li><a href="/us" onClick={() => chooseRegion('us')}>Rest of the world (US$)</a></li>
               </ul>
             </div>
             <div>
