@@ -1,6 +1,7 @@
 // The words on the homepage, once for Australia (/) and once for the United States (/us).
 // App.jsx holds the layout; both versions use the same components.
 import { US_PRICES, usd } from './region.js'
+import { PROOF_AU, PROOF_US } from './seo-proof.js'
 
 export const PHONE = '+61468825328'
 export const EMAIL = 'ontheedgeai@ontheedgeau.com'
@@ -69,6 +70,8 @@ export const AU = {
     { id: 'ads', name: 'Facebook and Instagram ads', price: 'from $249 once', text: 'Three short videos, three images and the wording, ready to run. The first video is free. You pay Facebook for the ad spend on your own card.', cta: 'See sample ads and get a free one', href: '/free-ad' },
     { id: 'guides', name: 'Do it yourself', price: 'free', text: 'Step-by-step guides with short videos: your Google profile, your Facebook page and building your own website. No email address needed.', cta: 'See all the guides', href: '/guides' },
   ],
+  // Numbers from my own store (src/seo-proof.js): a short block before "More ways I can help"
+  proof: PROOF_AU,
   seo: {
     list: [
       ['Your Google profile', 'Set up so you can show on Google Maps for what you do and where you work.'],
@@ -178,6 +181,8 @@ export const US = {
     { key: 'gc-massage', name: 'Natalie Barton Remedial Massage', kind: 'Massage therapist, Gold Coast, Australia', text: 'A massage therapist who works from a home studio and travels to clients. The first screen lets you pick studio or your place and see the price right away, with one button to book and one to call.', href: '/clients/gc-massage/', cta: 'Open the site' },
     { key: 'genretro', name: 'Gen Retro Games', kind: 'Online store, my own, Australia', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
   ],
+  // Numbers from my own store (src/seo-proof.js), shown in full inside the SEO section
+  proof: PROOF_US,
   seo: {
     list: [
       ['Your Google Business Profile', 'Set up so you can show on Google Maps for what you do and where you work.'],

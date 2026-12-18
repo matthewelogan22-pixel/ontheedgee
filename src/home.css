@@ -251,19 +251,24 @@
   .hm-ads .hm-btn { width: 100%; }
 }
 
-/* seo */
+/* seo (the list is .hm-wrap > dl, so the proof block's own lists inside the section keep their styles) */
 .hm .hm-seo { background: var(--surface); }
-.hm-seo dl { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; border-top: 1px solid var(--line); }
-.hm-seo dl > div { padding: 20px 0; border-bottom: 1px solid var(--line); }
-.hm-seo dt { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
-.hm-seo dd { margin-top: 6px !important; color: var(--muted); font-size: 16.5px; }
+.hm-seo .hm-wrap > dl { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; border-top: 1px solid var(--line); }
+.hm-seo .hm-wrap > dl > div { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.hm-seo .hm-wrap > dl dt { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+.hm-seo .hm-wrap > dl dd { margin-top: 6px !important; color: var(--muted); font-size: 16.5px; }
 .hm-seo .note { margin: 22px 0 26px; font-size: 16px; color: var(--muted); max-width: 72ch; }
+.hm-seo .pf { margin-top: clamp(48px, 6vw, 72px); }
 @media (max-width: 760px) {
-  .hm-seo dl { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
-  .hm-seo dl > div { padding: 14px 0; }
-  .hm-seo dt { font-size: 20px; }
+  .hm-seo .hm-wrap > dl { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .hm-seo .hm-wrap > dl > div { padding: 14px 0; }
+  .hm-seo .hm-wrap > dl dt { font-size: 20px; }
   .hm-seo .hm-btn { width: 100%; }
 }
+
+/* seo proof, Australian page (the block itself is in src/seo-proof.css) */
+.hm .hm-seoproof { background: var(--surface); }
+@media (max-width: 760px) { .hm-seoproof .pf-acts .hm-btn { width: 100%; } }
 
 
 /* phone: shorter page */

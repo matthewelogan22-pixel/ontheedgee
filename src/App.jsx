@@ -3,7 +3,13 @@ import { Link } from 'react-router-dom'
 import { useForm } from '@formspree/react'
 import { AU, US, EMAIL, PHONE } from './home-copy.js'
 import { chooseRegion, sendToRegion } from './region.js'
+import { BEFORE_SHARE } from './seo-proof.js'
 import './home.css'
+import './seo-proof.css'
+
+// Screenshots found in public/proof/ when the site was built (vite.config.js). Empty until Matt adds them.
+// eslint-disable-next-line no-undef
+const PROOF_SHOTS = typeof __PROOF_SHOTS__ !== 'undefined' ? __PROOF_SHOTS__ : []
 
 const PHONE_SHOWN = AU.phoneShown
 const TEXT_BODY = "Hi Matt, I'd like a free sample homepage. My business is "
@@ -304,14 +310,93 @@ function Work() {
   )
 }
 
+// The numbers from my own store (src/seo-proof.js): two headline figures and two bars on one scale.
+function ProofCard({ p }) {
+  return (
+    <div className="pf-card">
+      <dl className="pf-kpis">
+        {p.kpis.map(([n, d]) => <div className="pf-kpi" key={n}><dt>{n}</dt><dd>{d}</dd></div>)}
+      </dl>
+      <figure className="pf-chart">
+        <figcaption className="pf-chart-t">{p.chartTitle}</figcaption>
+        <div className="pf-row">
+          <span className="pf-label">{p.before}</span>
+          <span className="pf-track" aria-hidden="true"><span className="pf-bar was" style={{ width: `${BEFORE_SHARE.toFixed(1)}%` }} /></span>
+          <span className="pf-val"><span className="pf-sr">Google does not show this number</span></span>
+        </div>
+        <div className="pf-row">
+          <span className="pf-label">{p.after}</span>
+          <span className="pf-track" aria-hidden="true"><span className="pf-bar" style={{ width: '100%' }} /></span>
+          <span className="pf-val">{p.afterValue}</span>
+        </div>
+        <p className="pf-src">{p.source}</p>
+      </figure>
+    </div>
+  )
+}
+
+// Everything on /us, where there is no separate SEO page: the card, Search Console, what I did and any screenshots.
+function ProofFull({ p }) {
+  return (
+    <>
+      <ProofCard p={p} />
+      <p className="pf-start">{p.start}</p>
+      <h4 className="pf-sub">{p.scTitle}</h4>
+      <ul className="pf-pair">
+        {p.sc.map((s) => <li key={s.when}><small>{s.when}</small><b>{s.n}<span>{s.unit}</span></b><p>{s.more}</p></li>)}
+      </ul>
+      <p className="pf-sc-note">{p.scNote}</p>
+      <h4 className="pf-sub">{p.stepsTitle}</h4>
+      <dl className="pf-steps">{p.steps.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      {PROOF_SHOTS.length > 0 && (
+        <div className="pf-shots">
+          {PROOF_SHOTS.map((s) => (
+            <figure className="pf-shot" key={s.file}>
+              <img src={`/proof/${s.file}`} width={s.w || undefined} height={s.h || undefined} alt={p.shots[s.file].alt} loading="lazy" decoding="async" />
+              <figcaption>{p.shots[s.file].caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      <p className="pf-note">{p.note}</p>
+    </>
+  )
+}
+
+// Australian homepage: the short version, next to the SEO row of "More ways I can help". The rest is on the SEO page.
+function SeoProof() {
+  const { proof } = useCopy()
+  return (
+    <section className="hm-seoproof" id="seo-proof">
+      <div className="hm-wrap pf">
+        <p className="pf-eyebrow">{proof.eyebrow}</p>
+        <h2>{proof.title}</h2>
+        <p className="pf-intro">{proof.intro}</p>
+        <ProofCard p={proof} />
+        <p className="pf-note">{proof.note}</p>
+        <div className="pf-acts">
+          <a className="hm-btn" href="#contact">{proof.cta}</a>
+          <a className="pf-link" href="/seo-for-small-business#proof">{proof.more}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Seo() {
-  const { seo } = useCopy()
+  const { seo, proof } = useCopy()
   return (
     <section className="hm-seo" id="seo">
       <div className="hm-wrap">
         <h2>More clicks without paying for ads</h2>
         <p className="intro">This is called SEO. I set up your website and Google profile so more people can find you when they search. You do not pay Google for those clicks.</p>
         <dl>{seo.list.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <div className="pf" id="seo-proof">
+          <p className="pf-eyebrow">{proof.eyebrow}</p>
+          <h3 className="pf-title">{proof.title}</h3>
+          <p className="pf-intro">{proof.intro}</p>
+          <ProofFull p={proof} />
+        </div>
         <p className="note">{seo.note}</p>
         <a className="hm-btn" href={seo.href}>{seo.cta}</a>
       </div>
@@ -534,7 +619,7 @@ export default function App({ region = 'au' }) {
         <Pricing />
         <Work />
         {region === 'au' && <Proof />}
-        {region === 'us' ? <><Ads /><Seo /></> : <More />}
+        {region === 'us' ? <><Ads /><Seo /></> : <><SeoProof /><More /></>}
         <About />
         <Faq />
         {region === 'us' ? <UsContact /> : <Contact />}

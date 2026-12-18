@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES, HUB_SHOTS } from './content.mjs'
 import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
 import { SETUP_GUIDES } from './guides-setup.mjs'
+import { PROOF_AU, PROOF_SHOT_FILES, BEFORE_SHARE } from '../../src/seo-proof.js'
 
 const GUIDES = [...SETUP_GUIDES, ...WEBSITE_GUIDES]
 // Length and transcript of each guide video. Written by brand/video/guides/make.py in the outreach repo.
@@ -32,7 +33,7 @@ const PROVIDER = {
   areaServed: { '@type': 'Country', name: 'Australia' },
 }
 
-function head({ title, desc, slug, extraLd = [] }) {
+function head({ title, desc, slug, extraLd = [], extraCss = [] }) {
   const url = `${SITE}/${slug}`
   return `<!doctype html>
 <html lang="en-AU">
@@ -54,7 +55,7 @@ function head({ title, desc, slug, extraLd = [] }) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/src/seo/page.css" />
+    <link rel="stylesheet" href="/src/seo/page.css" />${extraCss.map((href) => `\n    <link rel="stylesheet" href="${href}" />`).join('')}
     ${extraLd.map(ld).join('\n    ')}
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
@@ -277,13 +278,47 @@ function goldCoastPage(g) {
 `
 }
 
+// Proof from Matt's own store (src/seo-proof.js), same markup as the homepage's (src/App.jsx) and the same
+// styles (src/seo-proof.css). Screenshots are marked so vite.config.js can leave out any file not in public/proof/.
+function proofSection(p, smsBody) {
+  const shots = PROOF_SHOT_FILES.map((file) => `
+          <!--proof-shot:${file}--><figure class="pf-shot"><img src="/proof/${file}" alt="${esc(p.shots[file].alt)}" loading="lazy" decoding="async" /><figcaption>${esc(p.shots[file].caption)}</figcaption></figure><!--/proof-shot-->`).join('')
+  return `
+    <section class="sp-sec sp-alt" id="proof">
+      <div class="sp-wrap pf">
+        <p class="pf-eyebrow">${esc(p.eyebrow)}</p>
+        <h2>${esc(p.title)}</h2>
+        <p class="pf-intro">${esc(p.intro)}</p>
+        <div class="pf-card">
+          <dl class="pf-kpis">${p.kpis.map(([n, d]) => `<div class="pf-kpi"><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
+          <figure class="pf-chart">
+            <figcaption class="pf-chart-t">${esc(p.chartTitle)}</figcaption>
+            <div class="pf-row"><span class="pf-label">${esc(p.before)}</span><span class="pf-track" aria-hidden="true"><span class="pf-bar was" style="width:${BEFORE_SHARE.toFixed(1)}%"></span></span><span class="pf-val"><span class="pf-sr">Google does not show this number</span></span></div>
+            <div class="pf-row"><span class="pf-label">${esc(p.after)}</span><span class="pf-track" aria-hidden="true"><span class="pf-bar" style="width:100%"></span></span><span class="pf-val">${esc(p.afterValue)}</span></div>
+            <p class="pf-src">${esc(p.source)}</p>
+          </figure>
+        </div>
+        <p class="pf-start">${esc(p.start)}</p>
+        <h3 class="pf-sub">${esc(p.scTitle)}</h3>
+        <ul class="pf-pair">${p.sc.map((x) => `<li><small>${esc(x.when)}</small><b>${esc(x.n)}<span>${esc(x.unit)}</span></b><p>${esc(x.more)}</p></li>`).join('')}</ul>
+        <p class="pf-sc-note">${esc(p.scNote)}</p>
+        <h3 class="pf-sub">${esc(p.stepsTitle)}</h3>
+        <dl class="pf-steps">${p.steps.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
+        <!--proof-shots--><div class="pf-shots">${shots}
+        </div><!--/proof-shots-->
+        <p class="pf-note">${esc(p.note)}</p>
+        <div class="pf-acts"><a class="sp-btn" href="${SMS(smsBody)}">${esc(p.cta)}</a><a class="pf-link" href="tel:${PHONE}">Or call ${PHONE_SHOWN}</a></div>
+      </div>
+    </section>`
+}
+
 // The SEO service page: its own buttons, because a visitor here wants their Google results looked at, not a sample homepage.
 function seoPage(s) {
   const crumbs = [['/', 'Home'], [`/${s.slug}`, s.short]]
   const service = { '@context': 'https://schema.org', '@type': 'Service', name: 'SEO for small business', serviceType: 'Search engine optimisation', description: s.desc, url: `${SITE}/${s.slug}`, provider: PROVIDER, areaServed: { '@type': 'Country', name: 'Australia' } }
   const related = s.related.map((x) => GUIDES.find((g) => g.slug === x)).map((g) => `<li><a href="/${g.slug}"><b>${esc(g.h1)}</b><span>${esc(g.blurb)}</span></a></li>`).join('')
   const feats = (rows) => `<dl class="sp-feats">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`
-  return `${head({ title: s.title, desc: s.desc, slug: s.slug, extraLd: [service, faqLd(s.faq), crumbLd(crumbs)] })}
+  return `${head({ title: s.title, desc: s.desc, slug: s.slug, extraLd: [service, faqLd(s.faq), crumbLd(crumbs)], extraCss: ['/src/seo-proof.css'] })}
   <body>${HEADER}
   <main>
     <section class="sp-hero">
@@ -297,7 +332,7 @@ function seoPage(s) {
         </div>
         <p class="sp-price-line">No website yet? Text me your business name instead.</p>
       </div>
-    </section>
+    </section>${proofSection(PROOF_AU, s.sms)}
     <section class="sp-sec">
       <div class="sp-wrap">
         <h2>${esc(s.workTitle)}</h2>
@@ -570,7 +605,7 @@ fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
 const SITE_LASTMOD = '2026-12-15'
-const urls = [['/', 'weekly', '1.0', '2026-12-17'], ['/us', 'weekly', '0.9', '2026-12-17'], ['/websites-for-tradies', 'monthly', '0.9', HUB.updated], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-16'],
+const urls = [['/', 'weekly', '1.0', '2026-12-18'], ['/us', 'weekly', '0.9', '2026-12-18'], ['/websites-for-tradies', 'monthly', '0.9', HUB.updated], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-18'],
   ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
   ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3', '2026-12-17']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

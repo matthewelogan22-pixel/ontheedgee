@@ -1,0 +1,65 @@
+/* SEO proof block (src/seo-proof.js). Used on the homepage (inside .hm, src/home.css) and on the static
+   /seo-for-small-business page (src/seo/page.css). Both define the same colour and type tokens. */
+
+.pf .pf-eyebrow { margin: 0; font-size: 15px; font-weight: 700; color: var(--accent-dark); }
+.pf .pf-eyebrow + h2, .pf .pf-eyebrow + h3 { margin-top: 10px; }
+.pf .pf-title { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(26px, 3vw, 38px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; max-width: 26ch; }
+.pf .pf-intro { margin: 16px 0 0; color: var(--muted); max-width: 60ch; }
+
+/* the chart: two headline figures, then two bars on one scale */
+.pf .pf-card { margin: 32px 0 0; padding: clamp(20px, 3vw, 34px); background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.pf .pf-kpis { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 0; }
+.pf .pf-kpi { margin: 0; }
+.pf .pf-kpi dt { font-family: var(--display); font-weight: 900; font-size: clamp(48px, 6.4vw, 80px); line-height: 0.95; letter-spacing: -0.045em; color: var(--ink); }
+.pf .pf-kpi dd { margin: 8px 0 0; max-width: 26ch; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.pf .pf-chart { margin: 30px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.pf .pf-chart-t { margin: 0 0 14px; font-family: var(--display); font-weight: 700; font-size: 17px; }
+.pf .pf-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 104px; align-items: center; gap: 16px; padding: 7px 0; }
+.pf .pf-row span { font-size: 15.5px; }
+.pf .pf-track { display: block; height: 30px; }
+.pf .pf-bar { display: block; height: 100%; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.pf .pf-bar.was { background: #5f8ff0; }
+.pf .pf-val { font-weight: 700; white-space: nowrap; }
+.pf .pf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pf .pf-src { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 80ch; }
+
+.pf .pf-start { margin: 22px 0 0; color: var(--muted); max-width: 70ch; }
+
+/* Search Console: two readings side by side, not bars, because the first covers only two days */
+.pf .pf-sub { margin: 40px 0 0; font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+.pf .pf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+.pf .pf-pair li { padding-top: 14px; border-top: 4px solid #5f8ff0; }
+.pf .pf-pair li + li { border-top-color: var(--accent); }
+.pf .pf-pair small { display: block; font-size: 15px; color: var(--muted); }
+.pf .pf-pair b { display: block; margin-top: 6px; font-family: var(--display); font-weight: 900; font-size: clamp(34px, 4vw, 46px); line-height: 1; letter-spacing: -0.04em; }
+.pf .pf-pair b span { font-size: 0.45em; letter-spacing: 0; margin-left: 8px; }
+.pf .pf-pair p { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; }
+.pf .pf-sc-note { margin: 16px 0 0; font-size: 15.5px; color: var(--muted); max-width: 70ch; }
+
+/* what I did */
+.pf .pf-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 16px 0 0; border-top: 1px solid var(--line); }
+.pf .pf-steps > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pf .pf-steps dt { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.25; }
+.pf .pf-steps dd { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+
+/* screenshots: only in the page when the file is in public/proof/ */
+.pf .pf-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; }
+.pf .pf-shot { margin: 0; }
+.pf .pf-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.pf .pf-shot figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+.pf .pf-note { margin: 24px 0 0; font-size: 16px; font-weight: 700; color: var(--ink); max-width: 72ch; }
+.pf .pf-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 24px 0 0; }
+.pf .pf-link { padding: 10px 0; font-weight: 700; color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .pf .pf-card { margin-top: 24px; }
+  .pf .pf-kpis { gap: 18px 32px; }
+  .pf .pf-row { grid-template-columns: minmax(0, 1fr) 88px; gap: 4px 12px; padding: 6px 0; }
+  .pf .pf-row .pf-label { grid-column: 1 / -1; }
+  .pf .pf-track { height: 24px; }
+  .pf .pf-pair, .pf .pf-steps, .pf .pf-shots { grid-template-columns: minmax(0, 1fr); }
+  .pf .pf-pair { gap: 20px; }
+  .pf .pf-acts > * { width: 100%; }
+  .pf .pf-acts .pf-link { width: auto; }
+}
