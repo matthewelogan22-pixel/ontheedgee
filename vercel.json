@@ -209,6 +209,10 @@
       "destination": "/review-card/index.html"
     },
     {
+      "source": "/portfolio",
+      "destination": "/portfolio/index.html"
+    },
+    {
       "source": "/refer",
       "destination": "/refer/index.html"
     },
