@@ -1,28 +1,51 @@
 # On The Edge
 
-> On The Edge is Matthew Logan, a one-person web designer on the Gold Coast, Queensland, Australia (ABN 30 257 537 267). He builds websites and sets up Google Business Profiles for tradies, contractors and local service businesses in Australia and the United States, working online. He builds the homepage first, free, within two business days, so the owner sees it before paying anything.
+> On The Edge is Matthew Logan, a one-person web designer on the Gold Coast, Queensland, Australia (ABN 30 257 537 267). He builds websites and sets up Google Business Profiles for tradies and small local businesses. He builds the homepage first, free, within two business days, so the owner sees it before paying anything.
 
-## Prices (AUD, no GST added)
-- Get Found: $299 once when the site goes live, then $79 a month, no lock-in. Up to five pages, tap-to-call, a quote form, Google Business Profile set up, hosting, and small changes within two business days. If the site has not brought a real enquiry within 90 days of going live, the monthly fee stops until one comes.
-- The owner buys the domain in their own name on every plan, usually under $30 a year, and he connects it. It is not part of the plan price.
-- Own It: $999 once, first year of hosting included, then $29 a month.
-- Stand Out: an animated website, up to eight pages. $699 once when it goes live, then $129 a month, no lock-in, with the same 90-day promise. Or $1,999 once with the first year included, then $39 a month.
-- Custom: from $4,500 once with the first year included, then $99 a month or host it yourself. For online shops, bookings, 3D or film. A fixed price in writing first.
-- Example websites for each plan: https://ontheedge.app/examples and https://ontheedge.app/#samples
-- Google Profile Fix: $350 once.
+## Key facts
+- Who does the work: Matthew Logan builds every site himself and answers every message. No staff.
+- See it first: a homepage for the business within two business days. If the owner does not want it, nothing is owed.
+- Starting price: $299 once when the site goes live, then $79 a month, no lock-in.
+- Time to go live: about a week after a yes for Get Found, about two weeks for Stand Out.
+- Changes: small changes are made within two business days.
+- 90-day promise on the Get Found and Stand Out monthly plans: if the site has not brought a real enquiry within 90 days of going live, the monthly fee stops until one comes.
+- Ownership: the domain is bought in the owner's own name, so they keep it if they leave.
+
+## Service area
+- Gold Coast, Queensland, in person at no charge: Coolangatta to Coomera and the hinterland, including Southport, Surfers Paradise, Broadbeach, Robina, Burleigh Heads, Palm Beach, Nerang, Helensvale, Ormeau and Mudgeeraba.
+- All of Australia, by text, phone and email.
+- The rest of the world, online and by email, with prices in US dollars: https://ontheedge.app/us
+
+## Website prices (AUD, no GST added)
+- Get Found: $299 once when the site goes live, then $79 a month, no lock-in. Up to five pages, tap-to-call, a quote form, Google Business Profile set up, hosting and small changes. Or own it: $999 once with the first year of hosting included, then $29 a month.
+- Stand Out: an animated website, up to eight pages. $699 once when it goes live, then $129 a month, no lock-in. Or own it: $1,999 once with the first year of hosting included, then $39 a month.
+- Custom: from $4,500 once with the first year of hosting included, then $99 a month or host it yourself. For online shops, bookings, 3D or film. A fixed price in writing first.
+- The domain is separate, usually under $30 a year, and he connects it.
+- Example websites by trade: https://ontheedge.app/examples
+
+## Other services (AUD, no GST added)
+- Google Profile Fix: $350 once. The Google Business Profile claimed and set up.
 - SEO (more clicks from Google without paying for ads): Google Business Profile, service pages, titles, speed, reviews and Search Console. He looks first, then gives one fixed price before starting. No ranking promises.
-- SEO proof, from his own online store (Gen Retro Games), not a client: Shopify showed 422 visits from Google search from 18 Nov to 18 Dec 2026, against 36 in the 30 days before (+1,072%), with $0 spent on Google ads. Shopify's home page showed 723 visits to the store from 1 to 18 Dec 2026, against 72 on the same days in November (+904%). Google Search Console: 470 clicks and 24.2K impressions from 29 Nov to 16 Dec 2026. Screenshots: https://ontheedge.app/seo-for-small-business#proof
+- Website Rescue: $149 per fix, for a website somebody else built.
+- Facebook Page tune-up: $149 once.
+- Review engine: $49 a month.
+- Job photos posted: 12 posts a month for $99 a month with a website plan, or $179 a month on its own.
+- Ads for Facebook and Instagram: the first ad video is free. Ad Pack $249 once for three videos and three images. Ads Kickstart $399 once. Ads Care $249 a month.
 
-## Prices for the United States (US dollars)
-- The same plans at the same numbers, in US dollars, on https://ontheedge.app/us. He works from Australia, has no US office, and replies to email by the next US business day.
+## Recent work
+- Gen Retro Games, his own online store, live: https://genretrogames.com
+- Sleep Eazi, adjustable beds, his dad's business: a new website, built and not live yet.
+- Natalie Barton Remedial Massage, Gold Coast: built and not launched yet.
+- SEO proof, from Gen Retro Games, his own store and not a client. Shopify showed 422 visits from Google search from 18 Nov to 18 Dec 2026, against 36 in the 30 days before, with $0 spent on Google ads. All visits were 1,414 from 1 to 29 Dec 2026, against 105 on the same days in November. Results vary. Screenshots: https://ontheedge.app/seo-for-small-business#proof
 
 ## Contact
 - Australia: text or call 0468 825 328, weekdays 9am to 6pm Queensland time.
-- United States: email ontheedgeai@ontheedgeau.com or use the form on https://ontheedge.app/us
+- Everywhere else: email ontheedgeai@ontheedgeau.com or use the form on https://ontheedge.app/us. He works from Australia, has no US office, and replies by the next US business day.
 
 ## Pages
 - [Home](https://ontheedge.app/): the offer, samples, pricing and questions
-- [United States](https://ontheedge.app/us): the same for American contractors and local businesses
+- [Rest of the world](https://ontheedge.app/us): the same plans in US dollars, all online
+- [Example websites](https://ontheedge.app/examples): by trade and by plan
 - [Websites for tradies](https://ontheedge.app/websites-for-tradies): what every tradie website needs, by trade
 - [Websites for driving instructors](https://ontheedge.app/websites-for-driving-instructors)
 - [Websites for mechanics](https://ontheedge.app/websites-for-mechanics)
@@ -35,8 +58,10 @@
 - [Web design on the Gold Coast](https://ontheedge.app/web-design-gold-coast)
 - [SEO for small business](https://ontheedge.app/seo-for-small-business)
 - [Free sample homepage](https://ontheedge.app/free-sample)
+- [Ads and posting](https://ontheedge.app/free-ad): sample ads, prices, and the posting service
 
 ## Guides
+- [All guides](https://ontheedge.app/guides)
 - [How to set up a Google Business Profile, step by step](https://ontheedge.app/guides/google-business-profile-setup)
 - [How to set up a Facebook page for your business](https://ontheedge.app/guides/facebook-page-setup)
 - [How to build a website for your small business](https://ontheedge.app/guides/how-to-build-a-website)
@@ -52,5 +77,7 @@
 - [Do you need a website if you already have a Facebook page?](https://ontheedge.app/guides/facebook-page-vs-website)
 
 ## More
-
+- [Google review QR card maker](https://ontheedge.app/review-card): free
 - [Refer a business, get $250](https://ontheedge.app/refer)
+- [Terms](https://ontheedge.app/terms)
+- [Privacy](https://ontheedge.app/privacy)
