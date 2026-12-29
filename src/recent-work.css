@@ -19,6 +19,13 @@
 .rw-pair .pic.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; align-items: start; padding: 7% 11% 0; background: #cfc6b9; }
 .rw-pair .pic.phones img + img { margin-top: 18%; }
 .hm .hm-work .rw-pair .text { margin: 12px 0 6px; }
+.hm .rw-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(14px, 1.6vw, 28px); margin: 22px 0 0; padding-top: 16px; border-top: 4px solid var(--accent); }
+.hm .rw-figs dt { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 3vw, 48px); line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
+.hm .rw-figs dd { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.4; }
+.hm .rw-src { margin: 14px 0 6px; max-width: 60ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.hm .rw-pair .link:has(+ .rw-more) { margin-right: 28px; }
+/* on /us the results sit inside the SEO section, so they need their own room under the top bar */
+.hm .pf#seo-proof { scroll-margin-top: 104px; }
 
 @media (max-width: 760px) {
   .rw-films { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 28px 0; background: var(--ground); }

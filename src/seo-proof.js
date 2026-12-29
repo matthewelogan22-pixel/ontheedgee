@@ -40,6 +40,23 @@ export const ALL_VISITS = {
   },
 }
 
+// NEWEST READING, shown under Gen Retro Games in Recent work. Read 26 Dec 2026
+// (dropship-lab/genretro-seo/convert-2026-12-26/reports.txt):
+//   Shopify report, visits per day, people only (no bots): 1 to 26 Dec adds up to 1,395. The 26th was part-way through.
+//   Search Console, 29 Nov to 24 Dec: 702 clicks, 33.2K impressions.
+// This report counts more visits than the home page card above (937 against 723 for 1 to 18 Dec), so never
+// compare 1,395 with the 72 for November or work out a percentage from the two.
+const now = (visits, google, read) => ({
+  figures: [['1,395', `visits, ${visits}`], ['702', `clicks from Google, ${google}`], ['33.2K', 'times shown in Google, same dates']],
+  source: `My own store, not a client. From Shopify and Google Search Console, read ${read}. Results vary.`,
+  cta: 'See the SEO results',
+  href: '#seo-proof',
+})
+export const STORE_NOW = {
+  au: now('1 to 26 Dec 2026', '29 Nov to 24 Dec', '26 Dec 2026'),
+  us: now('Dec 1 to 26, 2026', 'Nov 29 to Dec 24', 'Dec 26, 2026'),
+}
+
 const GOOGLE_CLICKS_SHOT = 'merchant-center-clicks-28d.png'
 
 // Screenshots in public/proof/, in page order. Remove a file and its picture and caption drop out on the next build

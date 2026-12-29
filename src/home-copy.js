@@ -2,7 +2,7 @@
 // App.jsx holds the layout; both versions use the same components.
 import { US_PRICES, usd } from './region.js'
 import { pricing } from './plans.js'
-import { PROOF_AU, PROOF_US } from './seo-proof.js'
+import { PROOF_AU, PROOF_US, STORE_NOW } from './seo-proof.js'
 import { SIMPLE, US_SIMPLE } from './examples.js'
 
 export const PHONE = '+61468825328'
@@ -43,7 +43,7 @@ export const AU = {
   workIntro: 'Three sites I designed and built. The store is live now. The other two are built and waiting to launch.',
   work: [
     { key: 'sleepeazi', film: 'sleepeazi', name: 'Sleep Eazi', kind: 'Adjustable beds, my dad’s business. Not live yet', text: 'My dad sells adjustable beds, mostly over the phone. I built him a new site made for ordering online. As you scroll, the bed goes through one night: head up to read, one side down, flat at midnight, up again in the morning.' },
-    { key: 'genretro', shot: 'genretro-store.webp', name: 'Gen Retro Games', kind: 'Online store, my own. Live', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
+    { key: 'genretro', shot: 'genretro-store.webp', name: 'Gen Retro Games', kind: 'Online store, my own. Live', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. I did its SEO myself too.', results: STORE_NOW.au, href: 'https://genretrogames.com', cta: 'Visit the store' },
     { key: 'gc-massage', phones: [['natalie-about.webp', 'The About Nat page on a phone'], ['natalie-book.webp', 'Choosing a massage on a phone']], name: 'Natalie Barton Remedial Massage', kind: 'Massage therapist, Gold Coast. Not launched yet', text: 'Built around her own photos and her own story. You pick the massage, studio or your place, and how long, and see the price before you ask for a time. The phone number and prices are stand-ins until she confirms hers.', href: '/clients/gc-massage/', cta: 'Look around the site' },
   ],
   // The short list that replaces the long SEO, ads, videos and guides sections on the Australian page
@@ -134,7 +134,7 @@ export const US = {
   workIntro: 'Three sites I designed and built. All three are Australian. The store is live now. The other two are built and waiting to launch.',
   work: [
     { key: 'sleepeazi', film: 'sleepeazi', name: 'Sleep Eazi', kind: 'Adjustable beds, my dad’s business, Australia. Not live yet', text: 'My dad sells adjustable beds, mostly over the phone. I built him a new site made for ordering online. As you scroll, the bed goes through one night: head up to read, one side down, flat at midnight, up again in the morning.' },
-    { key: 'genretro', shot: 'genretro-store.webp', name: 'Gen Retro Games', kind: 'Online store, my own, Australia. Live', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
+    { key: 'genretro', shot: 'genretro-store.webp', name: 'Gen Retro Games', kind: 'Online store, my own, Australia. Live', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. I did its SEO myself too.', results: STORE_NOW.us, href: 'https://genretrogames.com', cta: 'Visit the store' },
     { key: 'gc-massage', phones: [['natalie-about.webp', 'The About Nat page on a phone'], ['natalie-book.webp', 'Choosing a massage on a phone']], name: 'Natalie Barton Remedial Massage', kind: 'Massage therapist, Gold Coast, Australia. Not launched yet', text: 'Built around her own photos and her own story. You pick the massage, studio or your place, and how long, and see the price before you ask for a time. The phone number and prices are stand-ins until she confirms hers.', href: '/clients/gc-massage/', cta: 'Look around the site' },
   ],
   // Numbers from my own store (src/seo-proof.js), shown in full inside the SEO section

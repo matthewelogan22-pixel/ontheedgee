@@ -52,6 +52,16 @@ function Words({ w }) {
   return <div><h3>{w.name}</h3><p className="kind">{w.kind}</p></div>
 }
 
+// Figures from my own store. They live in src/seo-proof.js, with where each one was read.
+function Results({ r }) {
+  return (
+    <>
+      <dl className="rw-figs">{r.figures.map(([n, what]) => <div key={what}><dt>{n}</dt><dd>{what}</dd></div>)}</dl>
+      <p className="rw-src">{r.source}</p>
+    </>
+  )
+}
+
 function Card({ w }) {
   return (
     <article>
@@ -62,7 +72,9 @@ function Card({ w }) {
       </a>
       <Words w={w} />
       <p className="text">{w.text}</p>
+      {w.results && <Results r={w.results} />}
       <a className="link" href={w.href} {...ext(w.href)}>{w.cta}</a>
+      {w.results && <a className="link rw-more" href={w.results.href}>{w.results.cta}</a>}
     </article>
   )
 }
