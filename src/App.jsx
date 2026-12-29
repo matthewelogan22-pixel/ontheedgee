@@ -6,6 +6,7 @@ import { chooseRegion, sendToRegion } from './region.js'
 import { HOME_SHOT_FILES, barWidth } from './seo-proof.js'
 import TradeBoard from './TradeBoard.jsx'
 import ExampleWall from './ExampleWall.jsx'
+import RecentWork from './RecentWork.jsx'
 import { AdStrip } from './SampleAds.jsx'
 import './home.css'
 import './seo-proof.css'
@@ -288,28 +289,7 @@ function Pricing() {
 
 function Work() {
   const { work, workIntro } = useCopy()
-  const ext = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})
-  return (
-    <section className="hm-work" id="work">
-      <div className="hm-wrap">
-        <h2>Recent work</h2>
-        <p className="intro">{workIntro}</p>
-      </div>
-      {work.map((w, i) => (
-        <article className={i % 2 ? 'feat flip' : 'feat'} key={w.key}>
-          <a className="shot" href={w.href} {...ext(w.href)} aria-label={`Open ${w.name}`}>
-            <img src={`/img/work/${w.key}-desk.jpg`} width="1200" height="750" alt={`${w.name} on a computer`} loading="lazy" decoding="async" />
-          </a>
-          <div className="about">
-            <p className="kind">{w.kind}</p>
-            <h3>{w.name}</h3>
-            <p>{w.text}</p>
-            <a className="link" href={w.href} {...ext(w.href)}>{w.cta}</a>
-          </div>
-        </article>
-      ))}
-    </section>
-  )
+  return <RecentWork work={work} intro={workIntro} />
 }
 
 // The numbers from my own store (src/seo-proof.js): the headline figures, then two pairs of bars, each pair on its own scale.

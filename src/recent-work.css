@@ -1,0 +1,31 @@
+/* Recent work on the homepage: one site as a film across the whole screen, then two side by side.
+   home.css loads after this file, so anything it also sets needs the extra .hm or .hm-wrap here. */
+.hm-work { padding: var(--gap) 0; }
+.hm .hm-work h3 { font-size: clamp(28px, 2.5vw, 40px); line-height: 1.06; letter-spacing: -0.03em; }
+.hm .hm-work .kind { margin-top: 8px; color: var(--muted); font-size: 17px; }
+.hm .hm-work .text { max-width: 54ch; color: var(--muted); }
+
+.rw-film { margin-top: clamp(36px, 4vw, 64px); }
+/* the columns follow the films' own shapes (1280x720 and 540x1168), so both end up the same height */
+.rw-films { display: grid; grid-template-columns: minmax(0, 1.7778fr) minmax(0, 0.4623fr); gap: clamp(8px, 0.9vw, 16px); max-width: 2000px; margin: 0 auto; }
+.rw-films video { width: 100%; height: auto; background: #4b4645; }
+.hm-wrap.rw-lead { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: 12px clamp(28px, 4vw, 72px); align-items: start; margin-top: clamp(20px, 2vw, 32px); }
+.rw-play { min-height: 48px; min-width: 164px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: 700 16px/1.2 var(--text); cursor: pointer; }
+.rw-play:hover { background: var(--ink); color: #fff; }
+
+.hm-wrap.rw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 52px); margin-top: clamp(56px, 6vw, 100px); }
+.rw-pair .pic { display: block; aspect-ratio: 4 / 3; margin-bottom: clamp(18px, 1.6vw, 26px); overflow: hidden; background: #0e0f16; }
+.rw-pair .pic img { width: 100%; height: auto; }
+.rw-pair .pic.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; align-items: start; padding: 7% 11% 0; background: #cfc6b9; }
+.rw-pair .pic.phones img + img { margin-top: 18%; }
+.hm .hm-work .rw-pair .text { margin: 12px 0 6px; }
+
+@media (max-width: 760px) {
+  .rw-films { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 28px 0; background: var(--ground); }
+  .rw-films .desk { display: none; }
+  .rw-films .phone { width: min(66vw, 300px); }
+  .hm-wrap.rw-lead { grid-template-columns: minmax(0, 1fr); }
+  .rw-play { justify-self: start; }
+  .hm-wrap.rw-pair { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .rw-pair .pic { margin-left: calc(var(--gut) * -1); margin-right: calc(var(--gut) * -1); }
+}

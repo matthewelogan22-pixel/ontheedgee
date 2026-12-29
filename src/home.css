@@ -166,16 +166,6 @@
 
 .hm-price .fold { display: none; }
 
-/* real work: each picture runs off one side of the screen */
-.hm-work { padding: var(--gap) 0; }
-.hm-work .feat { display: grid; grid-template-columns: 63vw minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: end; margin-top: clamp(40px, 5vw, 84px); padding-right: var(--gut); }
-.hm-work .feat.flip { grid-template-columns: minmax(0, 1fr) 63vw; padding: 0 0 0 var(--gut); }
-.hm-work .feat.flip .shot { order: 2; }
-.hm-work .shot img { width: 100%; height: auto; background: var(--ground); }
-.hm-work .kind { color: var(--muted); font-size: 17px; }
-.hm-work .feat h3 { margin-top: 6px; font-size: clamp(30px, 3vw, 48px); line-height: 1.04; letter-spacing: -0.03em; }
-.hm-work .feat .about p:not(.kind) { margin: 14px 0 8px; color: var(--muted); max-width: 44ch; }
-
 /* what every site gets */
 .hm-proof { background: var(--ground); }
 .hm-proof .hm-wrap { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 27vw, 440px); gap: clamp(32px, 7vw, 130px); align-items: end; }
@@ -345,9 +335,6 @@
   .hm-about .deal, .hm-about .deal dl > div { grid-template-columns: minmax(0, 1fr); }
   .hm-price .others .row { grid-template-columns: minmax(0, 1fr); }
   .hm-price .others .row > .link { grid-column: 1; }
-  .hm-work .feat, .hm-work .feat.flip { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 0; }
-  .hm-work .feat.flip .shot { order: 0; }
-  .hm-work .feat .about { padding: 0 var(--gut); }
   .hm-proof .hm-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hm-proof .copy { padding-bottom: 44px; }
   .hm-proof .pic { padding: 0; width: 78%; margin: 0 auto; }

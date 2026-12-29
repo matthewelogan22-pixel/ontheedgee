@@ -40,10 +40,11 @@ export const AU = {
       { name: 'Quick jobs', price: 'from $49', after: 'fixed price, agreed before I start', text: 'Facebook Page tune-up $149. Website rescue $149 per fix. Review engine $49 a month. Missed-call text-back $149 setup.', cta: 'Ask about a quick job', href: '#contact' },
     ],
   },
-  workIntro: 'Two live sites you can open and use. The examples above show what yours could look like for your trade.',
+  workIntro: 'Three sites I designed and built. The store is live now. The other two are built and waiting to launch.',
   work: [
-    { key: 'gc-massage', name: 'Natalie Barton Remedial Massage', kind: 'Client site, Burleigh Waters, Gold Coast', text: 'A remedial massage therapist who works from a home studio and travels to clients. The first screen lets you pick studio or your place and see the price straight away, with one button to book and one to call.', href: '/clients/gc-massage/', cta: 'Open the site' },
-    { key: 'genretro', name: 'Gen Retro Games', kind: 'Online store, my own', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
+    { key: 'sleepeazi', film: 'sleepeazi', name: 'Sleep Eazi', kind: 'Adjustable beds, my dad’s business. Not live yet', text: 'My dad sells adjustable beds, mostly over the phone. I built him a new site made for ordering online. As you scroll, the bed goes through one night: head up to read, one side down, flat at midnight, up again in the morning.' },
+    { key: 'genretro', shot: 'genretro-store.webp', name: 'Gen Retro Games', kind: 'Online store, my own. Live', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
+    { key: 'gc-massage', phones: [['natalie-about.webp', 'The About Nat page on a phone'], ['natalie-book.webp', 'Choosing a massage on a phone']], name: 'Natalie Barton Remedial Massage', kind: 'Massage therapist, Gold Coast. Not launched yet', text: 'Built around her own photos and her own story. You pick the massage, studio or your place, and how long, and see the price before you ask for a time. The phone number and prices are stand-ins until she confirms hers.', href: '/clients/gc-massage/', cta: 'Look around the site' },
   ],
   // The short list that replaces the long SEO, ads, videos and guides sections on the Australian page
   more: [
@@ -130,10 +131,11 @@ export const US = {
       { name: 'Quick jobs', price: `from ${usd(p.quickFrom)}`, after: 'fixed price, agreed before I start', text: `Facebook Page tune-up ${usd(p.facebookTuneup)}. Website rescue ${usd(p.rescue)} per fix. Review engine ${usd(p.reviewEngine)} a month.`, cta: 'Ask about a quick job', href: '#contact' },
     ],
   },
-  workIntro: 'Two live sites you can open and use. Both are Australian. The examples above show what yours could look like for your trade.',
+  workIntro: 'Three sites I designed and built. All three are Australian. The store is live now. The other two are built and waiting to launch.',
   work: [
-    { key: 'gc-massage', name: 'Natalie Barton Remedial Massage', kind: 'Massage therapist, Gold Coast, Australia', text: 'A massage therapist who works from a home studio and travels to clients. The first screen lets you pick studio or your place and see the price right away, with one button to book and one to call.', href: '/clients/gc-massage/', cta: 'Open the site' },
-    { key: 'genretro', name: 'Gen Retro Games', kind: 'Online store, my own, Australia', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
+    { key: 'sleepeazi', film: 'sleepeazi', name: 'Sleep Eazi', kind: 'Adjustable beds, my dad’s business, Australia. Not live yet', text: 'My dad sells adjustable beds, mostly over the phone. I built him a new site made for ordering online. As you scroll, the bed goes through one night: head up to read, one side down, flat at midnight, up again in the morning.' },
+    { key: 'genretro', shot: 'genretro-store.webp', name: 'Gen Retro Games', kind: 'Online store, my own, Australia. Live', text: 'My own retro gaming store, built and run on Shopify: product pages, a games list, buying guides and checkout. It is where I test what actually gets people to buy.', href: 'https://genretrogames.com', cta: 'Visit the store' },
+    { key: 'gc-massage', phones: [['natalie-about.webp', 'The About Nat page on a phone'], ['natalie-book.webp', 'Choosing a massage on a phone']], name: 'Natalie Barton Remedial Massage', kind: 'Massage therapist, Gold Coast, Australia. Not launched yet', text: 'Built around her own photos and her own story. You pick the massage, studio or your place, and how long, and see the price before you ask for a time. The phone number and prices are stand-ins until she confirms hers.', href: '/clients/gc-massage/', cta: 'Look around the site' },
   ],
   // Numbers from my own store (src/seo-proof.js), shown in full inside the SEO section
   proof: PROOF_US,
