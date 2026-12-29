@@ -34,7 +34,12 @@ export const AU = {
     simple: {
       line: 'Clean and simple. What you do, where you go, what it costs and how to call.',
       list: [sample('dog-groomer', 'Dog groomer', 'Salty Paws'), sample('driving-school', 'Driving school', 'Clear Road Driving'), sample('mobile-mechanic', 'Mobile mechanic', 'Spanner Mobile Mechanics')],
-      more: [sample('concreter', 'Concreter'), sample('removalist', 'Removalist'), sample('roofer', 'Roofer'), sample('pest-control', 'Pest control'), sample('pool-care', 'Pool care', '', 'showcase-pool-care')],
+      more: [
+        sample('plumber', 'Plumber'), sample('electrician', 'Electrician'), sample('builder', 'Builder'), sample('concreter', 'Concreter'), sample('painter', 'Painter'),
+        sample('roofer', 'Roofer'), sample('landscaper', 'Landscaper'), sample('cleaner', 'Cleaner'), sample('aircon', 'Air con and solar'), sample('locksmith', 'Locksmith'),
+        sample('pest-control', 'Pest control'), sample('pool-care', 'Pool care', '', 'showcase-pool-care'), sample('removalist', 'Removalist'), sample('workshop', 'Mechanic workshop'), sample('smash-repair', 'Smash repairs'),
+        sample('hair', 'Hair salon'), sample('cafe', 'Cafe and bakery'), sample('clinic', 'Physio clinic'), sample('dentist', 'Dentist'),
+      ],
     },
     animated: { line: 'Animated, and built around the job itself. Open one and scroll. There are eighteen, one for each trade.' },
     custom: { line: 'Made around what you sell or how you work. These two are my own online shops, both open for orders.', list: SHOPS },

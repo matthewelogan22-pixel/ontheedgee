@@ -214,6 +214,76 @@
       "source": "/restaurant",
       "destination": "/examples/restaurant",
       "permanent": false
+    },
+    {
+      "source": "/workshop",
+      "destination": "/preview/sample-workshop.html",
+      "permanent": false
+    },
+    {
+      "source": "/panel",
+      "destination": "/preview/sample-smash-repair.html",
+      "permanent": false
+    },
+    {
+      "source": "/aircon",
+      "destination": "/preview/sample-aircon.html",
+      "permanent": false
+    },
+    {
+      "source": "/locksmith",
+      "destination": "/preview/sample-locksmith.html",
+      "permanent": false
+    },
+    {
+      "source": "/clinic",
+      "destination": "/preview/sample-clinic.html",
+      "permanent": false
+    },
+    {
+      "source": "/dentist",
+      "destination": "/preview/sample-dentist.html",
+      "permanent": false
+    },
+    {
+      "source": "/plumber-simple",
+      "destination": "/preview/sample-plumber.html",
+      "permanent": false
+    },
+    {
+      "source": "/electrician-simple",
+      "destination": "/preview/sample-electrician.html",
+      "permanent": false
+    },
+    {
+      "source": "/builder-simple",
+      "destination": "/preview/sample-builder.html",
+      "permanent": false
+    },
+    {
+      "source": "/cleaner-simple",
+      "destination": "/preview/sample-cleaner.html",
+      "permanent": false
+    },
+    {
+      "source": "/painter-simple",
+      "destination": "/preview/sample-painter.html",
+      "permanent": false
+    },
+    {
+      "source": "/landscaper-simple",
+      "destination": "/preview/sample-landscaper.html",
+      "permanent": false
+    },
+    {
+      "source": "/cafe-simple",
+      "destination": "/preview/sample-cafe.html",
+      "permanent": false
+    },
+    {
+      "source": "/hair-simple",
+      "destination": "/preview/sample-hair.html",
+      "permanent": false
     }
   ],
   "rewrites": [

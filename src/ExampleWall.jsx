@@ -40,7 +40,9 @@ export default function ExampleWall({ examples, tiers }) {
     <div ref={wall}>
       <Plan id="simple" plan={found} line={examples.simple.line}>
         <div className="wall">{examples.simple.list.map((s) => <Tile key={s.key} site={s} />)}</div>
-        <p className="also">More simple ones: {examples.simple.more.map((s, i) => <span key={s.key}>{i ? ', ' : ''}<a href={s.href}>{s.trade.toLowerCase()}</a></span>)}.</p>
+        {examples.simple.more.length > 8
+          ? <div className="every"><p>More simple ones, by trade. Each one works, so tap around.</p><ul>{examples.simple.more.map((s) => <li key={s.key}><a href={s.href}>{s.trade}</a></li>)}</ul></div>
+          : <p className="also">More simple ones: {examples.simple.more.map((s, i) => <span key={s.key}>{i ? ', ' : ''}<a href={s.href}>{s.trade.toLowerCase()}</a></span>)}.</p>}
       </Plan>
       <Plan id="animated" plan={stand} line={examples.animated.line}>
         <div className="wall">{WALL.map((s, i) => <Tile key={s.key} site={s} big={i < 2} moves />)}</div>
