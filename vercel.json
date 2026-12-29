@@ -209,10 +209,6 @@
       "destination": "/review-card/index.html"
     },
     {
-      "source": "/portfolio",
-      "destination": "/portfolio/index.html"
-    },
-    {
       "source": "/refer",
       "destination": "/refer/index.html"
     },
@@ -223,6 +219,18 @@
     {
       "source": "/terms",
       "destination": "/terms/index.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio/index.html"
+    },
+    {
+      "source": "/examples",
+      "destination": "/examples/index.html"
+    },
+    {
+      "source": "/examples/:site",
+      "destination": "/examples/:site.html"
     }
   ],
   "headers": [
@@ -245,6 +253,15 @@
     },
     {
       "source": "/preview/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/examples/(.+)",
       "headers": [
         {
           "key": "X-Robots-Tag",

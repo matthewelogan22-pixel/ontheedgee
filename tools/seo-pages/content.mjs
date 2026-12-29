@@ -4,9 +4,11 @@
 import { US_PRICES, usd } from '../../src/region.js'
 
 export const PRICE_LINE = '$299 when it goes live, then $79 a month. No lock-in.'
+// Every animated example is a Stand Out site, so its picture carries this price.
+export const STAND_LINE = 'Stand Out plan, $699 then $129 a month'
 
 export const SHARED_FAQ = [
-  ['What does it cost?', 'Get Found is $299 once when your site goes live, then $79 a month with no lock-in. That covers up to five pages on a domain in your name, tap-to-call, a quote form, your Google Business Profile set up, hosting, and small changes within two business days. If you would rather own it outright, Own It is $999 once with the first year of hosting included, then $29 a month. No GST is added.'],
+  ['What does it cost?', 'Get Found is $299 once when your site goes live, then $79 a month with no lock-in. That covers up to five pages on a domain in your name, tap-to-call, a quote form, your Google Business Profile set up, hosting, and small changes within two business days. If you would rather own it outright, Own It is $999 once with the first year of hosting included, then $29 a month. Stand Out is an animated site for $699 once, then $129 a month. Custom sites start from $4,500. No GST is added.'],
   ['Do I pay anything before I see it?', 'No. I build your homepage first, free, within two business days, using your real business details. You look at it on your phone. If you like it, it goes live. If you do not, you owe nothing.'],
   ['Who owns the domain?', 'You do. The domain is registered in your name. Cancel the monthly plan whenever you like and the domain stays yours.'],
   ['What if it does not bring in any work?', 'If your site has not brought a real enquiry within 90 days of going live, the monthly fee stops until one comes.'],
@@ -108,9 +110,8 @@ export const TRADES = [
       ['Your services in plain words', 'Logbook servicing, brakes, tyres, batteries, air con, pre-purchase inspections, roadworthies: whatever you do, listed the way customers search for it.'],
       ['A big phone number', 'Tap-to-call in the header and a Call and Text bar on phones.'],
     ],
-    sample: { href: '/preview/sample-mobile-mechanic.html', label: 'mobile mechanic' },
+    example: ['mechanic'],
     updated: '2026-12-17',
-    shot: { src: '/img/samples/mobile-mechanic.webp', alt: 'First screen of a sample mobile mechanic website on a phone' },
     more: [
       { h2: 'Mobile or workshop: what changes', body: [
         { table: { head: ['', 'Mobile mechanic', 'Workshop'], rows: [
@@ -155,6 +156,7 @@ export const TRADES = [
   },
   {
     slug: 'websites-for-electricians',
+    example: ['electrician'],
     short: 'Electricians',
     title: 'Electrician Websites, Free Homepage First | On The Edge',
     desc: 'An electrician website with your licence number, the jobs you do and the suburbs you cover, built for the phone. See your homepage free first. $299, then $79 a month.',
@@ -223,6 +225,7 @@ export const TRADES = [
   },
   {
     slug: 'websites-for-plumbers',
+    example: ['plumber'],
     short: 'Plumbers',
     title: 'Plumber Websites, Free Homepage First | On The Edge',
     desc: 'A plumber website built for urgent calls: your licence, the jobs you do, your suburbs and a call button that stays on screen. See it free first. $299, then $79 a month.',
@@ -291,6 +294,7 @@ export const TRADES = [
   },
   {
     slug: 'websites-for-cleaners',
+    example: ['cleaner'],
     short: 'Cleaners',
     title: 'Cleaning Business Websites, Free Homepage First | On The Edge',
     desc: 'A cleaning business website where customers tick what they need and send you the list, so you can quote fast. See your homepage free first. $299, then $79 a month.',
@@ -358,6 +362,7 @@ export const TRADES = [
   },
   {
     slug: 'websites-for-hairdressers-and-barbers',
+    example: ['hair', 'barber'],
     short: 'Hairdressers and barbers',
     title: 'Hair Salon and Barber Websites, Free Homepage First | On The Edge',
     desc: 'A salon or barber website with your services, prices, hours and your Fresha, Timely or Square booking link. See your homepage free first. $299, then $79 a month.',
@@ -421,6 +426,7 @@ export const TRADES = [
   },
   {
     slug: 'websites-for-landscapers',
+    example: ['landscaper'],
     short: 'Landscapers',
     title: 'Landscaping Websites, Free Homepage First | On The Edge',
     desc: 'A landscaping website that shows your finished jobs, the work you take on and your suburbs, with a quick quote request. See it free first. $299, then $79 a month.',
@@ -560,19 +566,8 @@ export const TRADES = [
   },
 ]
 
-// Trades that have a public sample but no page of their own yet (linked from the hub).
-export const MORE_SAMPLES = [
-  ['/preview/sample-concreter.html', 'concreter sample'],
-  ['/preview/sample-pest-control.html', 'pest control sample'],
-]
-
-// Phone pictures of the samples on the hub: [link, picture name in /img/samples, label]
-export const HUB_SHOTS = [
-  ['/preview/sample-mobile-mechanic.html', 'mobile-mechanic', 'Mobile mechanic'],
-  ['/preview/sample-driving-school.html', 'driving-school', 'Driving school'],
-  ['/preview/sample-roofer.html', 'roofer', 'Roofer'],
-  ['/preview/sample-removalist.html', 'removalist', 'Removalist'],
-]
+// Example sites pictured on the hub (keys in src/examples.js).
+export const HUB_SHOTS = ['roofer', 'plumber', 'electrician', 'concreter', 'painter', 'landscaper', 'mechanic', 'removalist', 'cleaner']
 
 export const HUB = {
   updated: '2026-12-17',
@@ -737,6 +732,8 @@ const US_ROUTE = {
       <ul>
         <li>Get Found: ${usd(US_PRICES.setup)} once when your site goes live, then ${usd(US_PRICES.monthly)} a month. Up to five pages on a domain in your name, tap-to-call, a quote form, your Google Business Profile set up, hosting and small changes within two business days. Cancel any time on 30 days' notice.</li>
         <li>Own it: ${usd(US_PRICES.own)} once, first year of hosting included, then ${usd(US_PRICES.ownMonthly)} a month.</li>
+        <li>Stand Out: an animated website, up to eight pages. $699 once when it goes live, then $129 a month, or $1,999 once with the first year included, then $39 a month.</li>
+        <li>Custom: from $4,500 once, first year included. A fixed price in writing first.</li>
         <li>Google Profile Fix: ${usd(US_PRICES.profileFix)} once.</li>
         <li>Quick jobs from ${usd(US_PRICES.quickFrom)}. Website rescue ${usd(US_PRICES.rescue)} per fix.</li>
         <li>Ad Pack: ${usd(US_PRICES.adPack)} once for three short videos and three images. The first video is free. Ads Kickstart ${usd(US_PRICES.adsKickstart)} once. Ads Care ${usd(US_PRICES.adsCare)} a month.</li>

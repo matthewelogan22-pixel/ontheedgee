@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { useForm } from '@formspree/react'
+import { SiteFoot, SiteHead } from '../Chrome.jsx'
 import '../free-sample.css'
 
 const PHONE = '+61468825328'
@@ -53,14 +53,13 @@ function MobileForm({ id, subject, button, className }) {
         <input id={id} name="mobile" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9 +()]{8,20}" placeholder="04xx xxx xxx" />
         <button type="submit" className="fs-btn" disabled={state.submitting}>{button}</button>
       </div>
+      {state.errors && <p className="small" role="alert">That didn&rsquo;t send. Text me instead on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>.</p>}
       <p className="small">I&rsquo;ll text you the five questions. Or text me on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>.</p>
     </form>
   )
 }
 
 export default function FreeAd() {
-  const rootRef = useRef(null)
-  const [, force] = useState(0)
   useEffect(() => {
     document.title = 'See your ad first. A free ad video for your business | On The Edge'
     let meta = document.querySelector('meta[name="description"]')
@@ -71,38 +70,31 @@ export default function FreeAd() {
       document.head.appendChild(meta)
     }
     meta.setAttribute('content', 'A free short ad video for your business, made for Facebook and Instagram from your own words and photos. Pay nothing unless you want the rest. Ad Pack $249 once. No GST.')
-    const root = rootRef.current
-    root && root.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'))
-    force(1)
     return () => {
       if (prev !== null) meta.setAttribute('content', prev)
     }
   }, [])
 
   return (
-    <div className="fs fa" ref={rootRef}>
-      <header className="fs-hero wrap">
-        <div className="fs-top">
-          <Link to="/" className="mark">On The Edge</Link>
-          <nav aria-label="Page">
-            <a href="#samples">Sample ads</a>
-            <a href="#price">Price</a>
-            <a href={smsHref(TEXT_BODY)}>Text {PHONE_SHOWN}</a>
-          </nav>
+    <div className="fs fa">
+      <SiteHead links={[['#samples', 'Sample ads'], ['#price', 'Price'], ['#faq', 'Questions']]} cta={[smsHref(TEXT_BODY), 'Text me']} />
+
+      <div className="fs-hero">
+        <div className="wrap">
+          <div className="fs-hero-copy">
+            <h1 className="fs-h1"><span>See your</span> <span>ad first.</span></h1>
+            <p>A free short ad video for your business, made for Facebook and Instagram. Pay nothing unless you want the rest.</p>
+            <MobileForm id="fa-mobile-top" subject="Free ad video request (free-ad page, top)" button="Get my free ad" className="fs-hero-form" />
+          </div>
+          <div className="fs-hero-pics" aria-hidden="true">
+            {['cleaner', 'groomer', 'pest'].map((k) => <img key={k} src={`/social/sample-ad-${k}.jpg`} alt="" decoding="async" />)}
+          </div>
         </div>
-        <h1 className="fs-h1 lines">
-          <span className="line"><span data-line style={{ '--i': 0 }}>See your</span></span>
-          <span className="line"><span data-line style={{ '--i': 1 }}>ad first.</span></span>
-        </h1>
-        <div className="fs-hero-bottom">
-          <p>A free short ad video for your business, made for Facebook and Instagram. Pay nothing unless you want the rest.</p>
-          <MobileForm id="fa-mobile-top" subject="Free ad video request (free-ad page, top)" button="Get my free ad" className="fs-hero-form" />
-        </div>
-      </header>
+      </div>
 
       <section className="fs-section wrap" id="samples">
-        <h2 className="fa-h2" data-reveal>Here&rsquo;s the kind of ad you get.</h2>
-        <p className="fa-lede" data-reveal>
+        <h2>Here&rsquo;s the kind of ad you get.</h2>
+        <p className="fa-lede">
           Six sample ads, each for a made-up business. Tap one to play it with sound. Yours uses your name, your prices and your own photos or clips.
         </p>
         <div className="fa-strip">
@@ -116,7 +108,7 @@ export default function FreeAd() {
       </section>
 
       <section className="fs-section wrap">
-        <h2 className="fa-h2" data-reveal>Free first, then your call.</h2>
+        <h2>Free first, then your call.</h2>
         <ol className="fa-steps">
           {STEPS.map(([t, d], n) => (
             <li key={t}>
@@ -131,7 +123,7 @@ export default function FreeAd() {
       </section>
 
       <section className="fs-section wrap" id="price">
-        <h2 className="fa-h2" data-reveal>Three fixed prices.</h2>
+        <h2>Three fixed prices.</h2>
         <div className="fa-rows">
           {PLANS.map(([name, price, text]) => (
             <div className="row" key={name}>
@@ -145,16 +137,14 @@ export default function FreeAd() {
       </section>
 
       <section className="fs-section fs-faq wrap" id="faq">
-        <h2 data-reveal>Things people ask first</h2>
-        <div className="qs">
-          <div>
+        <h2>Things people ask first</h2>
+        <div>
             {FAQS.map(([q, a]) => (
-              <details key={q} data-reveal>
+              <details key={q}>
                 <summary>{q}</summary>
                 <p className="a">{a}</p>
               </details>
             ))}
-          </div>
         </div>
       </section>
 
@@ -182,36 +172,7 @@ export default function FreeAd() {
         </div>
       </section>
 
-      <footer className="fs-footer wrap">
-        <div className="reach">
-          <div className="ways">
-            <a href={smsHref(TEXT_BODY)}>Text {PHONE_SHOWN}</a>
-            <a href={`tel:${PHONE}`}>Call {PHONE_SHOWN}</a>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </div>
-          <div className="cols">
-            <div>
-              <p>On The Edge</p>
-              <ul>
-                <li><Link to="/">Home</Link></li>
-                <li><Link to="/free-sample">Free sample website</Link></li>
-                <li><Link to="/refer">Refer a mate</Link></li>
-              </ul>
-            </div>
-            <div>
-              <p>The fine print</p>
-              <ul>
-                <li><Link to="/privacy">Privacy</Link></li>
-                <li><Link to="/terms">Terms</Link></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="legal">
-          <span>Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland.</span>
-        </div>
-        <p className="name" aria-hidden="true">On The Edge</p>
-      </footer>
+      <SiteFoot smsBody={TEXT_BODY} />
     </div>
   )
 }

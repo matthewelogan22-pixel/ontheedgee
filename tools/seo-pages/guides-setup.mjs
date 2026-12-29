@@ -424,6 +424,8 @@ export const SETUP_GUIDES = [
               ['Do-it-yourself builder', 'Wix plans from $21 to $199 a month', 'Hosting is included. Your time is not.'],
               ['One-off build, trade and small business web designers', 'From $1,800 + GST, $2,500 + GST, $2,995 and $5,600 at four different firms', 'Hosting is often extra. Two Gold Coast agencies list it from $39.95 and $45 a month.'],
               ['Monthly plan (mine)', '$299 when it goes live, then $79 a month', 'No lock-in and no GST added. Hosting and small changes included.'],
+              ['Animated site, monthly (mine)', '$699 when it goes live, then $129 a month', 'The same, with more pages and more movement.'],
+              ['Custom site (mine)', 'From $4,500 once', 'Fixed price in writing first. First 12 months of hosting and care included.'],
               ['Pay once (mine)', '$999, then $29 a month after the first year', 'No GST added. First 12 months of hosting and care included.'],
             ],
           } },

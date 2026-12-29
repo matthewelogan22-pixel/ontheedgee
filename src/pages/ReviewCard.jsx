@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from '@formspree/react'
 import qrcode from 'qrcode-generator'
+import { SiteFoot, SiteHead } from '../Chrome.jsx'
 import '../free-sample.css'
 
 const PHONE = '+61468825328'
@@ -155,6 +156,7 @@ function MobileForm() {
         <input id="rc-mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9 +()]{8,20}" placeholder="04xx xxx xxx" />
         <button type="submit" className="fs-btn" disabled={state.submitting}>Get my free sample</button>
       </div>
+      {state.errors && <p className="small" role="alert">That didn&rsquo;t send. Text me instead on <a href={`sms:${PHONE}`}>{PHONE_SHOWN}</a>.</p>}
       <p className="small">I&rsquo;ll text you to ask your trade and suburb. Or text me on <a href={`sms:${PHONE}`}>{PHONE_SHOWN}</a>.</p>
     </form>
   )
@@ -217,17 +219,14 @@ export default function ReviewCard() {
 
   return (
     <div className="fs fa rc">
-      <header className="wrap rc-head">
-        <div className="fs-top">
-          <Link to="/" className="mark">On The Edge</Link>
-          <nav aria-label="Page">
-            <a href="#how">Find your link</a>
-            <a href={`sms:${PHONE}`}>Text {PHONE_SHOWN}</a>
-          </nav>
-        </div>
+      <SiteHead links={[['#how', 'Find your link'], ['/examples', 'Examples'], ['/guides', 'Guides']]} />
+
+      <div className="rc-head">
+        <div className="wrap">
         <h1 className="rc-h1">Google review card maker</h1>
         <p className="rc-lede">Paste your Google review link and get a card to print for your counter, van or invoice. Customers point their phone at it and land on your review box. Free, no sign-up, and nothing you type leaves your phone.</p>
-      </header>
+        </div>
+      </div>
 
       <section className="wrap rc-tool">
         <div className="rc-form">
@@ -272,7 +271,7 @@ export default function ReviewCard() {
       </section>
 
       <section className="fs-section wrap" id="how">
-        <h2 className="fa-h2">Where to find your review link</h2>
+        <h2>Where to find your review link</h2>
         <ol className="fa-steps">
           <li><span className="n">1</span><div><p className="t">Search your business name on Google</p><p className="d">Do it while signed in to the Google account that manages your Business Profile.</p></div></li>
           <li><span className="n">2</span><div><p className="t">Tap &ldquo;Ask for reviews&rdquo;</p><p className="d">It is in the row of buttons above your listing. On some phones it is called &ldquo;Get more reviews&rdquo;.</p></div></li>
@@ -295,13 +294,7 @@ export default function ReviewCard() {
         </div>
       </section>
 
-      <footer className="fs-footer wrap">
-        <div className="legal">
-          <span>Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. Google is a trademark of Google LLC; this tool is not made or endorsed by Google.</span>
-          <span><Link to="/privacy">Privacy</Link></span>
-        </div>
-        <p className="name" aria-hidden="true">On The Edge</p>
-      </footer>
+      <SiteFoot note="Google is a trademark of Google LLC; this tool is not made or endorsed by Google." />
     </div>
   )
 }

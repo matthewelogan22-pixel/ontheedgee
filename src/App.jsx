@@ -4,6 +4,8 @@ import { useForm } from '@formspree/react'
 import { AU, US, EMAIL, PHONE } from './home-copy.js'
 import { chooseRegion, sendToRegion } from './region.js'
 import { HOME_SHOT_FILES, barWidth } from './seo-proof.js'
+import TradeBoard from './TradeBoard.jsx'
+import ExampleWall from './ExampleWall.jsx'
 import './home.css'
 import './seo-proof.css'
 
@@ -20,10 +22,10 @@ const Copy = createContext(AU)
 const useCopy = () => useContext(Copy)
 
 const PROOF = [
-  { img: 'call-bar', w: 780, h: 290, alt: 'A red tap-to-call bar showing a phone number, with Text us instead and What is it doing buttons beneath', h3: 'Tap to call from the first screen', p: 'The number is the biggest thing on the page and it dials when tapped. Texting is one tap too.' },
-  { img: 'thumb-bar', w: 780, h: 140, alt: 'A bar fixed to the bottom of a phone screen with Book, Call and Text buttons', h3: 'Call, text and book under the thumb', p: 'The three buttons stay at the bottom of the phone screen. Book goes to whatever you already use.' },
-  { img: 'owner-words', w: 780, h: 390, alt: "A headline reading Remedial massage, Gold Coast above a plain paragraph in the owner's words", words: true },
-  { img: 'rating', w: 780, h: 130, alt: 'A line with a star reading Your Google rating and review count show here, linked to your Google listing', h3: 'Your Google rating on the page', p: 'Your stars and review count sit under the headline and link to your Google listing.' },
+  ['Tap to call from the first screen', 'The number is the biggest thing on the page and it dials when tapped. Texting is one tap too.'],
+  ['Call, text and book under the thumb', 'The three buttons stay at the bottom of the phone screen. Book goes to whatever you already use.'],
+  null, // the owner's own words, which differ between the two versions (src/home-copy.js)
+  ['Your Google rating on the page', 'Your stars and review count sit under the headline and link to your Google listing.'],
 ]
 
 const SHORTS = [
@@ -57,13 +59,12 @@ function Header() {
       <div className="hm-wrap bar">
         <a className="hm-logo" href="#top" aria-label="On The Edge, home"><span>On The Edge</span></a>
         <nav className={open ? 'open' : ''} aria-label="Site">
-          <a href="#samples" onClick={close}>Samples</a>
+          <a href="#samples" onClick={close}>Examples</a>
           <a href="#how" onClick={close}>How it works</a>
           <a href="#price" onClick={close}>Pricing</a>
           <a href="#work" onClick={close}>Work</a>
           <a href={region === 'au' ? '/seo-for-small-business' : '#seo'} onClick={close}>SEO</a>
           {region === 'au' ? <Link to="/free-ad" onClick={close}>Ads</Link> : <a href="#ads" onClick={close}>Ads</a>}
-          <a href="#faq" onClick={close}>Questions</a>
           {region === 'au' && <a href="/guides">Guides</a>}
           <a href="#contact" onClick={close}>Contact</a>
           <RegionSwitch />
@@ -89,6 +90,7 @@ function HeroForm() {
         <input id="hm-mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9 +()]{8,20}" placeholder="04xx xxx xxx" />
         <button type="submit" className="hm-btn" disabled={state.submitting}>Get my free sample</button>
       </div>
+      {state.errors && <p className="small" role="alert">That didn&rsquo;t send. Text me instead on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>.</p>}
       <p className="small">One box. I&rsquo;ll text you to ask your trade and suburb. Or text me on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>, or <Link to="/free-sample">see how it works</Link>.</p>
     </form>
   )
@@ -126,29 +128,17 @@ function UsForm({ id, subject, withBusiness }) {
 }
 
 function Hero() {
-  const { region, hero, heroPhones } = useCopy()
+  const { region, hero } = useCopy()
   return (
     <section className="hm-hero" id="top">
-      <div className="hm-wrap grid">
-        <div className="copy">
-          <h1>See your website before you pay.</h1>
-          <div className="rule" aria-hidden="true" />
+      <div className="grid">
+        <h1>See your website before you pay.</h1>
+        <TradeBoard />
+        <div className="body">
           <p className="lead">{hero.lead}</p>
           {region === 'us' ? <UsForm id="hm-top" subject="US homepage request (/us, top)" /> : <HeroForm />}
           <ul className="facts">{hero.facts.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
-        {heroPhones ? (
-          <div className="phones" aria-hidden="true">
-            {heroPhones.map((name) => <div className="hm-phone" key={name}><img src={`/img/samples/${name}.webp`} width="390" height="844" alt="" /></div>)}
-          </div>
-        ) : (
-          <div className="phones3d" aria-hidden="true">
-            <img className="still" src="/video/hero-phones.jpg" width="888" height="688" alt="" />
-            <video autoPlay muted loop playsInline preload="auto" poster="/video/hero-phones.jpg" width="888" height="688">
-              <source src="/video/hero-phones.mp4" type="video/mp4" />
-            </video>
-          </div>
-        )}
       </div>
     </section>
   )
@@ -194,41 +184,29 @@ function Shorts() {
 }
 
 function Samples() {
-  const { samples, samplesTitle, samplesIntro } = useCopy()
+  const { samplesTitle, samplesIntro, examples, price } = useCopy()
   return (
     <section className="hm-samples" id="samples">
       <div className="hm-wrap">
         <h2>{samplesTitle}</h2>
         <p className="intro">{samplesIntro}</p>
-        <div className={samples.length === 7 ? 'strip seven' : 'strip'}>
-          {samples.map((s) => (
-            <a key={s.slug} href={s.href}>
-              <div className="hm-phone"><img src={`/img/samples/${s.slug}.webp`} width="390" height="844" alt={s.alt} loading="lazy" decoding="async" /></div>
-              <span>{s.trade}</span>
-            </a>
-          ))}
-        </div>
+        <ExampleWall examples={examples} tiers={price.tiers} />
       </div>
     </section>
   )
 }
 
 function Proof() {
-  const { proofIntro, ownWords, proofPictures = {} } = useCopy()
+  const { proofIntro, ownWords } = useCopy()
   return (
     <section className="hm-proof" id="what">
       <div className="hm-wrap">
-        <h2>What every site gets</h2>
-        <p className="intro">{proofIntro}</p>
-        <div className="grid">
-          {PROOF.map((item) => ({ ...item, ...proofPictures[item.img] })).map((m) => (
-            <div className="item" key={m.img}>
-              <div className="shot"><img src={`/img/proof/${m.img}.jpg`} width={m.w} height={m.h} alt={m.alt} loading="lazy" decoding="async" /></div>
-              <h3>{m.words ? ownWords[0] : m.h3}</h3>
-              <p>{m.words ? ownWords[1] : m.p}</p>
-            </div>
-          ))}
+        <div className="copy">
+          <h2>What every site gets</h2>
+          <p className="intro">{proofIntro}</p>
+          <dl>{PROOF.map((x) => x || ownWords).map(([h, p]) => <div key={h}><dt>{h}</dt><dd>{p}</dd></div>)}</dl>
         </div>
+        <div className="pic"><img src="/img/examples/first-screen.webp" width="780" height="1560" alt="An example roofer's website on a phone. The phone number and rating are on the first screen, with Call, Book and Text buttons along the bottom" loading="lazy" decoding="async" /></div>
       </div>
     </section>
   )
@@ -242,7 +220,7 @@ function How() {
         <h2>How it works</h2>
         <ol>
           {steps.map(([t, d], i) => (
-            <li key={t}><span className="n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+            <li key={t}><i className="flap" aria-hidden="true">{i + 1}</i><h3>{t}</h3><p>{d}</p></li>
           ))}
         </ol>
       </div>
@@ -251,32 +229,45 @@ function How() {
 }
 
 function Pricing() {
-  const { cta, price } = useCopy()
+  const { price } = useCopy()
   return (
     <section className="hm-price" id="price">
       <div className="hm-wrap">
         <h2>Plain prices</h2>
         <p className="intro">{price.intro}</p>
-        <div className="cols">
-          <div className="main">
-            <h3>Get Found</h3>
-            <p className="fig"><span className="n">{price.monthly}</span><span className="per">{price.per}</span></p>
-            <p className="sum">Plus {price.sum[0]} once, when your site goes live. That is <b>{price.sum[1]} for the first month</b> and <b>{price.sum[2]} for a full year</b>.</p>
-            <ul>
-              {price.list.map((x) => <li key={x}>{x}</li>)}
-            </ul>
-            <Cta className="hm-btn light" href={cta.href}>{cta.plan}</Cta>
-            <p className="note">{price.note}</p>
+        <div className="tiers">
+          {price.tiers.map((t) => (
+            <article className={t.pick ? 'tier pick' : 'tier'} key={t.name}>
+              <h3>{t.name}{t.pick && <span className="tag">Recommended</span>}</h3>
+              <p className="what">{t.what} <a href={t.see[0]}>{t.see[1]}</a></p>
+              <p className="fig">
+                <span className="from">{t.from ? 'from' : ''}</span>
+                <span className="flaps" role="img" aria-label={t.figure}>{[...t.figure].map((x, i) => <i className={x === ',' ? 'flap thin' : 'flap'} aria-hidden="true" key={i}>{x}</i>)}</span>
+                <span className="per">{t.per}</span>
+              </p>
+              <p className="sum">{t.sum}</p>
+              <Cta className={t.pick ? 'hm-btn' : 'hm-btn light'} href={t.href}>{t.cta}</Cta>
+              <dl>{t.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <p className="best"><b>Best for</b> {t.best}</p>
+            </article>
+          ))}
+        </div>
+        <div className="all">
+          <div>
+            <h3>On all three</h3>
+            <ul>{price.all.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
-          <div className="others">
-            {price.others.map((p) => (
-              <div className="row" key={p.name}>
-                <div className="top"><h3>{p.name}</h3><p className="price">{p.price}<span>{p.after}</span></p></div>
-                <p>{p.text}</p>
-                <Cta href={p.href} className="link">{p.cta}</Cta>
-              </div>
-            ))}
-          </div>
+          <dl>{price.terms.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </div>
+        <div className="others">
+          {price.others.map((p) => (
+            <div className="row" key={p.name}>
+              <h3>{p.name}</h3>
+              <p className="price">{p.price}<span>{p.after}</span></p>
+              <p>{p.text}</p>
+              <Cta href={p.href} className="link">{p.cta}</Cta>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -291,21 +282,20 @@ function Work() {
       <div className="hm-wrap">
         <h2>Recent work</h2>
         <p className="intro">{workIntro}</p>
-        {work.map((w, i) => (
-          <article className={i % 2 ? 'feat flip' : 'feat'} key={w.key}>
-            <a className="shots" href={w.href} {...ext(w.href)} aria-label={`Open ${w.name}`}>
-              <div className="screen"><div className="dots" aria-hidden="true"><i /><i /><i /></div><img src={`/img/work/${w.key}-desk.jpg`} width="1200" height="750" alt={`${w.name} on a computer`} loading="lazy" decoding="async" /></div>
-              <div className="hm-phone"><img src={`/img/work/${w.key}-phone.jpg`} width="390" height="844" alt={`${w.name} on a phone`} loading="lazy" decoding="async" /></div>
-            </a>
-            <div className="about">
-              <small>{w.kind}</small>
-              <h3>{w.name}</h3>
-              <p>{w.text}</p>
-              <a className="link" href={w.href} {...ext(w.href)}>{w.cta}</a>
-            </div>
-          </article>
-        ))}
       </div>
+      {work.map((w, i) => (
+        <article className={i % 2 ? 'feat flip' : 'feat'} key={w.key}>
+          <a className="shot" href={w.href} {...ext(w.href)} aria-label={`Open ${w.name}`}>
+            <img src={`/img/work/${w.key}-desk.jpg`} width="1200" height="750" alt={`${w.name} on a computer`} loading="lazy" decoding="async" />
+          </a>
+          <div className="about">
+            <p className="kind">{w.kind}</p>
+            <h3>{w.name}</h3>
+            <p>{w.text}</p>
+            <a className="link" href={w.href} {...ext(w.href)}>{w.cta}</a>
+          </div>
+        </article>
+      ))}
     </section>
   )
 }
@@ -388,7 +378,6 @@ function SeoProof() {
   return (
     <section className="hm-seoproof" id="seo-proof">
       <div className="hm-wrap pf">
-        <p className="pf-eyebrow">{proof.eyebrow}</p>
         <h2>{proof.title}</h2>
         <p className="pf-intro">{proof.intro}</p>
         <ProofCard p={proof} />
@@ -412,7 +401,6 @@ function Seo() {
         <p className="intro">This is called SEO. I set up your website and Google profile so more people can find you when they search. You do not pay Google for those clicks.</p>
         <dl>{seo.list.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         <div className="pf" id="seo-proof">
-          <p className="pf-eyebrow">{proof.eyebrow}</p>
           <h3 className="pf-title">{proof.title}</h3>
           <p className="pf-intro">{proof.intro}</p>
           <ProofFull p={proof} />
@@ -503,14 +491,14 @@ function UsContact() {
   const { contactTitle, phoneShown } = useCopy()
   return (
     <section className="hm-contact" id="contact">
-      <div className="hm-wrap">
+      <div className="hm-wrap cols">
         <h2>{contactTitle}</h2>
+        <UsForm id="hm-start" subject="US homepage request (/us, contact)" withBusiness />
         <div className="ways">
-          <div className="way primary still"><UsForm id="hm-start" subject="US homepage request (/us, contact)" withBusiness /></div>
-          <div className="stack">
-            <a className="way" href={`mailto:${EMAIL}`}><b>Email</b><span>{EMAIL}</span></a>
-            <a className="way" href={`tel:${PHONE}`}><b>Call {phoneShown}</b><span>An Australian number, so your carrier may charge for it.</span></a>
-          </div>
+          <a className="way" href={`mailto:${EMAIL}`}><b>{EMAIL}</b><span>Email me</span></a>
+        </div>
+        <div className="ways">
+          <a className="way" href={`tel:${PHONE}`}><b>Call {phoneShown}</b><span>An Australian number, so your carrier may charge for it.</span></a>
         </div>
       </div>
     </section>
@@ -526,15 +514,18 @@ function Contact() {
   }
   return (
     <section className="hm-contact" id="contact">
-      <div className="hm-wrap">
-        <h2>{contactTitle}</h2>
-        <div className="ways">
-          <Link className="way primary" to="/free-sample"><b>Fill in the free sample form</b><span>One box: your mobile number. I reply within one business day.</span></Link>
-          <a className="way" href={smsHref(TEXT_BODY)}><b>Text {PHONE_SHOWN}</b><span>Opens your messages on a phone.</span></a>
-          <a className="way" href={`tel:${PHONE}`}><b>Call {PHONE_SHOWN}</b><span>Weekdays, 9am to 6pm Queensland time.</span></a>
-          <a className="way" href={`mailto:${EMAIL}`}><b>Email</b><span>{EMAIL}</span></a>
+      <div className="hm-wrap cols">
+        <div>
+          <h2>{contactTitle}</h2>
+          <a className="big" href={`tel:${PHONE}`}>{PHONE_SHOWN}</a>
+          <p className="hours">Weekdays, 9am to 6pm Queensland time.</p>
+          <button className="copy" type="button" onClick={copy}>{copied ? 'Number copied' : 'On a computer? Copy my number'}</button>
         </div>
-        <button className="copy" type="button" onClick={copy}>{copied ? 'Number copied' : 'On a computer? Copy my number'}</button>
+        <div className="ways">
+          <Link className="way" to="/free-sample"><b>Fill in the free sample form</b><span>One box: your mobile number. I reply within one business day.</span></Link>
+          <a className="way" href={smsHref(TEXT_BODY)}><b>Text me</b><span>Opens your messages on a phone.</span></a>
+          <a className="way" href={`mailto:${EMAIL}`}><b>Email me</b><span>{EMAIL}</span></a>
+        </div>
       </div>
     </section>
   )
@@ -546,10 +537,11 @@ function FooterAu() {
       <ul>
         <li>Site</li>
         <li><Link to="/free-sample">Free sample</Link></li>
-        <li><a href="#samples">Samples</a></li>
+        <li><a href="/examples">Eighteen example sites</a></li>
         <li><a href="#price">Pricing</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="/seo-for-small-business">SEO for small business</a></li>
+        <li><a href="#faq">Questions</a></li>
         <li><Link to="/refer">Refer a business, get $250</Link></li>
       </ul>
       <ul>
@@ -571,7 +563,7 @@ function FooterUs() {
       <ul>
         <li>Site</li>
         <li><a href="#contact">See your homepage first</a></li>
-        <li><a href="#samples">Samples</a></li>
+        <li><a href="/examples">Eighteen example sites</a></li>
         <li><a href="#price">Pricing</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#faq">Questions</a></li>

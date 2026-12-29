@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Websites for people who do the work | On The Edge, Gold Coast</title>
+<meta name="description" content="One website for each trade, built around the job itself. Pick yours and have a go of it. By On The Edge, Gold Coast.">
+<link rel="canonical" href="https://ontheedge.app/examples">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ontheedge.app/examples">
+<meta property="og:title" content="Eighteen trades, eighteen example websites">
+<meta property="og:description" content="One website for each trade, built around the job itself. Pick yours and have a go of it.">
+<meta property="og:image" content="https://ontheedge.app/examples/previews/electrician-desk.jpg">
+<meta name="theme-color" content="#17181a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5,500&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ&display=block" rel="stylesheet">
+<style>
+:root{--bg:#e8e9e8;--ink:#14161c;--soft:#3f434b;--panel:#17181a;--paper:#f1f0ec;--blue:#1f55d6;
+  --pad:max(clamp(20px,2.5vw,48px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--g:8px;--cell:min(calc((100vw - 2*var(--pad) - 12*var(--g))/13),10.6svh);--w:calc(13*var(--cell) + 12*var(--g));--band:calc(var(--cell)*1.5 + 28px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Red Hat Text",system-ui,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:500;letter-spacing:-.015em;line-height:1.14;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.in{width:var(--w);max-width:calc(100% - 2*var(--pad));margin-inline:auto}
+canvas{display:block}
+
+.panel{background:var(--panel);color:var(--paper);padding-bottom:1px}
+.top{display:flex;justify-content:space-between;align-items:center;height:72px}
+.top a{text-decoration:none;padding:12px 0}
+.top a:hover{text-decoration:underline;text-underline-offset:.3em}
+.mark{font:700 20px/1 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em}
+.tel{font-variant-numeric:tabular-nums}
+#head{margin-bottom:-7px;position:relative;z-index:6}
+.verb{position:sticky;top:0;z-index:5;background:var(--panel);padding:14px 0}
+
+.pick{padding-top:clamp(28px,4.4svh,44px)}
+.pick h1{font-size:clamp(25px,2.2vw,34px)}
+.pick ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:14px}
+.pick a{display:block;padding:7px 0;font-size:19px;text-decoration:none}
+.pick a:hover,.pick a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.36em}
+
+.site{padding-top:clamp(56px,9svh,104px);scroll-margin-top:calc(var(--band) - clamp(56px,9svh,104px) + 26px)}
+.site>a{display:block;text-decoration:none}
+.films{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.557fr);gap:18px}
+.f{position:relative;overflow:hidden;background:#cfd0cf}
+.f.d{aspect-ratio:16/10}.f.p{aspect-ratio:390/700}
+.f img,.f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.f video{opacity:0;transition:opacity .4s}
+.f video.on{opacity:1}
+.cap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.557fr);gap:0 18px;align-items:baseline;padding-top:16px}
+.cap h2{font-size:25px}
+.cap p{font-size:17px;color:var(--soft)}
+.cap b{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em}
+.site>a:hover b{text-decoration-thickness:3px}
+
+.end{padding:clamp(90px,15svh,170px) 0 clamp(80px,12svh,130px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:28px clamp(36px,5vw,90px)}
+.end h2{font-size:clamp(33px,3.7vw,56px)}
+.end p{font-size:19px;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;background:var(--ink);color:#f7f7f5;text-decoration:none;font-weight:500;font-size:18px;transition:background-color .2s}
+.btn:hover{background:var(--blue)}
+.btn.two{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:0 25px}
+.btn.two:hover{background:var(--ink);color:#f7f7f5}
+footer{background:var(--panel);color:#c3c4c4;font-size:16px;padding:32px 0 36px}
+footer p{max-width:62ch}
+.bar{display:none}
+
+@media (max-width:760px){
+  :root{--g:5px;--cell:calc((100vw - 2*var(--pad) - 7*var(--g))/8);--w:calc(8*var(--cell) + 7*var(--g));--band:calc(var(--cell)*3 + 35px)}
+  .top{height:58px}
+  #head{margin-bottom:-9px}
+  .pick ul{gap:2px 26px}
+  .site{padding-top:52px;scroll-margin-top:calc(var(--band) - 30px)}
+  .films,.cap{grid-template-columns:minmax(0,1fr)}
+  .f.d{display:none}
+  .cap{gap:5px}
+  .cap b{margin-top:5px}
+  .end{grid-template-columns:minmax(0,1fr);gap:16px}
+  footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:7;padding-bottom:env(safe-area-inset-bottom);background:var(--panel)}
+  .bar a{display:flex;align-items:center;justify-content:center;height:56px;font-weight:500;font-size:18px;text-decoration:none;background:#fff}
+  .bar a:first-child{background:var(--blue);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ask{position:fixed;left:50%;translate:-50% 0;bottom:24px;white-space:nowrap;z-index:60;min-height:46px;padding:0 20px;border:1px solid #1114;background:#fff;color:#14161c;font:inherit;font-size:16px;cursor:pointer}
+.ask[hidden]{display:none}
+@media (max-width:760px){.ask{bottom:calc(74px + env(safe-area-inset-bottom))}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.ask{bottom:auto;top:10px}}
+@media (min-width:761px) and (max-width:819px){.end h2{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="panel">
+  <div class="in top"><a class="mark" href="/">On The Edge</a><a class="tel" href="tel:+61468825328">0468 825 328</a></div>
+  <div class="in"><canvas id="head" aria-hidden="true"></canvas></div>
+</header>
+<main>
+  <div class="verb"><div class="in"><canvas id="word" aria-hidden="true"></canvas></div></div>
+  <section class="in pick">
+    <h1>One website for each trade, built around the job itself.</h1>
+    <nav aria-label="Trades"><ul>
+      <li><a href="#hair" data-v="cut hair">Hairdresser</a></li>
+      <li><a href="#cafe" data-v="pour coffee">Cafe</a></li>
+      <li><a href="#builder" data-v="build houses">Builder</a></li>
+      <li><a href="#mechanic" data-v="fix cars">Mechanic</a></li>
+      <li><a href="#restaurant" data-v="cook noodles">Restaurant</a></li>
+      <li><a href="#beauty" data-v="paint nails">Nail salon</a></li>
+      <li><a href="#electrician" data-v="wire houses">Electrician</a></li>
+      <li><a href="#cleaner" data-v="clean houses">Cleaner</a></li>
+      <li><a href="#plumber" data-v="stop leaks">Plumber</a></li>
+      <li><a href="#barber" data-v="do fades">Barber</a></li>
+      <li><a href="#painter" data-v="paint houses">Painter</a></li>
+      <li><a href="#roofer" data-v="fix roofs">Roofer</a></li>
+      <li><a href="#landscaper" data-v="lay lawns">Landscaper</a></li>
+      <li><a href="#concreter" data-v="pour concrete">Concreter</a></li>
+      <li><a href="#removalist" data-v="move people">Removalist</a></li>
+      <li><a href="#tattoo" data-v="ink people">Tattoo shop</a></li>
+      <li><a href="#massage" data-v="undo knots">Massage</a></li>
+      <li><a href="#gym" data-v="lift things">Gym</a></li>
+    </ul></nav>
+  </section>
+  <section class="site" id="hair" data-v="cut hair"><a class="in" href="/examples/hair.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/hair-desk.webm"><img src="/examples/previews/hair-desk.jpg" alt="Avocet Hair on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/hair-phone.webm"><img src="/examples/previews/hair-phone.jpg" alt="Avocet Hair on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Avocet Hair</h2><p>Hairdresser, Burleigh Heads. You scroll and she gets a haircut.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="cafe" data-v="pour coffee"><a class="in" href="/examples/cafe.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/cafe-desk.webm"><img src="/examples/previews/cafe-desk.jpg" alt="Galah Bakery on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/cafe-phone.webm"><img src="/examples/previews/cafe-phone.jpg" alt="Galah Bakery on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Galah Bakery</h2><p>Cafe, Palm Beach. You scroll and the milk goes in.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="builder" data-v="build houses"><a class="in" href="/examples/builder.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/builder-desk.webm"><img src="/examples/previews/builder-desk.jpg" alt="Pelican Building on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/builder-phone.webm"><img src="/examples/previews/builder-phone.jpg" alt="Pelican Building on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Pelican Building</h2><p>Builder, Currumbin. You scroll and the house goes up. Then you drag the walls.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="mechanic" data-v="fix cars"><a class="in" href="/examples/mechanic.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/mechanic-desk.webm"><img src="/examples/previews/mechanic-desk.jpg" alt="Kestrel Automotive on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/mechanic-phone.webm"><img src="/examples/previews/mechanic-phone.jpg" alt="Kestrel Automotive on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Kestrel Automotive</h2><p>Mechanic, Nerang. You scroll 200,000 k&#x27;s and the brakes wear out.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="restaurant" data-v="cook noodles"><a class="in" href="/examples/restaurant.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/restaurant-desk.webm"><img src="/examples/previews/restaurant-desk.jpg" alt="Brolga Noodle Bar on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/restaurant-phone.webm"><img src="/examples/previews/restaurant-phone.jpg" alt="Brolga Noodle Bar on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Brolga Noodle Bar</h2><p>Restaurant, Southport. You scroll and the sign becomes your dinner.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="beauty" data-v="paint nails"><a class="in" href="/examples/beauty.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/beauty-desk.webm"><img src="/examples/previews/beauty-desk.jpg" alt="Gouldian Nails on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/beauty-phone.webm"><img src="/examples/previews/beauty-phone.jpg" alt="Gouldian Nails on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Gouldian Nails</h2><p>Nail salon, Broadbeach. You scroll and a brush paints the nails, one by one.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="electrician" data-v="wire houses"><a class="in" href="/examples/electrician.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/electrician-desk.webm"><img src="/examples/previews/electrician-desk.jpg" alt="Figbird Electrical on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/electrician-phone.webm"><img src="/examples/previews/electrician-phone.jpg" alt="Figbird Electrical on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Figbird Electrical</h2><p>Electrician, Robina. You scroll and the lights come back on, room by room.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="cleaner" data-v="clean houses"><a class="in" href="/examples/cleaner.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/cleaner-desk.webm"><img src="/examples/previews/cleaner-desk.jpg" alt="Fairywren Cleaning on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/cleaner-phone.webm"><img src="/examples/previews/cleaner-phone.jpg" alt="Fairywren Cleaning on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Fairywren Cleaning</h2><p>Cleaner, Varsity Lakes. You wipe the shower screen and see the room.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="plumber" data-v="stop leaks"><a class="in" href="/examples/plumber.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/plumber-desk.webm"><img src="/examples/previews/plumber-desk.jpg" alt="Jacana Plumbing on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/plumber-phone.webm"><img src="/examples/previews/plumber-phone.jpg" alt="Jacana Plumbing on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Jacana Plumbing</h2><p>Plumber, Miami. The page floods until you find the tap.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="barber" data-v="do fades"><a class="in" href="/examples/barber.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/barber-desk.webm"><img src="/examples/previews/barber-desk.jpg" alt="Currawong Barbers on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/barber-phone.webm"><img src="/examples/previews/barber-phone.jpg" alt="Currawong Barbers on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Currawong Barbers</h2><p>Barber, Coolangatta. You scroll and the clippers mow it all off.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="painter" data-v="paint houses"><a class="in" href="/examples/painter.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/painter-desk.webm"><img src="/examples/previews/painter-desk.jpg" alt="Pitta Painting on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/painter-phone.webm"><img src="/examples/previews/painter-phone.jpg" alt="Pitta Painting on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Pitta Painting</h2><p>Painter, Mermaid Beach. You scroll and a giant roller paints the house.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="roofer" data-v="fix roofs"><a class="in" href="/examples/roofer.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/roofer-desk.webm"><img src="/examples/previews/roofer-desk.jpg" alt="Osprey Roofing on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/roofer-phone.webm"><img src="/examples/previews/roofer-phone.jpg" alt="Osprey Roofing on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Osprey Roofing</h2><p>Roofer, Helensvale. A storm takes the roof. You wind it back.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="landscaper" data-v="lay lawns"><a class="in" href="/examples/landscaper.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/landscaper-desk.webm"><img src="/examples/previews/landscaper-desk.jpg" alt="Ibis Gardens on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/landscaper-phone.webm"><img src="/examples/previews/landscaper-phone.jpg" alt="Ibis Gardens on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Ibis Gardens</h2><p>Landscaper, Mudgeeraba. You scroll and the lawn unrolls.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="concreter" data-v="pour concrete"><a class="in" href="/examples/concreter.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/concreter-desk.webm"><img src="/examples/previews/concreter-desk.jpg" alt="Curlew Concreting on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/concreter-phone.webm"><img src="/examples/previews/concreter-phone.jpg" alt="Curlew Concreting on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Curlew Concreting</h2><p>Concreter, Coomera. Write your name in it before it sets.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="removalist" data-v="move people"><a class="in" href="/examples/removalist.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/removalist-desk.webm"><img src="/examples/previews/removalist-desk.jpg" alt="Heron Removals on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/removalist-phone.webm"><img src="/examples/previews/removalist-phone.jpg" alt="Heron Removals on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Heron Removals</h2><p>Removalist, Ashmore. You scroll and the house packs itself.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="tattoo" data-v="ink people"><a class="in" href="/examples/tattoo.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/tattoo-desk.webm"><img src="/examples/previews/tattoo-desk.jpg" alt="Black Cockatoo Tattoo on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/tattoo-phone.webm"><img src="/examples/previews/tattoo-phone.jpg" alt="Black Cockatoo Tattoo on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Black Cockatoo Tattoo</h2><p>Tattoo shop, Burleigh. You scroll and it goes into the skin.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="massage" data-v="undo knots"><a class="in" href="/examples/massage.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/massage-desk.webm"><img src="/examples/previews/massage-desk.jpg" alt="Whimbrel Massage on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/massage-phone.webm"><img src="/examples/previews/massage-phone.jpg" alt="Whimbrel Massage on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Whimbrel Massage</h2><p>Massage, Tugun. You scroll and the knot comes loose.</p></div><b>Open the site</b></div></a></section>
+  <section class="site" id="gym" data-v="lift things"><a class="in" href="/examples/gym.html">
+    <div class="films"><div class="f d" data-film="/examples/previews/gym-desk.webm"><img src="/examples/previews/gym-desk.jpg" alt="Cassowary Gym on a computer" width="1280" height="800" loading="lazy"></div><div class="f p" data-film="/examples/previews/gym-phone.webm"><img src="/examples/previews/gym-phone.jpg" alt="Cassowary Gym on a phone" width="584" height="1048" loading="lazy"></div></div>
+    <div class="cap"><div><h2>Cassowary Gym</h2><p>Gym, Burleigh. You scroll and load the bar.</p></div><b>Open the site</b></div></a></section>
+  <section class="in end" id="next" data-v="your turn">
+    <h2>Tell me what you do and where you do it.</h2>
+    <div>
+      <p>I’ll work out the one thing your page should show, then build it with your photos, your prices and your suburbs. You see it before you pay.</p>
+      <p class="acts"><a class="btn" href="tel:+61468825328">Call 0468 825 328</a><a class="btn two" href="sms:+61468825328">Text me</a></p>
+      <p>What it costs is on <a href="/#price">the prices section</a>.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="in"><p>The businesses on these pages are made up, along with their prices and reviews. They’re here to show what I build. Photos are stock photos, credited on each page.</p></div></footer>
+<nav class="bar" aria-label="Quick contact"><a href="tel:+61468825328">Call</a><a href="sms:+61468825328">Text me</a></nav>
+<script>
+/* A split-flap board drawn on a canvas. Each cell only turns forward through the alphabet, one flap at a time, like the real ones.
+   Board(canvas, { cols, rows, cell:()=>css px, gap:()=>css px, wide:()=>css px to fill exactly, font:(px)=>canvas font, still }) -> { set(row, text, now), fit() } */
+function Board(cv, o) {
+  const ctx = cv.getContext('2d'), RING = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ', TALL = 1.42;
+  let D = 1, w, h, g, gx, pack, slot, half, faces = [], back, cells = [], raf = 0, last = 0;
+  const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  for (let r = 0; r < o.rows; r++) for (let c = 0; c < o.cols; c++) { const k = r * o.cols + c; cells.push({ r, c, at: 0, to: 0, f: 0, wait: 0, rate: 1 / (50 + rnd(k + 5) * 12), lift: rnd(k + 40) * .05, tip: (rnd(k + 90) - .5) * .9, land: 0 }); }
+  const make = (W, H) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W)); c.height = Math.max(1, Math.round(H)); return c; };
+  const box = (x, X, y, W, H, tl, bl) => { x.beginPath(); x.roundRect(X, y, W, H, [tl, tl, bl, bl]); };
+
+  // one full flap face per letter: plastic, letter, wear, and the light falling down it
+  const grain = (() => { const c = make(220, 220), x = c.getContext('2d'), d = x.createImageData(220, 220); for (let i = 0; i < d.data.length; i += 4) { const v = rnd(i * .37) > .5 ? 255 : 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = rnd(i * .11) * 9; } x.putImageData(d, 0, 0); return c; })();
+  function face(ch) {
+    const c = make(w, h), x = c.getContext('2d'), R = w * .045, y2 = half + slot;
+    x.save(); x.beginPath(); x.roundRect(0, 0, w, half, [R, R, R * .25, R * .25]); x.roundRect(0, y2, w, half, [R * .25, R * .25, R, R]); x.clip();
+    x.fillStyle = '#2b2d30'; x.fillRect(0, 0, w, h);
+    if (ch !== ' ') {
+      const size = h * .84; x.font = o.font(size); x.textBaseline = 'alphabetic'; x.fillStyle = '#f2f0ea';
+      const m = x.measureText(ch), iw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, cap = x.measureText('H').actualBoundingBoxAscent, k = Math.min(1, w * .82 / iw);
+      x.save(); x.translate(w / 2, h / 2 + cap / 2); x.scale(k, 1); x.fillText(ch, (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, 0); x.restore();
+    }
+    x.globalAlpha = 1; for (let X = 0; X < w; X += 220) for (let Y = 0; Y < h; Y += 220) x.drawImage(grain, X, Y);
+    const s = (y0, y1, list) => { const q = x.createLinearGradient(0, y0, 0, y1); for (const [t, k] of list) q.addColorStop(t, k); x.fillStyle = q; x.fillRect(0, y0, w, y1 - y0); };
+    s(0, half, [[0, 'rgba(255,255,255,.075)'], [.1, 'rgba(255,255,255,.03)'], [.7, 'rgba(0,0,0,.02)'], [1, 'rgba(0,0,0,.22)']]);
+    s(y2, h, [[0, 'rgba(0,0,0,.30)'], [.16, 'rgba(0,0,0,.13)'], [.6, 'rgba(0,0,0,.05)'], [1, 'rgba(255,255,255,.035)']]);
+    x.fillStyle = 'rgba(255,255,255,.17)'; x.fillRect(0, y2, w, Math.max(1, D * .8)); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, 0, w, Math.max(1, D * .7));
+    x.restore();
+    x.globalCompositeOperation = 'destination-out'; const nw = w * .042, nh = h * .062; x.fillRect(0, h / 2 - nh, nw, nh * 2); x.fillRect(w - nw, h / 2 - nh, nw, nh * 2);
+    return c;
+  }
+  // what sits behind the flaps: the slot, the axle ends, and the edges of the flaps waiting their turn
+  function behind() {
+    const c = make(w, h + pack * 2), x = c.getContext('2d'), R = w * .045; x.fillStyle = '#0a0b0c'; box(x, 0, 0, w, h + pack * 2, R * 1.2, R * 1.2); x.fill();
+    for (let i = 3; i >= 1; i--) { const e = pack * i / 3.4, v = 48 - i * 9; x.fillStyle = `rgb(${v},${v + 1},${v + 3})`; box(x, i * D * .5, pack - e, w - i * D, h * .3, R, 0); x.fill(); box(x, i * D * .5, pack + h * .7 + e, w - i * D, h * .3, 0, R); x.fill();
+      x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(i * D * .5, pack - e + D * .9, w - i * D, D * .7); x.fillRect(i * D * .5, pack + h + e - D * 1.6, w - i * D, D * .7); }
+    x.fillStyle = '#0a0b0c'; x.fillRect(0, pack + h * .3, w, h * .4);
+    const nh = h * .034; for (const X of [0, w - w * .036]) { x.fillStyle = '#75787b'; x.fillRect(X, pack + h / 2 - nh, w * .036, nh * 2); x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(X, pack + h / 2 + nh * .1, w * .036, nh * .9); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(X, pack + h / 2 - nh * .62, w * .036, nh * .3); }
+    return c;
+  }
+  function paint(q) {
+    if (!faces.length) return;
+    const X = Math.round(q.c * (w + gx)), Y = q.r * (h + pack * 2 + g), y0 = Y + pack, mid = y0 + half + slot / 2, a = faces[q.at], b = faces[(q.at + 1) % RING.length];
+    let f = q.f; ctx.clearRect(X - w * .07, Y, w * 1.14, h + pack * 2); ctx.drawImage(back, X, Y);
+    const flat = (img, top) => top ? ctx.drawImage(img, 0, 0, w, half, X, y0, w, half) : ctx.drawImage(img, 0, half + slot, w, half, X, y0 + half + slot, w, half);
+    const dim = (top, k, white) => { if (k <= .003) return; ctx.fillStyle = white ? `rgba(255,255,255,${k})` : `rgba(0,0,0,${k})`; ctx.fillRect(X, top ? y0 : y0 + half + slot, w, half); };
+    if (f <= 0) { flat(a, 1); flat(a, 0); dim(1, q.lift, 0); dim(0, q.lift * .8, 0); return; }
+    const an = Math.PI * f, cs = Math.cos(an), sn = Math.sin(an);
+    flat(b, 1); dim(1, .34 * (1 - f) * (1 - f), 0); flat(a, 0); dim(0, .42 * Math.min(1, f * 1.5), 0);
+    const down = cs < 0, img = down ? b : a, len = Math.abs(cs) * half, n = Math.max(2, Math.ceil(len / (2.2 * D))), wide = .115 * sn;
+    for (let i = 0; i < n; i++) { // hinge first, free edge last, a touch wider as it comes towards you
+      const t0 = i / n, t1 = (i + 1) / n, e = 1 + wide * (t0 + t1) / 2, sy = down ? half + slot + t0 * half : half - t1 * half, dy = down ? mid + slot / 2 + t0 * len : mid - slot / 2 - t1 * len;
+      ctx.drawImage(img, 0, sy, w, half / n + .5, X - w * (e - 1) / 2, dy, w * e, len / n + .7);
+    }
+    const lit = down ? .20 * sn * sn : 0, sh = down ? .10 * (1 - f) : .5 * sn * sn; ctx.fillStyle = lit > sh ? `rgba(255,255,255,${lit - sh})` : `rgba(0,0,0,${sh - lit})`;
+    ctx.beginPath(); const y1 = down ? mid + slot / 2 : mid - slot / 2, y2 = down ? y1 + len : y1 - len, k = w * wide / 2; ctx.moveTo(X, y1); ctx.lineTo(X + w, y1); ctx.lineTo(X + w + k, y2); ctx.lineTo(X - k, y2); ctx.fill();
+    ctx.fillStyle = `rgba(255,255,255,${.1 + .3 * sn})`; ctx.fillRect(X - k, y2 - (down ? D : 0), w + k * 2, D);
+  }
+  function step(t) {
+    const dt = Math.min(48, t - last); last = t; let busy = false;
+    for (const q of cells) {
+      if (q.wait > 0) { q.wait -= dt; busy = true; continue; }
+      if (q.at === q.to && q.f <= 0) { if (q.land > 0) { q.land = 0; paint(q); } continue; }
+      busy = true; q.f += dt * q.rate;
+      while (q.f >= 1) { q.at = (q.at + 1) % RING.length; q.f -= 1; if (q.at === q.to) { q.f = 0; q.land = 1; } }
+      paint(q);
+    }
+    raf = busy ? requestAnimationFrame(step) : 0;
+  }
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  return {
+    set(row, text, now) {
+      text = text.toUpperCase().padEnd(o.cols, ' ');
+      for (const q of cells) if (q.r === row) { const k = Math.max(0, RING.indexOf(text[q.c])); if (k !== q.to && !now && q.at === q.to) q.wait = q.c * 16; q.to = k; if (now) { q.at = k; q.f = 0; q.wait = 0; if (faces.length) paint(q); } }
+      if (!now) go();
+    },
+    fit() {
+      if (o.cell() < 4) return; // the box has no width yet, so there is nothing to draw on
+      D = Math.min(2, devicePixelRatio || 1); w = Math.floor(o.cell() * D); g = Math.round(o.gap() * D); gx = o.wide ? (Math.floor(o.wide() * D) - o.cols * w) / (o.cols - 1) : g; h = Math.round(w * TALL / 2) * 2; slot = Math.max(2, Math.round(h * .014)); h += slot; half = (h - slot) / 2; pack = Math.round(h * .026);
+      cv.width = Math.round(o.cols * w + (o.cols - 1) * gx); cv.height = o.rows * (h + pack * 2) + (o.rows - 1) * g; cv.style.width = cv.width / D + 'px'; cv.style.height = cv.height / D + 'px';
+      faces = [...RING].map(face); back = behind(); cells.forEach(paint);
+    },
+  };
+}
+
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), less = matchMedia('(prefers-reduced-motion:reduce)').matches, asked = location.hash.includes('motion');
+  let kept = null; try { kept = localStorage.getItem('mo'); } catch (e) {}
+  const still = !asked && ((less && kept !== 'on') || navigator.webdriver);
+  if (asked) document.querySelectorAll('a[href$=".html"]').forEach((a) => { a.href += '#motion'; });
+  if (still && less && !navigator.webdriver) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ask'; b.textContent = 'Play the motion'; document.body.append(b);
+    b.addEventListener('click', () => { try { localStorage.setItem('mo', 'on'); } catch (e) { location.hash = 'motion'; } location.reload(); });
+    addEventListener('scroll', () => { b.hidden = scrollY > innerHeight * .6; }, { passive: true });
+  }
+  const small = matchMedia('(max-width:760px)'), secs = [...document.querySelectorAll('section[data-v]')], links = [...document.querySelectorAll('.pick a')];
+  let head, word, shown = '', turn = 0, idle = true;
+  const put = (B, lines, now) => lines.forEach((t, i) => B.set(i, t, now));
+  const split = (v) => small.matches ? [v.slice(0, v.indexOf(' ')), v.slice(v.indexOf(' ') + 1)] : [v];
+  const say = (v, now) => { if (v === shown && !now) return; shown = v; put(word, split(v), now); for (const a of links) a.dataset.v === v ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); };
+  const make = (cv, rows) => { const cols = small.matches ? 8 : 13; const B = Board(cv, { cols, rows, font: (p) => `500 ${p}px Archivo, "Arial Narrow", sans-serif`, gap: () => small.matches ? 5 : 8, wide: () => cv.parentNode.clientWidth, cell: () => (cv.parentNode.clientWidth - (cols - 1) * (small.matches ? 5 : 8)) / cols }); B.fit(); return B; };
+  const build = (now) => { const s = small.matches; head = make($('head'), s ? 4 : 2); word = make($('word'), s ? 2 : 1); put(head, s ? ['websites', 'for', 'people', 'who'] : ['websites for', 'people who'], now); const v = shown || secs[0].dataset.v; shown = ''; say(v, now); };
+  const where = () => { let at = null; for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .45) at = s; if (scrollY > 40 && scrollY + innerHeight > document.documentElement.scrollHeight - 6) at = secs[secs.length - 1]; idle = !at || (scrollY < 40); if (!idle) say(at.dataset.v, still); };
+  document.fonts.load('500 90px Archivo', 'ABC').catch(() => {}).then(() => {
+    build(still); where();
+    let tick = 0, wide = innerWidth; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; where(); }); }, { passive: true });
+    small.addEventListener('change', () => build(true)); addEventListener('resize', () => { if (innerWidth === wide && small.matches) return; wide = innerWidth; build(true); });
+    if (!still) setInterval(() => { if (!idle || document.hidden || turn >= secs.length * 2) return; turn++; say(secs[turn % (secs.length - 1)].dataset.v); }, 2700);
+  });
+  if (still) return;
+  const io = new IntersectionObserver((es) => es.forEach(({ target: t, isIntersecting: on }) => {
+    let v = t.querySelector('video'); if (on && !v && t.offsetParent) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.src = t.dataset.film; v.onplaying = () => v.classList.add('on'); t.append(v); }
+    if (v) on ? v.play().catch(() => {}) : v.pause();
+  }), { rootMargin: '80px 0px' });
+  document.querySelectorAll('.f').forEach((f) => io.observe(f));
+})();
+</script>
+</body>
+</html>

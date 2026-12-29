@@ -3,10 +3,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, MORE_SAMPLES, HUB_SHOTS } from './content.mjs'
+import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, STAND_LINE, HUB_SHOTS } from './content.mjs'
 import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
 import { SETUP_GUIDES } from './guides-setup.mjs'
 import { PROOF_AU, PROOF_SHOT_FILES, barWidth } from '../../src/seo-proof.js'
+import { EXAMPLES, cover } from '../../src/examples.js'
 
 const GUIDES = [...SETUP_GUIDES, ...WEBSITE_GUIDES]
 // Length and transcript of each guide video. Written by brand/video/guides/make.py in the outreach repo.
@@ -40,7 +41,7 @@ function head({ title, desc, slug, extraLd = [], extraCss = [] }) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#17181a" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(desc)}" />
     <link rel="canonical" href="${url}" />
@@ -54,7 +55,7 @@ function head({ title, desc, slug, extraLd = [], extraCss = [] }) {
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/src/seo/page.css" />${extraCss.map((href) => `\n    <link rel="stylesheet" href="${href}" />`).join('')}
     ${extraLd.map(ld).join('\n    ')}
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -65,11 +66,13 @@ function head({ title, desc, slug, extraLd = [], extraCss = [] }) {
 const HEADER = `
   <header class="sp-head">
     <div class="sp-wrap">
-      <a class="sp-logo" href="/">On The Edge</a>
+      <a class="sp-logo" href="/"><span>On The Edge</span></a>
       <nav aria-label="Main">
+        <a href="/examples">Examples</a>
         <a href="/websites-for-tradies">Trades</a>
         <a href="/guides">Guides</a>
         <a href="/#price">Pricing</a>
+        <a class="tel" href="tel:${PHONE}">${PHONE_SHOWN}</a>
         <a class="sp-btn sp-btn-sm" href="/free-sample">Free sample</a>
       </nav>
     </div>
@@ -82,32 +85,40 @@ function footer() {
     <div class="sp-wrap">
       <div class="sp-foot-cols">
         <div>
-          <a class="sp-logo on-dark" href="/">On The Edge</a>
+          <a class="sp-logo" href="/"><span>On The Edge</span></a>
           <p>Websites for small businesses, Australia wide. You see yours before you pay.</p>
         </div>
-        <ul><li class="h">Websites by trade</li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
+        <ul><li class="h">Websites by trade</li><li><a href="/examples">Eighteen example sites</a></li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
         <ul><li class="h">Guides</li>${GUIDES.slice(0, 8).map((g) => `<li><a href="/${g.slug}">${esc(g.short)}</a></li>`).join('')}<li><a href="/guides">All ${GUIDES.length} guides</a></li></ul>
         <ul><li class="h">Reach Matt</li><li><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text ${PHONE_SHOWN}</a></li><li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li><li><a href="/web-design-gold-coast">Gold Coast, Queensland</a></li><li><a href="/seo-for-small-business">SEO for small business</a></li><li><a href="/refer">Refer a business, get $250</a></li></ul>
       </div>
       <p class="sp-legal">Matthew Logan trading as On The Edge. ABN 30 257 537 267. Gold Coast, Queensland. No GST is added to any price. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
     </div>
   </footer>
-  <div class="sp-bar"><a href="tel:${PHONE}">Call</a><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text</a><a href="/free-sample">Free sample</a></div>`
+  <div class="sp-bar"><a href="/free-sample">Free sample</a><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text</a><a href="tel:${PHONE}">Call</a></div>`
 }
 
-function heroBlock({ h1, lead, crumbs, smsBody }) {
+// show: key of the example site pictured beside the headline.
+function heroBlock({ h1, lead, crumbs, smsBody, show }) {
   const crumbHtml = crumbs.map(([href, label], i) => (i < crumbs.length - 1 ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`)).join(' <span class="sep">/</span> ')
+  const eg = show && EXAMPLES.find((e) => e.key === show)
+  if (show && !eg) throw new Error(`no example site called ${show}`)
   return `
     <section class="sp-hero">
       <div class="sp-wrap">
         <nav class="sp-crumbs" aria-label="Breadcrumb">${crumbHtml}</nav>
-        <h1>${esc(h1)}</h1>
-        ${lead.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${esc(p)}</p>`).join('\n        ')}
-        <div class="sp-ctas">
-          <a class="sp-btn" href="/free-sample">Get my free sample homepage</a>
-          <a class="sp-btn sp-btn-ghost" href="${SMS(smsBody)}">Text Matt on ${PHONE_SHOWN}</a>
+        <div${eg ? ' class="sp-hero-show"' : ''}>
+          <div>
+            <h1>${esc(h1)}</h1>
+            ${lead.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${esc(p)}</p>`).join('\n            ')}
+            <div class="sp-ctas">
+              <a class="sp-btn" href="/free-sample">Get my free sample homepage</a>
+              <a class="sp-btn sp-btn-ghost" href="${SMS(smsBody)}">Text Matt on ${PHONE_SHOWN}</a>
+            </div>
+            <p class="sp-price-line">${eg ? 'Get Found plan: ' : ''}${esc(PRICE_LINE)}</p>
+          </div>${eg ? `
+          <a class="sp-eg-site" href="${eg.href}"><span class="pic"><img src="${cover(eg.key, 'desk')}" width="1100" height="688" alt="First screen of the ${esc(eg.name)} example website" fetchpriority="high" /></span><span class="cap"><span>${esc(eg.name)}, made up. ${STAND_LINE}</span><b>Open the example</b></span></a>` : ''}
         </div>
-        <p class="sp-price-line">${esc(PRICE_LINE)}</p>
       </div>
     </section>`
 }
@@ -128,8 +139,8 @@ const PRICE = `
     <section class="sp-sec sp-price" id="price">
       <div class="sp-wrap sp-price-grid">
         <div>
-          <h2>One clear price</h2>
-          <p class="sp-big"><span>$79</span> a month</p>
+          <h2>Plain prices</h2>
+          <p class="sp-big"><span class="sp-flaps" aria-hidden="true"><i>$</i><i>7</i><i>9</i></span><span class="sp-vh">$79</span> a month on Get Found</p>
           <p>Plus $299 once, when your site goes live. That is $378 for the first month and $1,247 for a full year. No lock-in, no GST added.</p>
         </div>
         <ul class="sp-ticks">
@@ -140,6 +151,10 @@ const PRICE = `
           <li>No real enquiry in 90 days and the monthly stops until one comes</li>
           <li>Rather own it outright? $999 once, then $29 a month</li>
         </ul>
+        <div class="sp-also">
+          <div><h3>Stand Out</h3><p>Animated, and built around your trade. $699 once when it goes live, then $129 a month.</p><a href="/#animated">See animated examples</a></div>
+          <div><h3>Custom</h3><p>An online shop, bookings, 3D or film. From $4,500 once, with a fixed price in writing first.</p><a href="/#custom">See custom examples</a></div>
+        </div>
       </div>
     </section>`
 
@@ -156,7 +171,11 @@ function faqBlock(title, items) {
 const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
 const crumbLd = (crumbs) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([href, label], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item: `${SITE}${href === '/' ? '/' : href}` })) })
 const serviceLd = (name, slug) => ({ '@context': 'https://schema.org', '@type': 'Service', name, serviceType: 'Website design', url: `${SITE}/${slug}`, provider: PROVIDER, areaServed: { '@type': 'Country', name: 'Australia' },
-  offers: { '@type': 'Offer', price: '299', priceCurrency: 'AUD', description: '$299 when the site goes live, then $79 a month, no lock-in. Free sample homepage first.' } })
+  offers: [
+    { '@type': 'Offer', name: 'Get Found', price: '299', priceCurrency: 'AUD', description: '$299 when the site goes live, then $79 a month, no lock-in. Free sample homepage first.' },
+    { '@type': 'Offer', name: 'Stand Out', price: '699', priceCurrency: 'AUD', description: 'An animated website. $699 when it goes live, then $129 a month, no lock-in. Free sample homepage first.' },
+    { '@type': 'Offer', name: 'Custom', priceSpecification: { '@type': 'PriceSpecification', minPrice: '4500', priceCurrency: 'AUD' }, description: 'A custom website from $4,500 once, with the first year of hosting included.' },
+  ] })
 
 const CTA_BAND = `
     <section class="sp-band">
@@ -168,12 +187,13 @@ const CTA_BAND = `
     </section>`
 
 // Longer sections shared by the trade pages, the tradies hub and the Gold Coast page.
+const part = (s) => `<div class="sp-part"><h2>${inline(s.h2)}</h2><div>${s.body.map(block).join('\n        ')}</div></div>`
 function moreBlock(t) {
   if (!t.more) return ''
   return `
     <section class="sp-sec">
       <div class="sp-wrap"><div class="sp-article">
-        ${t.more.map((s) => `<h2>${inline(s.h2)}</h2>\n        ${s.body.map(block).join('\n        ').replaceAll('class="sp-table"', 'class="sp-table fit"')}`).join('\n        ')}
+        ${t.more.map(part).join('\n        ').replaceAll('class="sp-table"', 'class="sp-table fit"')}
         ${t.sources ? `<p class="sp-sources">Checked ${niceDate(t.updated)} against: ${t.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join(', ')}.</p>` : ''}
       </div></div>
     </section>`
@@ -183,7 +203,9 @@ function tradePage(t) {
   const crumbs = [['/', 'Home'], ['/websites-for-tradies', 'Websites for tradies'], [`/${t.slug}`, t.short]]
   const faq = [...t.faq, ...SHARED_FAQ]
   const others = TRADES.filter((o) => o.slug !== t.slug).map((o) => `<li><a href="/${o.slug}">${esc(o.short)}</a></li>`).join('')
-  const sample = t.sample
+  const sample = t.example
+    ? `<p class="sp-sample">${t.example.map((k) => EXAMPLES.find((e) => e.key === k)).map((e) => `<a href="${e.href}">${esc(e.name)}</a>`).join(' and ')} ${t.example.length > 1 ? 'are made-up businesses' : 'is a made-up business'}, built to show what yours could look like. <a href="/examples">See all eighteen examples</a>.</p>`
+    : t.sample
     ? `<p class="sp-sample">See an example: <a href="${t.sample.href}">a sample ${esc(t.sample.label)} website</a>. It is a made-up business, built to show what yours could look like.</p>`
     : `<p class="sp-sample">Want to see one for your business? <a href="/free-sample">Ask for a free sample homepage</a> and I will build it with your real details.</p>`
   // Longer trade pages: extra sections in the same blocks as the guides, with a picture of the sample beside the link.
@@ -191,7 +213,7 @@ function tradePage(t) {
   const more = moreBlock(t)
   return `${head({ title: t.title, desc: t.desc, slug: t.slug, extraLd: [serviceLd(t.h1, t.slug), faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
-  <main>${heroBlock({ h1: t.h1, lead: t.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is ` })}
+  <main>${heroBlock({ h1: t.h1, lead: t.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is `, show: t.example?.[0] })}
     <section class="sp-sec">
       <div class="sp-wrap sp-two">
         <h2>${esc(t.checksTitle)}</h2>
@@ -221,11 +243,10 @@ function hubPage(h) {
   const crumbs = [['/', 'Home'], [`/${h.slug}`, 'Websites for tradies']]
   const faq = [...h.faq, ...SHARED_FAQ]
   const tradeList = TRADES.map((t) => `<li><a href="/${t.slug}"><b>${esc(t.short)}</b><span>${esc(t.checks[0])}</span></a></li>`).join('')
-  const more = MORE_SAMPLES.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join(' and a ')
-  const shots = HUB_SHOTS.map(([href, img, label]) => `<li><a href="${href}"><img src="/img/samples/${img}.webp" width="390" height="844" alt="First screen of a sample ${esc(label.toLowerCase())} website on a phone" loading="lazy" decoding="async" /><b>${esc(label)}</b></a></li>`).join('')
+  const shots = HUB_SHOTS.map((key) => EXAMPLES.find((e) => e.key === key)).map((e) => `<li><a href="${e.href}"><span class="pic"><img src="${cover(e.key, 'desk')}" width="1100" height="688" alt="First screen of the ${esc(e.name)} example website" loading="lazy" decoding="async" /></span><b>${esc(e.trade)}</b><small>${esc(e.name)}</small></a></li>`).join('')
   return `${head({ title: h.title, desc: h.desc, slug: h.slug, extraLd: [serviceLd('Websites for tradies', h.slug), faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
-  <main>${heroBlock({ h1: h.h1, lead: h.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is ` })}
+  <main>${heroBlock({ h1: h.h1, lead: h.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is `, show: 'builder' })}
     <section class="sp-sec">
       <div class="sp-wrap">
         <h2>What every tradie website needs</h2>
@@ -241,7 +262,7 @@ function hubPage(h) {
     <section class="sp-sec">
       <div class="sp-wrap">
         <h2>Open one on your phone</h2>
-        <p class="sp-note">These are made-up businesses, built to show what yours could look like. There is also a ${more}.</p>
+        <p class="sp-note">These are made-up businesses, built to show what yours could look like. There is also a <a href="/preview/sample-pest-control.html">pest control sample</a>, and <a href="/examples">all eighteen examples are here</a>.</p>
         <ul class="sp-shots">${shots}</ul>
       </div>
     </section>${moreBlock(h)}${HOW}${PRICE}${faqBlock('Questions tradies ask', faq)}${CTA_BAND}
@@ -257,7 +278,7 @@ function goldCoastPage(g) {
   const local = { ...PROVIDER, '@context': 'https://schema.org', description: g.desc, areaServed: [{ '@type': 'City', name: 'Gold Coast' }, { '@type': 'Country', name: 'Australia' }] }
   return `${head({ title: g.title, desc: g.desc, slug: g.slug, extraLd: [local, faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
-  <main>${heroBlock({ h1: g.h1, lead: g.lead, crumbs, smsBody: `Hi Matt, I'm on the Gold Coast and I'd like a free sample homepage. My business is ` })}
+  <main>${heroBlock({ h1: g.h1, lead: g.lead, crumbs, smsBody: `Hi Matt, I'm on the Gold Coast and I'd like a free sample homepage. My business is `, show: 'roofer' })}
     <section class="sp-sec">
       <div class="sp-wrap">
         <h2>What you get</h2>
@@ -290,7 +311,6 @@ function proofSection(p, smsBody) {
   return `
     <section class="sp-sec sp-alt" id="proof">
       <div class="sp-wrap pf">
-        <p class="pf-eyebrow">${esc(p.eyebrow)}</p>
         <h2>${esc(p.title)}</h2>
         <p class="pf-intro">${esc(p.intro)}</p>
         <div class="pf-card">
@@ -434,7 +454,7 @@ function guidePage(g) {
     publisher: { '@id': `${SITE}/#business`, '@type': 'Organization', name: 'On The Edge', url: `${SITE}/` },
   }
   const related = g.related.map((s) => GUIDES.find((x) => x.slug === s)).map((x) => `<li><a href="/${x.slug}"><b>${esc(x.h1)}</b><span>${esc(x.blurb)}</span></a></li>`).join('')
-  const sections = g.sections.map((s) => `<h2>${inline(s.h2)}</h2>\n        ${s.body.map(block).join('\n        ')}`).join('\n        ')
+  const sections = g.sections.map(part).join('\n        ')
   const check = g.checklist ? block({ box: { title: 'Quick checklist', items: g.checklist } }) : ''
   return `${head({ title: g.title, desc: g.desc, slug: g.slug, extraLd: [article, ...(g.video ? [videoLd(g)] : []), faqLd(g.faq), crumbLd(crumbs)] }).replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />')}
   <body>${HEADER}
@@ -525,7 +545,7 @@ function notFoundPage() {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/src/seo/page.css" />
   </head>
   <body>${HEADER}
@@ -602,12 +622,17 @@ const vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'))
 // No trailingSlash setting: /clients/gc-massage/ uses relative links and must keep its trailing slash.
 // No catch-all: every React route has its own rewrite, so an unknown address gets 404.html with a real 404 status.
 delete vercel.trailingSlash
-vercel.rewrites = allSlugs.map((s) => ({ source: `/${s}`, destination: `/${s}/index.html` }))
+vercel.rewrites = [
+  ...allSlugs.map((s) => ({ source: `/${s}`, destination: `/${s}/index.html` })),
+  { source: '/portfolio', destination: '/portfolio/index.html' },
+  { source: '/examples', destination: '/examples/index.html' },
+  { source: '/examples/:site', destination: '/examples/:site.html' },
+]
 fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 
 // lastmod: guides use their own published/updated date; everything else the date its content last changed.
 const SITE_LASTMOD = '2026-12-15'
-const urls = [['/', 'weekly', '1.0', '2026-12-18'], ['/us', 'weekly', '0.9', '2026-12-18'], ['/websites-for-tradies', 'monthly', '0.9', HUB.updated], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-18'],
+const urls = [['/', 'weekly', '1.0', '2026-12-29'], ['/examples', 'monthly', '0.8', '2026-12-29'], ['/us', 'weekly', '0.9', '2026-12-29'], ['/websites-for-tradies', 'monthly', '0.9', HUB.updated], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-18'],
   ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
   ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3', '2026-12-17']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
