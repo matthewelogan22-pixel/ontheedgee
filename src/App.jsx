@@ -537,7 +537,7 @@ function FooterAu() {
       <ul>
         <li>Site</li>
         <li><Link to="/free-sample">Free sample</Link></li>
-        <li><a href="/examples">Eighteen example sites</a></li>
+        <li><a href="/examples">All example sites</a></li>
         <li><a href="#price">Pricing</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="/seo-for-small-business">SEO for small business</a></li>
@@ -563,7 +563,7 @@ function FooterUs() {
       <ul>
         <li>Site</li>
         <li><a href="#contact">See your homepage first</a></li>
-        <li><a href="/examples">Eighteen example sites</a></li>
+        <li><a href="/examples">All example sites</a></li>
         <li><a href="#price">Pricing</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#faq">Questions</a></li>

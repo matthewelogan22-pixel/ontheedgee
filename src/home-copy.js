@@ -3,18 +3,10 @@
 import { US_PRICES, usd } from './region.js'
 import { pricing } from './plans.js'
 import { PROOF_AU, PROOF_US } from './seo-proof.js'
+import { SIMPLE, US_SIMPLE, SHOPS } from './examples.js'
 
 export const PHONE = '+61468825328'
 export const EMAIL = 'ontheedgeai@ontheedgeau.com'
-
-const sample = (slug, trade, name = '', file = `sample-${slug}`) => ({ key: slug, trade, name, href: `/preview/${file}.html`, desk: `/img/samples/${slug}-desk.webp`, phone: `/img/samples/${slug}.webp` })
-// The American copies are built from the Australian ones by tools/us-samples/build.mjs
-const usSample = (slug, trade, name) => sample(`us-${slug}`, trade, name, `us-${slug}`)
-// Matt's own two shops
-const SHOPS = [
-  { key: 'oldfriend', trade: 'Up, Old Friend', name: 'Gear for older dogs', href: 'https://upoldfriend.com', desk: '/img/work/oldfriend-desk.webp', phone: '/img/work/oldfriend-phone.webp', shop: true },
-  { key: 'r36s', trade: 'Gen Retro Games', name: 'Handheld consoles', href: 'https://genretrogames.com/pages/r36s', desk: '/img/work/r36s-desk.webp', phone: '/img/work/r36s-phone.webp', shop: true },
-]
 
 const au = pricing('au')
 const us = pricing('us')
@@ -28,22 +20,9 @@ export const AU = {
     lead: 'I build your homepage first, free, within two business days, with your real business details. Like it and a simple site goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.',
     facts: ['Websites for small businesses in Australia and anywhere in the world', 'One person on the Gold Coast, and happy to meet in person', 'ABN 30 257 537 267'],
   },
-  samplesTitle: 'See what each plan looks like',
-  samplesIntro: 'Open any of them. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your suburbs and your prices.',
-  examples: {
-    simple: {
-      line: 'Clean and simple. What you do, where you go, what it costs and how to call.',
-      list: [sample('dog-groomer', 'Dog groomer', 'Salty Paws'), sample('driving-school', 'Driving school', 'Clear Road Driving'), sample('mobile-mechanic', 'Mobile mechanic', 'Spanner Mobile Mechanics')],
-      more: [
-        sample('plumber', 'Plumber'), sample('electrician', 'Electrician'), sample('builder', 'Builder'), sample('concreter', 'Concreter'), sample('painter', 'Painter'),
-        sample('roofer', 'Roofer'), sample('landscaper', 'Landscaper'), sample('cleaner', 'Cleaner'), sample('aircon', 'Air con and solar'), sample('locksmith', 'Locksmith'),
-        sample('pest-control', 'Pest control'), sample('pool-care', 'Pool care', '', 'showcase-pool-care'), sample('removalist', 'Removalist'), sample('workshop', 'Mechanic workshop'), sample('smash-repair', 'Smash repairs'),
-        sample('hair', 'Hair salon'), sample('cafe', 'Cafe and bakery'), sample('clinic', 'Physio clinic'), sample('dentist', 'Dentist'),
-      ],
-    },
-    animated: { line: 'Animated, and built around the job itself. Open one and scroll. There are eighteen, one for each trade.' },
-    custom: { line: 'Made around what you sell or how you work. These two are my own online shops, both open for orders.', list: SHOPS },
-  },
+  samplesTitle: 'See what you get for each price',
+  samplesIntro: 'Open any of them and have a play. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your suburbs and your prices.',
+  examples: { simple: SIMPLE, custom: SHOPS },
   steps: [
     ['You text your trade and suburb', 'Or fill in the free sample form. Nothing else is needed. I start from your Google listing and your Facebook page.'],
     ['I build your homepage, free', 'Within two business days you get a link. It opens a real homepage for your business on your phone.'],
@@ -128,17 +107,9 @@ export const US = {
     lead: `I build your homepage first, within two business days, with your real business details. You only pay if you keep it: ${usd(p.setup)} when it goes live, then ${usd(p.monthly)} a month, and you can cancel any time.`,
     facts: ['For small businesses anywhere in the world, not just Australia', 'One person on the Gold Coast, Australia, so you deal with me', 'Prices in US dollars, and the domain is in your name'],
   },
-  samplesTitle: 'See what each plan looks like',
-  samplesIntro: 'Open any of them. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your service area and your prices.',
-  examples: {
-    simple: {
-      line: 'Clean and simple. What you do, where you go, what it costs and how to call.',
-      list: [usSample('dog-groomer', 'Dog groomer', 'Low Tide Dogs'), usSample('movers', 'Movers', 'Larkspur Moving'), usSample('roofer', 'Roofer', 'Fantail Roofing')],
-      more: [usSample('mobile-mechanic', 'Mobile mechanic'), usSample('concrete', 'Concrete'), usSample('pest-control', 'Pest control'), usSample('pool-service', 'Pool service')],
-    },
-    animated: { line: 'Animated, and built around the job itself. Open one and scroll. All eighteen are set here on the Gold Coast.' },
-    custom: { line: 'Made around what you sell or how you work. These two are my own online shops, both open for orders.', list: SHOPS },
-  },
+  samplesTitle: 'See what you get for each price',
+  samplesIntro: 'Open any of them and have a play. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your service area and your prices.',
+  examples: { simple: US_SIMPLE, custom: SHOPS },
   steps: [
     ['You tell me your trade and city', 'Use the form on this page. Nothing else is needed. I start from your Google listing and your Facebook page.'],
     ['I build your homepage first', 'Within two business days you get a link by email. It opens a real homepage for your business on your phone.'],

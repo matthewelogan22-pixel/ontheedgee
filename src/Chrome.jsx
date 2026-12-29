@@ -33,7 +33,7 @@ export function SiteFoot({ smsBody = "Hi Matt, I'd like a free sample homepage. 
           </div>
           <ul>
             <li className="h">Websites</li>
-            <li><a href="/examples">Eighteen example sites</a></li>
+            <li><a href="/examples">All example sites</a></li>
             <li><a href="/websites-for-tradies">Websites by trade</a></li>
             <li><a href="/free-sample">Free sample website</a></li>
             <li><a href="/#price">Pricing</a></li>

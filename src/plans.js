@@ -19,10 +19,16 @@ export const STAND_PRICE = `${usd(AU_PLANS.stand.setup)}, then ${usd(AU_PLANS.st
 
 const early = (p) => usd(12 * p.monthly)
 const monthly = (p) => ({
+  setup: usd(p.setup),
   figure: usd(p.monthly),
   per: `a month, plus ${usd(p.setup)} once when it goes live`,
   sum: `${usd(p.setup + p.monthly)} for the first month, ${usd(p.setup + 12 * p.monthly)} for a full year. No lock-in.`,
 })
+// The two ways to pay, shown side by side above the example sites.
+const ways = (p) => [
+  { label: 'Own it', big: usd(p.own), unit: 'once', note: `First year of hosting included, then ${usd(p.ownMonthly)} a month` },
+  { label: 'Or pay monthly', big: usd(p.monthly), unit: 'a month', note: `Plus ${usd(p.setup)} when it goes live. No lock-in.` },
+]
 const own = (p) => `${usd(p.own)} once with the first year included, then ${usd(p.ownMonthly)} a month`
 
 export function pricing(region) {
@@ -37,6 +43,7 @@ export function pricing(region) {
     tiers: [
       {
         name: 'Get Found', what: 'A clear, simple website with your services, prices, photos and contact details.', see: ['#simple', 'See simple examples'], ...monthly(found), ...seeFirst,
+        gets: 'Clean and simple, in your colours. Up to 5 pages, live about a week after you say yes.', ways: ways(found),
         rows: [
           ['Pages', 'Up to 5'],
           ['Design', 'Clean and simple, in your colours'],
@@ -48,6 +55,7 @@ export function pricing(region) {
       },
       {
         name: 'Stand Out', pick: true, what: 'Everything in Get Found, plus animation built around your trade.', see: ['#animated', 'See animated examples'], ...monthly(stand), ...seeFirst,
+        gets: 'Pictures and words move as people scroll. Up to 8 pages, live about two weeks after you say yes.', ways: ways(stand),
         rows: [
           ['Pages', 'Up to 8'],
           ['Design', 'Animated: pictures and words move as people scroll'],
@@ -60,6 +68,11 @@ export function pricing(region) {
       {
         name: 'Custom', what: 'Designed from a blank page around what you want.', see: ['#custom', 'See custom examples'], from: true, figure: usd(custom.from), per: 'once, with the first year included',
         sum: 'A fixed price in writing first. Half once you like your homepage, half when the site goes live.', cta: 'Tell me what you want', href: '#contact',
+        gets: 'Designed from a blank page: an online shop, bookings, 3D or film. Live on the date in your quote.',
+        ways: [
+          { label: 'Own it', big: `From ${usd(custom.from)}`, unit: 'once', note: `First year of hosting included, then ${usd(custom.care)} a month` },
+          { label: 'How you pay', note: 'A fixed price in writing first. Half once you like your homepage, half when the site goes live.' },
+        ],
         rows: [
           ['Pages', 'As many as the job needs'],
           ['Design', '3D, film, an online shop, bookings or a quote calculator'],

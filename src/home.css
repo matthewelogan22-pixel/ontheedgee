@@ -94,31 +94,7 @@
 
 /* the examples */
 .hm-samples { padding: var(--gap) 0; }
-.hm-samples .wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 1.7vw, 28px); margin-top: clamp(24px, 2.4vw, 40px); }
-.hm-samples .plan { margin-top: clamp(56px, 7vw, 120px); scroll-margin-top: 96px; }
-.hm-samples .plan:first-child { margin-top: clamp(40px, 4.8vw, 80px); }
-.hm-samples .top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px clamp(16px, 1.7vw, 28px); align-items: start; padding-top: clamp(18px, 1.7vw, 28px); border-top: 2px solid var(--ink); }
-.hm-samples .top h3 { font-size: clamp(34px, 3.3vw, 54px); line-height: 1; }
-.hm-samples .top p { color: var(--muted); font-size: 18px; line-height: 1.5; }
-.hm-samples .top b { font-weight: 600; color: var(--ink); }
-.hm-samples .top a, .hm-samples .also a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.hm-samples .top a:hover, .hm-samples .also a:hover { color: var(--accent); }
-.hm-samples .top a { display: table; }
-.hm-samples .also { margin-top: clamp(24px, 2.4vw, 40px); color: var(--muted); font-size: 18px; }
-.hm-samples .tile { grid-column: span 2; text-decoration: none; }
-.hm-samples .tile.big { grid-column: span 3; }
-.hm-samples .pic { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ground); }
-.hm-samples .pic img, .hm-samples .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.hm-samples .pic video { opacity: 0; transition: opacity 0.25s; }
-.hm-samples .pic video.on { opacity: 1; }
-.hm-samples .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-top: 12px; font-size: 17px; color: var(--muted); }
-.hm-samples .cap b { font: 500 23px/1.2 var(--display); letter-spacing: -0.02em; color: var(--ink); }
-.hm-samples .tile:hover .cap b { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.hm-samples .every { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 20px clamp(28px, 4vw, 72px); align-items: start; margin-top: clamp(44px, 5vw, 84px); }
-.hm-samples .every > p { padding-top: 8px; color: var(--muted); font-size: 18px; }
-.hm-samples .every ul { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 1.9vw, 32px); }
-.hm-samples .every li a { display: block; padding: 7px 0; font: 500 clamp(21px, 1.9vw, 30px)/1.2 var(--display); letter-spacing: -0.02em; text-decoration: none; }
-.hm-samples .every li a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hm-samples .ps { scroll-margin-top: 96px; }
 
 /* how it works: numbers on the same flaps as the board */
 .hm .flap { position: relative; display: inline-grid; place-items: center; width: 0.78em; height: 1.1em; background: #26282c; color: #fff; font: 500 var(--flap, 92px)/1 "Archivo Board", "Arial Narrow", sans-serif; font-style: normal; letter-spacing: 0; border-radius: 3px; }
@@ -331,18 +307,8 @@
   .hform .row { flex-direction: column; gap: 10px; }
   .hform .hm-btn { width: 100%; }
 
-  .hm-samples .wall { display: flex; gap: 14px; margin: 24px calc(var(--gut) * -1) 0; padding: 0 var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gut); scrollbar-width: none; }
-  .hm-samples .wall::-webkit-scrollbar { display: none; }
-  .hm-samples .tile { flex: 0 0 min(68vw, 300px); scroll-snap-align: start; }
-  .hm-samples .pic { aspect-ratio: 390 / 700; }
-  .hm-samples .cap { display: block; }
-  .hm-samples .cap b { display: block; }
-  .hm-samples .every { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-  .hm-samples .every .hm-btn { width: 100%; }
-  .hm-samples .top { grid-template-columns: minmax(0, 1fr); }
-  .hm-samples .plan { scroll-margin-top: 76px; }
-  .hm-samples .top a, .hm-samples .also a, .hm-price .what a { padding: 9px 0; }
-  .hm-samples .every li a { padding: 9px 0; }
+  .hm-samples .ps { scroll-margin-top: 76px; }
+  .hm-price .what a { padding: 9px 0; }
 
   .hm-how ol { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .hm-how li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 0 20px; --flap: 60px; }

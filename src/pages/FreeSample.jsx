@@ -14,7 +14,7 @@ const TEXT_BODY = "Hi Matt, I'd like a free sample homepage. My business is "
 const ADS_ID = ''
 const ADS_LABEL = ''
 
-// Trades shown on the page, in order. All eighteen are at /examples.
+// Trades shown on the page, in order. All of them are at /examples.
 const SAMPLES = ['builder', 'plumber', 'electrician', 'roofer', 'landscaper', 'concreter', 'mechanic', 'cleaner', 'hair', 'cafe'].map((k) => EXAMPLES.find((e) => e.key === k))
 const HERO_PICS = ['plumber', 'hair', 'mechanic']
 
@@ -87,7 +87,7 @@ function TradePicker() {
         </a>
         <p className="fs-shot-line">
           <a href={s.href}>Open {s.name}</a>
-          <a href="/examples">See all eighteen</a>
+          <a href="/examples">See all my examples</a>
         </p>
       </div>
     </div>
@@ -363,7 +363,7 @@ export default function FreeSample() {
       <section className="fs-section fs-phone-sec wrap" id="samples">
         <h2>Pick your trade</h2>
         <p className="lede">
-          Example sites for made-up businesses. These eighteen move as you scroll, which is the Stand Out plan. The <a href="/#simple">simple ones</a> are Get Found. Yours gets your name, your suburbs, your services and your Google rating.
+          Example sites for made-up businesses. These ones move as you scroll, which is the Stand Out plan. The <a href="/examples#simple">simple ones</a> are Get Found. Yours gets your name, your suburbs, your services and your Google rating.
         </p>
         <TradePicker />
       </section>

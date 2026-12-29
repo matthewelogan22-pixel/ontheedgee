@@ -400,6 +400,10 @@
       "destination": "/free-ad/index.html"
     },
     {
+      "source": "/examples",
+      "destination": "/examples/index.html"
+    },
+    {
       "source": "/review-card",
       "destination": "/review-card/index.html"
     },
@@ -418,10 +422,6 @@
     {
       "source": "/portfolio",
       "destination": "/portfolio/index.html"
-    },
-    {
-      "source": "/examples",
-      "destination": "/examples/index.html"
     },
     {
       "source": "/examples/:site",

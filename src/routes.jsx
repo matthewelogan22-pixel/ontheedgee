@@ -7,9 +7,10 @@ import Refer from './pages/Refer.jsx'
 import FreeSample from './pages/FreeSample.jsx'
 import FreeAd from './pages/FreeAd.jsx'
 import ReviewCard from './pages/ReviewCard.jsx'
+import Examples from './pages/Examples.jsx'
 
 // Shared by the browser entry (main.jsx) and the build-time prerender (entry-server.jsx).
-export const PRERENDER_ROUTES = ['/', '/us', '/privacy', '/terms', '/refer', '/free-sample', '/free-ad', '/review-card']
+export const PRERENDER_ROUTES = ['/', '/us', '/privacy', '/terms', '/refer', '/free-sample', '/free-ad', '/review-card', '/examples']
 
 export default function AppRoutes() {
   return (
@@ -22,6 +23,7 @@ export default function AppRoutes() {
       <Route path="/free-sample" element={<FreeSample />} />
       <Route path="/free-ad" element={<FreeAd />} />
       <Route path="/review-card" element={<ReviewCard />} />
+      <Route path="/examples" element={<Examples />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )

@@ -88,7 +88,7 @@ function footer() {
           <a class="sp-logo" href="/"><span>On The Edge</span></a>
           <p>Websites for small businesses, Australia wide. You see yours before you pay.</p>
         </div>
-        <ul><li class="h">Websites by trade</li><li><a href="/examples">Eighteen example sites</a></li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
+        <ul><li class="h">Websites by trade</li><li><a href="/examples">All example sites</a></li><li><a href="/websites-for-tradies">All tradies</a></li>${tradeLinks}</ul>
         <ul><li class="h">Guides</li>${GUIDES.slice(0, 8).map((g) => `<li><a href="/${g.slug}">${esc(g.short)}</a></li>`).join('')}<li><a href="/guides">All ${GUIDES.length} guides</a></li></ul>
         <ul><li class="h">Reach Matt</li><li><a href="${SMS("Hi Matt, I'd like a free sample homepage. My business is ")}">Text ${PHONE_SHOWN}</a></li><li><a href="tel:${PHONE}">Call ${PHONE_SHOWN}</a></li><li><a href="/web-design-gold-coast">Gold Coast, Queensland</a></li><li><a href="/seo-for-small-business">SEO for small business</a></li><li><a href="/refer">Refer a business, get $250</a></li></ul>
       </div>
@@ -152,8 +152,8 @@ const PRICE = `
           <li>Rather own it outright? $999 once, then $29 a month</li>
         </ul>
         <div class="sp-also">
-          <div><h3>Stand Out</h3><p>Animated, and built around your trade. $699 once when it goes live, then $129 a month.</p><a href="/#animated">See animated examples</a></div>
-          <div><h3>Custom</h3><p>An online shop, bookings, 3D or film. From $4,500 once, with a fixed price in writing first.</p><a href="/#custom">See custom examples</a></div>
+          <div><h3>Stand Out</h3><p>Animated, and built around your trade. $699 once when it goes live, then $129 a month.</p><a href="/examples#animated">See animated examples</a></div>
+          <div><h3>Custom</h3><p>An online shop, bookings, 3D or film. From $4,500 once, with a fixed price in writing first.</p><a href="/examples#custom">See custom examples</a></div>
         </div>
       </div>
     </section>`
@@ -204,7 +204,7 @@ function tradePage(t) {
   const faq = [...t.faq, ...SHARED_FAQ]
   const others = TRADES.filter((o) => o.slug !== t.slug).map((o) => `<li><a href="/${o.slug}">${esc(o.short)}</a></li>`).join('')
   const sample = t.example
-    ? `<p class="sp-sample">${t.example.map((k) => EXAMPLES.find((e) => e.key === k)).map((e) => `<a href="${e.href}">${esc(e.name)}</a>`).join(' and ')} ${t.example.length > 1 ? 'are made-up businesses' : 'is a made-up business'}, built to show what yours could look like. <a href="/examples">See all eighteen examples</a>.</p>`
+    ? `<p class="sp-sample">${t.example.map((k) => EXAMPLES.find((e) => e.key === k)).map((e) => `<a href="${e.href}">${esc(e.name)}</a>`).join(' and ')} ${t.example.length > 1 ? 'are made-up businesses' : 'is a made-up business'}, built to show what yours could look like. <a href="/examples">See all my examples</a>.</p>`
     : t.sample
     ? `<p class="sp-sample">See an example: <a href="${t.sample.href}">a sample ${esc(t.sample.label)} website</a>. It is a made-up business, built to show what yours could look like.</p>`
     : `<p class="sp-sample">Want to see one for your business? <a href="/free-sample">Ask for a free sample homepage</a> and I will build it with your real details.</p>`
@@ -262,7 +262,7 @@ function hubPage(h) {
     <section class="sp-sec">
       <div class="sp-wrap">
         <h2>Open one on your phone</h2>
-        <p class="sp-note">These are made-up businesses, built to show what yours could look like. There is also a <a href="/preview/sample-pest-control.html">pest control sample</a>, and <a href="/examples">all eighteen examples are here</a>.</p>
+        <p class="sp-note">These are made-up businesses, built to show what yours could look like. There is also a <a href="/preview/sample-pest-control.html">pest control sample</a>, and <a href="/examples">all my examples are here</a>.</p>
         <ul class="sp-shots">${shots}</ul>
       </div>
     </section>${moreBlock(h)}${HOW}${PRICE}${faqBlock('Questions tradies ask', faq)}${CTA_BAND}
@@ -625,7 +625,6 @@ delete vercel.trailingSlash
 vercel.rewrites = [
   ...allSlugs.map((s) => ({ source: `/${s}`, destination: `/${s}/index.html` })),
   { source: '/portfolio', destination: '/portfolio/index.html' },
-  { source: '/examples', destination: '/examples/index.html' },
   { source: '/examples/:site', destination: '/examples/:site.html' },
 ]
 fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')

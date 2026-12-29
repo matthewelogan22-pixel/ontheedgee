@@ -1,6 +1,52 @@
-// The eighteen example sites in public/examples (copied in by tools/examples/import.mjs).
+// Every example site, by plan.
+// Simple ones (Get Found): public/preview, pictures in public/img/samples.
+const simple = (slug, trade, name, file = `sample-${slug}`) => ({ key: slug, trade, name, href: `/preview/${file}.html`, desk: `/img/samples/${slug}-desk.webp`, phone: `/img/samples/${slug}.webp` })
+
+// The first six are the ones on the homepage.
+export const SIMPLE = [
+  simple('builder', 'Builder', 'Pelican Building'),
+  simple('plumber', 'Plumber', 'Jacana Plumbing'),
+  simple('painter', 'Painter', 'Pitta Painting'),
+  simple('cleaner', 'Cleaner', 'Fairywren Cleaning'),
+  simple('mobile-mechanic', 'Mobile mechanic', 'Spanner Mobile Mechanics'),
+  simple('hair', 'Hair salon', 'Avocet Hair'),
+  simple('electrician', 'Electrician', 'Figbird Electrical'),
+  simple('landscaper', 'Landscaper', 'Ibis Gardens'),
+  simple('roofer', 'Roofer', 'Fantail Roof Restorations'),
+  simple('cafe', 'Cafe and bakery', 'Galah Bakery'),
+  simple('aircon', 'Air con and solar', 'Swift Air'),
+  simple('dog-groomer', 'Dog groomer', 'Salty Paws'),
+  simple('concreter', 'Concreter', 'Wattlebird Concreting'),
+  simple('workshop', 'Mechanic workshop', 'Kestrel Automotive'),
+  simple('removalist', 'Removalist', 'Larkspur Removals'),
+  simple('dentist', 'Dentist', 'Dotterel Dental'),
+  simple('locksmith', 'Locksmith', 'Butcherbird Locksmiths'),
+  simple('pest-control', 'Pest control', 'Pardalote Pest Control'),
+  simple('driving-school', 'Driving school', 'Clear Road Driving'),
+  simple('smash-repair', 'Smash repairs', 'Gannet Smash Repairs'),
+  simple('clinic', 'Physio clinic', 'Egret Physio'),
+  simple('pool-care', 'Pool care', 'Kingfisher Pool Care', 'showcase-pool-care'),
+]
+// The American copies are built from the Australian ones by tools/us-samples/build.mjs
+const us = (slug, trade, name) => simple(`us-${slug}`, trade, name, `us-${slug}`)
+export const US_SIMPLE = [
+  us('dog-groomer', 'Dog groomer', 'Low Tide Dogs'),
+  us('movers', 'Movers', 'Larkspur Moving'),
+  us('roofer', 'Roofer', 'Fantail Roofing'),
+  us('mobile-mechanic', 'Mobile mechanic', 'Wrenfield Mobile Mechanics'),
+  us('pest-control', 'Pest control', 'Nuthatch Pest Control'),
+  us('pool-service', 'Pool service', 'Kingfisher Pool Care'),
+  us('concrete', 'Concrete', 'Bobolink Concrete'),
+]
+// Matt's own two shops (Custom)
+export const SHOPS = [
+  { key: 'oldfriend', trade: 'Up, Old Friend', name: 'Gear for older dogs', href: 'https://upoldfriend.com', desk: '/img/work/oldfriend-desk.webp', phone: '/img/work/oldfriend-phone.webp', shop: true },
+  { key: 'r36s', trade: 'Gen Retro Games', name: 'Handheld consoles', href: 'https://genretrogames.com/pages/r36s', desk: '/img/work/r36s-desk.webp', phone: '/img/work/r36s-phone.webp', shop: true },
+]
+
+// Animated ones (Stand Out): public/examples, copied in by tools/examples/import.mjs.
 // verb goes on the board: 13 letters or fewer.
-const site = (key, verb, trade, name) => ({ key, verb, trade, name, href: `/examples/${key}.html` })
+const site = (key, verb, trade, name) => ({ key, verb, trade, name, href: `/examples/${key}.html`, desk: cover(key, 'desk'), phone: cover(key, 'phone') })
 
 export const EXAMPLES = [
   site('mechanic', 'fix cars', 'Mechanic', 'Kestrel Automotive'),
@@ -23,10 +69,10 @@ export const EXAMPLES = [
   site('massage', 'undo knots', 'Massage', 'Whimbrel Massage'),
 ]
 
-// The eight on the homepage wall. The first two are the big ones.
-export const WALL = ['electrician', 'roofer', 'mechanic', 'restaurant', 'hair', 'landscaper', 'plumber', 'beauty'].map((k) => EXAMPLES.find((s) => s.key === k))
+// The six on the homepage
+export const WALL = ['builder', 'electrician', 'roofer', 'mechanic', 'restaurant', 'hair'].map((k) => EXAMPLES.find((s) => s.key === k))
 
-export const cover = (key, size) => `/img/examples/${key}-${size}.webp`
+export function cover(key, size) { return `/img/examples/${key}-${size}.webp` }
 export const film = (key, size) => `/examples/previews/${key}-${size}.webm`
 
 // Films play unless the visitor has motion switched off. "Play" on the board, or #motion in the address, turns them on;
