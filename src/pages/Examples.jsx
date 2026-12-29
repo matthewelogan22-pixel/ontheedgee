@@ -127,7 +127,7 @@ export default function Examples() {
                 <a className="ch-btn" href="/free-sample">Get a free sample</a>
               </div>
             </div>
-            <p className="ps-more"><span>Most of these also carry one working extra, such as a price calculator or a booking tool. Extras are on top of the plan, and you get that price in writing first.</span></p>
+            <p className="ps-more"><span>Most of these also carry one working extra, such as a price calculator or a booking tool. Extras are on top of the plan, and you get that price in writing first. You buy your own web address on every plan, usually under $30 a year.</span></p>
           </section>
 
           <section className="ps" id="animated">

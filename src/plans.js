@@ -35,11 +35,12 @@ export function pricing(region) {
   const us = region === 'us'
   const { found, stand, custom } = us ? US_PLANS : AU_PLANS
   const enquiry = us ? 'inquiry' : 'enquiry'
+  const domain = us ? '$25' : '$30' // what a web address usually costs a year. The customer buys it on every plan.
   const seeFirst = us ? { cta: 'See your homepage first', href: '#contact' } : { cta: 'See a free sample first', href: '/free-sample' }
   return {
     intro: us
-      ? 'Three kinds of website, in US dollars. On every one, you see your homepage before you pay anything.'
-      : 'Three kinds of website, in Australian dollars with no GST added. On every one, you see your homepage before you pay anything.',
+      ? 'Three kinds of website, in US dollars. On every one, you see your homepage before you pay anything. You buy your own web address, usually under $25 a year.'
+      : 'Three kinds of website, in Australian dollars with no GST added. On every one, you see your homepage before you pay anything. You buy your own web address, usually under $30 a year.',
     tiers: [
       {
         name: 'Get Found', what: 'A clear, simple website with your services, prices, photos and contact details.', see: ['#simple', 'See simple examples'], ...monthly(found), ...seeFirst,
@@ -84,7 +85,7 @@ export function pricing(region) {
       },
     ],
     all: [
-      'A domain in your name from day one',
+      'Your own web address connected to the site',
       'Tap-to-call, a quote form and your Google rating up front',
       'Your Google Business Profile set up properly',
       'Hosting, security and small changes within two business days',
@@ -93,7 +94,7 @@ export function pricing(region) {
       ['Leaving', "Cancel Get Found or Stand Out any time on 30 days' notice, with no exit fee. The monthly price is fixed for the first 12 months."],
       ['The 90-day promise', `On Get Found and Stand Out, no real ${enquiry} in 90 days and the monthly stops until one comes.`],
       ['What you own', `After 12 monthly payments the files are yours. Leave earlier and you keep the domain. Taking the files too never costs more than ${early(found)} on Get Found or ${early(stand)} on Stand Out. With Own it and Custom they are yours once the site is paid for.`],
-      ['Other costs', 'If you want an online shop or booking software, that company bills you directly. I tell you the cost before you decide.'],
+      ['Other costs', `Your web address (domain), usually under ${domain} a year. You buy it in your own name and pay the company that registers it, so it is always yours. If you want an online shop or booking software, that company bills you directly. I tell you the cost before you decide.`],
     ],
     early: { found: early(found), stand: early(stand) },
     figures: { found: usd(found.monthly), stand: usd(stand.monthly), custom: usd(custom.from) },

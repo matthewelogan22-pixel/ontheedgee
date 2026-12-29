@@ -9,9 +9,9 @@ export const PRICE_LINE = '$299 when it goes live, then $79 a month. No lock-in.
 export const STAND_LINE = 'Stand Out plan, $699 then $129 a month'
 
 export const SHARED_FAQ = [
-  ['What does it cost?', 'Get Found is $299 once when your site goes live, then $79 a month with no lock-in. That covers up to five pages on a domain in your name, tap-to-call, a quote form, your Google Business Profile set up, hosting, and small changes within two business days. If you would rather own it outright, Own It is $999 once with the first year of hosting included, then $29 a month. Stand Out is an animated site for $699 once, then $129 a month. Custom sites start from $4,500. No GST is added.'],
+  ['What does it cost?', 'Get Found is $299 once when your site goes live, then $79 a month with no lock-in. That covers up to five pages, tap-to-call, a quote form, your Google Business Profile set up, hosting, and small changes within two business days. If you would rather own it outright, Own It is $999 once with the first year of hosting included, then $29 a month. Stand Out is an animated site for $699 once, then $129 a month. Custom sites start from $4,500. No GST is added. You buy your own domain, usually under $30 a year.'],
   ['Do I pay anything before I see it?', 'No. I build your homepage first, free, within two business days, using your real business details. You look at it on your phone. If you like it, it goes live. If you do not, you owe nothing.'],
-  ['Who owns the domain?', 'You do. The domain is registered in your name. Cancel the monthly plan whenever you like and the domain stays yours.'],
+  ['Who owns the domain?', 'You do. You buy it in your own name, usually under $30 a year, and I help you connect it. Cancel the monthly plan whenever you like and the domain stays yours.'],
   ['What if it does not bring in any work?', 'If your site has not brought a real enquiry within 90 days of going live, the monthly fee stops until one comes.'],
 ]
 
@@ -649,7 +649,7 @@ export const GOLD_COAST = {
   points: [
     ['Built for the way Gold Coast customers search', 'Most local searches happen on a phone. Every site I build puts your number, your services and your suburbs on the first screen, with Call and Text buttons that stay in reach.'],
     ['Your Google Business Profile, set up properly', 'On the Gold Coast, the businesses in the map results get the calls. Setting up your categories, services, service area, photos and hours is part of Get Found.'],
-    ['Clear pricing, no lock-in', '$299 when your site goes live, then $79 a month for hosting, security and small changes within two business days. Cancel any time. The domain is registered in your name.'],
+    ['Clear pricing, no lock-in', '$299 when your site goes live, then $79 a month for hosting, security and small changes within two business days. Cancel any time. You buy your own domain, usually under $30 a year, so it is always yours.'],
     ['A local you can text', 'Questions, changes, new photos: text me on 0468 825 328 and it gets done within two business days.'],
   ],
   areas: ['Southport', 'Surfers Paradise', 'Broadbeach', 'Robina', 'Burleigh Heads', 'Palm Beach', 'Coolangatta', 'Nerang', 'Helensvale', 'Coomera', 'Ormeau', 'Mudgeeraba'],
@@ -731,7 +731,7 @@ const US_ROUTE = {
       <p>I build your homepage first, within two business days, using your real business details. You only pay if you keep it: ${usStart} (${usd(US_PRICES.setup + US_PRICES.monthly)} for the first month, ${usd(US_PRICES.setup + 12 * US_PRICES.monthly)} for a full year).</p>
       <h2>Prices in US dollars</h2>
       <ul>
-        <li>Get Found: ${usd(US_PRICES.setup)} once when your site goes live, then ${usd(US_PRICES.monthly)} a month. Up to five pages on a domain in your name, tap-to-call, a quote form, your Google Business Profile set up, hosting and small changes within two business days. Cancel any time on 30 days' notice.</li>
+        <li>Get Found: ${usd(US_PRICES.setup)} once when your site goes live, then ${usd(US_PRICES.monthly)} a month. Up to five pages, tap-to-call, a quote form, your Google Business Profile set up, hosting and small changes within two business days. Cancel any time on 30 days' notice. You buy your own domain, usually under $25 a year.</li>
         <li>Own it: ${usd(US_PRICES.own)} once, first year of hosting included, then ${usd(US_PRICES.ownMonthly)} a month.</li>
         <li>Stand Out: an animated website, up to eight pages. $699 once when it goes live, then $129 a month, or $1,999 once with the first year included, then $39 a month.</li>
         <li>Custom: from $4,500 once, first year included. A fixed price in writing first.</li>

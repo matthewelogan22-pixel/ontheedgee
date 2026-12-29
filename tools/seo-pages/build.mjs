@@ -130,7 +130,7 @@ const HOW = `
         <ol class="sp-steps">
           <li><b>Tell me your trade and suburb.</b> One text or the short form. I look up your business and your Google listing.</li>
           <li><b>I build your homepage, free.</b> Within two business days you get a link that opens a real homepage for your business on your phone.</li>
-          <li><b>Like it, and it goes live.</b> On a domain registered in your name. After that you text me changes and I make them within two business days.</li>
+          <li><b>Like it, and it goes live.</b> On your own domain, which you buy in your name and I connect. After that you text me changes and I make them within two business days.</li>
         </ol>
       </div>
     </section>`
@@ -141,10 +141,10 @@ const PRICE = `
         <div>
           <h2>Plain prices</h2>
           <p class="sp-big"><span class="sp-flaps" aria-hidden="true"><i>$</i><i>7</i><i>9</i></span><span class="sp-vh">$79</span> a month on Get Found</p>
-          <p>Plus $299 once, when your site goes live. That is $378 for the first month and $1,247 for a full year. No lock-in, no GST added.</p>
+          <p>Plus $299 once, when your site goes live. That is $378 for the first month and $1,247 for a full year. No lock-in, no GST added. You buy your own domain, usually under $30 a year.</p>
         </div>
         <ul class="sp-ticks">
-          <li>Up to five pages on a domain in your name</li>
+          <li>Up to five pages, built for phones first</li>
           <li>Tap-to-call and a quote form on every page</li>
           <li>Your Google Business Profile set up properly</li>
           <li>Hosting, security and small changes within two business days</li>

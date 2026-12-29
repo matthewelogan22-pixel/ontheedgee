@@ -464,7 +464,7 @@ export const GUIDES = [
       {
         h2: 'A worked example: my own two options',
         body: [
-          'Here is how the numbers come out for the two ways to buy my simplest plan, so you can see the trade-off with real figures. Neither option adds GST.',
+          'Here is how the numbers come out for the two ways to buy my simplest plan, so you can see the trade-off with real figures. Neither option adds GST. On both, you buy your own domain on top, usually under $30 a year.',
           { table: {
             head: ['', 'Get Found (monthly)', 'Own It (pay once)'],
             rows: [

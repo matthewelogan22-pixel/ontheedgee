@@ -36,7 +36,8 @@ const ROWS = [
   ['Tap to call and a quote form', 'Included', 'Included', 'Included'],
   ['Your Google rating on the site', 'Included', 'Included', 'Included'],
   ['Google Business Profile set up properly', 'Included', 'Included', 'Included'],
-  ['Hosting, SSL and a domain in your name', 'Included', 'Included', 'Included'],
+  ['Hosting and SSL', 'Included', 'Included', 'Included'],
+  ['Your web address (domain)', 'You buy it in your own name, usually under $30 a year. I connect it', 'You buy it in your own name, usually under $30 a year. I connect it', 'You buy it in your own name, usually under $30 a year. I connect it'],
   ['Small changes, within 2 business days', 'Up to 30 minutes a month', 'Up to 1 hour a month', 'Up to 2 hours a month'],
   ['Review link, QR code and a one-line monthly report', 'Included', 'Included', 'Ask for them in your quote'],
   ['Rather own it outright?', '$999 once with the first year included, then $29 a month', '$1,999 once with the first year included, then $39 a month', 'It is yours once it is paid for'],
@@ -49,8 +50,8 @@ const FAQS = [
   ['Do I need to send you anything?', 'No. I start from your Google listing and Facebook page. Photos of your work and your prices make the sample better, but they can come later, by text.'],
   ["What if I don't like it?", 'Then you pay nothing. Tell me what to change, or leave it there. Nobody chases you.'],
   ["I'm not on the Gold Coast. Does that matter?", 'No. I build for businesses all over Australia. Everything happens by text, phone and email, and the site is written for the suburbs you actually work in.'],
-  ['Who owns the domain and the site?', 'The domain is registered in your name with your ABN from day one. On Get Found and Stand Out the site’s files and copyright are yours after 12 monthly payments. If you leave earlier, you keep the domain and can take the files by paying the rest of the 12 payments, never more than $948 on Get Found or $1,548 on Stand Out. If you buy the site outright, or it is a Custom one, they are yours once it is paid for.'],
-  ['What does the monthly price cover?', 'On top of what you pay when your site goes live, the $79 a month on Get Found or $129 on Stand Out covers hosting and SSL, your Google Business Profile looked after, a review link and QR code, small text and photo changes within two business days (up to 30 minutes a month on Get Found, 1 hour on Stand Out), and a one-line report each month. The price is fixed for the first 12 months, there is no lock-in, and no GST is added.'],
+  ['Who owns the domain and the site?', 'You buy the domain in your own name with your ABN, usually under $30 a year, so it is yours from day one. I help you choose it and connect it. On Get Found and Stand Out the site’s files and copyright are yours after 12 monthly payments. If you leave earlier, you keep the domain and can take the files by paying the rest of the 12 payments, never more than $948 on Get Found or $1,548 on Stand Out. If you buy the site outright, or it is a Custom one, they are yours once it is paid for.'],
+  ['What does the monthly price cover?', 'On top of what you pay when your site goes live, the $79 a month on Get Found or $129 on Stand Out covers hosting and SSL, your Google Business Profile looked after, a review link and QR code, small text and photo changes within two business days (up to 30 minutes a month on Get Found, 1 hour on Stand Out), and a one-line report each month. The price is fixed for the first 12 months, there is no lock-in, and no GST is added. Your domain is separate: you pay the company that registers it, usually under $30 a year.'],
   ['Can you add online booking or payments?', 'Booking is included when it uses a tool you already have or a free one. A booking or payment system made for you, or an online shop, is a Custom website: from $4,500, with a fixed price in writing first. Logos and extra pages are quoted separately, before any work starts.'],
 ]
 
