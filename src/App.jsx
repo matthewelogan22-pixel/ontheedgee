@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from '@formspree/react'
 import { AU, US, EMAIL, PHONE } from './home-copy.js'
@@ -80,19 +80,19 @@ function Header() {
   )
 }
 
-function HeroForm() {
+function HeroForm({ id = 'hm-mobile', subject = 'Free sample request (homepage, top)', how = true }) {
   const [state, submit] = useForm('mgogwzrb')
   if (state.succeeded) return <p className="hform-done" role="status">Done. I&rsquo;ll text you in business hours to ask your trade and suburb.</p>
   return (
     <form className="hform" onSubmit={submit}>
-      <input type="hidden" name="_subject" value="Free sample request (homepage, top)" />
-      <label htmlFor="hm-mobile">Your mobile number</label>
+      <input type="hidden" name="_subject" value={subject} />
+      <label htmlFor={id}>Your mobile number</label>
       <div className="row">
-        <input id="hm-mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9 +()]{8,20}" placeholder="04xx xxx xxx" />
+        <input id={id} name="mobile" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9 +()]{8,20}" placeholder="04xx xxx xxx" />
         <button type="submit" className="hm-btn" disabled={state.submitting}>Get my free sample</button>
       </div>
       {state.errors && <p className="small" role="alert">That didn&rsquo;t send. Text me instead on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>.</p>}
-      <p className="small">One box. I&rsquo;ll text you to ask your trade and suburb. Or text me on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>, or <Link to="/free-sample">see how it works</Link>.</p>
+      <p className="small">One box. I&rsquo;ll text you to ask your trade and suburb. {how && <>Or text me on <a href={smsHref(TEXT_BODY)}>{PHONE_SHOWN}</a>, or <Link to="/free-sample">see how it works</Link>.</>}</p>
     </form>
   )
 }
@@ -244,6 +244,7 @@ function Pricing() {
       <div className="hm-wrap">
         <h2>Plain prices</h2>
         <p className="intro">{price.intro}</p>
+        {price.founders && <p className="founders">{price.founders}</p>}
         <div className="tiers">
           {price.tiers.map((t) => (
             <article className={t.pick ? 'tier pick' : 'tier'} key={t.name}>
@@ -442,6 +443,7 @@ function Ads() {
         </div>
         <AdStrip ids={['mechanic', 'groomer', 'detailer', 'couch']} to={ads.href.startsWith('/') ? ads.href : null} />
         <p className="made-up">Sample ads for made-up businesses.</p>
+        {ads.posting && <p className="posting">{ads.posting} <Link to="/free-ad#posting">See how posting works</Link></p>}
         {ads.list && (
           <>
             <dl>
@@ -457,18 +459,29 @@ function Ads() {
   )
 }
 
+// The bar steps aside while a sign-up form is on the screen, so it never covers the box or the button.
 function MobileBar() {
   const { region, cta } = useCopy()
+  const bar = useRef(null)
+  useEffect(() => {
+    const seen = new Set()
+    const io = new IntersectionObserver((list) => {
+      list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)))
+      bar.current?.classList.toggle('away', seen.size > 0)
+    })
+    document.querySelectorAll('.hform .hm-btn').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [region])
   if (region === 'us') {
     return (
-      <div className="hm-mbar two">
+      <div className="hm-mbar two" ref={bar}>
         <a className="main" href={cta.href}>{cta.header}</a>
         <a href={`mailto:${EMAIL}`}>Email</a>
       </div>
     )
   }
   return (
-    <div className="hm-mbar">
+    <div className="hm-mbar" ref={bar}>
       <Link className="main" to="/free-sample">Free sample</Link>
       <a href={smsHref(TEXT_BODY)}>Text</a>
       <a href={`tel:${PHONE}`}>Call</a>
@@ -489,6 +502,13 @@ function About() {
         <dl>
           {about.facts.map(([t, d, href]) => <div key={t}><dt>{t}</dt><dd>{href ? <a href={href}>{d}</a> : d}</dd></div>)}
         </dl>
+      </div>
+      <div className="hm-wrap deal">
+        <h3>My side of the deal</h3>
+        <div>
+          <dl>{about.promises.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <p>It is all in writing. <Link to="/terms">Read the terms</Link></p>
+        </div>
       </div>
     </section>
   )
@@ -548,7 +568,7 @@ function Contact() {
           <button className="copy" type="button" onClick={copy}>{copied ? 'Number copied' : 'On a computer? Copy my number'}</button>
         </div>
         <div className="ways">
-          <Link className="way" to="/free-sample"><b>Fill in the free sample form</b><span>One box: your mobile number. I reply within one business day.</span></Link>
+          <HeroForm id="hm-mobile-end" subject="Free sample request (homepage, bottom)" how={false} />
           <a className="way" href={smsHref(TEXT_BODY)}><b>Text me</b><span>Opens your messages on a phone.</span></a>
           <a className="way" href={`mailto:${EMAIL}`}><b>Email me</b><span>{EMAIL}</span></a>
         </div>
@@ -653,12 +673,12 @@ export default function App({ region = 'au' }) {
         <Hero />
         <Samples />
         <How />
+        <About />
         {region === 'us' && <Proof />}
         <Pricing />
         <Work />
         {region === 'au' && <Proof />}
         {region === 'us' ? <><Ads /><Seo /></> : <><Ads /><SeoProof /><More /></>}
-        <About />
         <Faq />
         {region === 'us' ? <UsContact /> : <Contact />}
       </main>

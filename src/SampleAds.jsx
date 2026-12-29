@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { EXAMPLES, keepMotion, wantsStill } from './examples.js'
 import { AD_POSTS, AD_PICTURES, AD_TRADES } from './sample-ads.js'
@@ -36,6 +37,13 @@ function hushOthers(e) {
   document.querySelectorAll('video[controls]').forEach((v) => { if (v !== e.currentTarget) v.pause() })
 }
 
+// iPhones only start sound from inside the tap itself, so the video goes on the page and plays in the same moment.
+function playNow(e, show) {
+  const item = e.currentTarget.closest('.ad-item')
+  flushSync(show)
+  item.querySelector('video[controls]')?.play().catch(() => {})
+}
+
 const PlayMark = () => <span className="go"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="currentColor" /></svg>Play</span>
 
 function Post({ ad, on, play }) {
@@ -69,7 +77,7 @@ function Post({ ad, on, play }) {
 
 export function AdFeed() {
   const [on, setOn] = useState(null)
-  return <div className="ad-feed">{AD_POSTS.map((ad) => <Post key={ad.id} ad={ad} on={on === ad.id} play={() => setOn(ad.id)} />)}</div>
+  return <div className="ad-feed">{AD_POSTS.map((ad) => <Post key={ad.id} ad={ad} on={on === ad.id} play={(e) => playNow(e, () => setOn(ad.id))} />)}</div>
 }
 
 // The twelve ads for On The Edge itself, one per trade. No feed post around these: each ad already carries its own words.
@@ -84,7 +92,7 @@ export function AdTrades() {
             {on === id
               ? <video controls autoPlay playsInline onPlay={hushOthers} poster={`${file}.jpg`} src={`${file}.mp4`} aria-label={`The ad for ${trade.toLowerCase()}`} />
               : (
-                <button type="button" onClick={() => setOn(id)} aria-label={`Play the ad for ${trade.toLowerCase()} with sound`}>
+                <button type="button" onClick={(e) => playNow(e, () => setOn(id))} aria-label={`Play the ad for ${trade.toLowerCase()} with sound`}>
                   <Loop id={`trade-${id}`} />
                   <PlayMark />
                 </button>
@@ -95,6 +103,25 @@ export function AdTrades() {
         )
       })}
     </div>
+  )
+}
+
+// One ad by itself, for the posting section.
+export function AdOne({ id, secs, label }) {
+  const [on, setOn] = useState(false)
+  const file = `/social/ads/${id}`
+  return (
+    <figure className="ad-item ad-one">
+      {on
+        ? <video controls autoPlay playsInline onPlay={hushOthers} poster={`${file}.jpg`} src={`${file}.mp4`} aria-label={label} />
+        : (
+          <button type="button" onClick={(e) => playNow(e, () => setOn(true))} aria-label={`Play with sound: ${label.toLowerCase()}`}>
+            <Loop id={id} />
+            <PlayMark />
+          </button>
+        )}
+      <figcaption>{label}<span>{secs} seconds</span></figcaption>
+    </figure>
   )
 }
 

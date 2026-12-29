@@ -17,8 +17,8 @@ export const AU = {
   phoneShown: '0468 825 328',
   cta: { href: '/free-sample', header: 'Free sample', plan: 'See a free sample first' },
   hero: {
-    lead: 'I build your homepage first, free, within two business days, with your real business details. Like it and a simple site goes live for $299, then $79 a month with no lock-in. Do not like it and you owe nothing.',
-    facts: ['Websites for small businesses in Australia and anywhere in the world', 'One person on the Gold Coast, and happy to meet in person', 'ABN 30 257 537 267'],
+    lead: 'I build your homepage first, free, within two business days, with your real business details. Like it and a simple site goes live for $299, then $79 a month. Do not like it and you owe nothing.',
+    facts: ['Nothing upfront on a monthly plan, and no lock-in', 'Your web address is in your name from day one', 'On the Gold Coast and happy to meet in person, or anywhere in the world by text', 'Matthew Logan, ABN 30 257 537 267'],
   },
   samplesTitle: 'See what you get for each price',
   samplesIntro: 'Open any of them and have a play. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your suburbs and your prices.',
@@ -33,6 +33,8 @@ export const AU = {
   ownWords: ['Written in your words, for your suburbs', 'What you do, where, and what it costs, in plain sentences. Suburbs are named because people search for them.'],
   price: {
     ...au,
+    // Take this line out once three clients have used it (the same offer is in pages/FreeSample.jsx)
+    founders: 'My first three Get Found clients pay no $299 setup. In return I ask for an honest line about the work, and I say next to it that the setup was free.',
     others: [
       { name: 'Google Profile Fix', price: '$350 once', after: 'set up this week', text: 'Your Google Business Profile claimed and set up properly, plus a review QR code. It comes off the Get Found setup if you upgrade within 60 days.', cta: 'Ask about my profile', href: '#contact' },
       { name: 'Quick jobs', price: 'from $49', after: 'fixed price, agreed before I start', text: 'Facebook Page tune-up $149. Website rescue $149 per fix. Review engine $49 a month. Missed-call text-back $149 setup.', cta: 'Ask about a quick job', href: '#contact' },
@@ -67,10 +69,18 @@ export const AU = {
     intro: 'Short videos and pictures for Facebook and Instagram, made from your own photos and prices. Your first video is free. Three videos and three pictures are $249 once.',
     cta: 'Watch the sample ads',
     href: '/free-ad',
+    posting: 'I can post your job photos for you too: 12 posts a month on Facebook, Instagram and Google. $99 a month with a website plan, or $179 on its own.',
   },
   about: {
     text: 'builds every site from the Gold Coast, for trades and small businesses in Australia and around the world. I started with free sample homepages for businesses that only had a Facebook page.',
     deal: 'That is still the deal: see it first, pay nothing unless you want it.',
+    promises: [
+      ['Nothing upfront', 'On a monthly plan you pay the setup when your site goes live, not before.'],
+      ['No lock-in', "It runs month to month. Leave with 30 days' notice and there is no exit fee."],
+      ['Your name on the address', 'You buy the web address in your own name, so you keep it even if you leave me.'],
+      ['A 90-day promise', 'If a monthly plan has not brought you a real enquiry within 90 days of going live, the monthly fee stops until one comes.'],
+      ['The same person every time', 'I build it, I answer you, and I make your small changes within two business days.'],
+    ],
     facts: [['Based', 'Gold Coast, Queensland'], ['Size', 'One person, no staff'], ['Phone', '0468 825 328', `tel:${PHONE}`], ['ABN', '30 257 537 267']],
   },
   faqs: [
@@ -100,7 +110,7 @@ export const US = {
   cta: { href: '#contact', header: 'Get a sample', plan: 'See your homepage first' },
   hero: {
     lead: `I build your homepage first, within two business days, with your real business details. You only pay if you keep it: ${usd(p.setup)} when it goes live, then ${usd(p.monthly)} a month, and you can cancel any time.`,
-    facts: ['For small businesses anywhere in the world, not just Australia', 'One person on the Gold Coast, Australia, so you deal with me', 'Prices in US dollars, and the domain is in your name'],
+    facts: ['Nothing upfront on a monthly plan, and no minimum term', 'Your web address is in your name from day one', 'For small businesses anywhere in the world, with prices in US dollars'],
   },
   samplesTitle: 'See what you get for each price',
   samplesIntro: 'Open any of them and have a play. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your service area and your prices.',
@@ -152,6 +162,13 @@ export const US = {
   about: {
     text: 'builds every site from the Gold Coast, Australia, for small businesses anywhere in the world. Everything happens online and by email, so it works the same in New York, London or Auckland.',
     deal: 'The deal is simple: see your homepage first, and pay nothing unless you want it.',
+    promises: [
+      ['Nothing upfront', 'On a monthly plan you pay the setup when your site goes live, not before.'],
+      ['No lock-in', "It runs month to month. Leave with 30 days' notice and there is no exit fee."],
+      ['Your name on the address', 'You buy the web address in your own name, so you keep it even if you leave me.'],
+      ['A 90-day promise', 'If a monthly plan has not brought you a real inquiry within 90 days of going live, the monthly fee stops until one comes.'],
+      ['The same person every time', 'I build it, I answer you, and I make your small changes within two business days.'],
+    ],
     facts: [['Based', 'Gold Coast, Australia'], ['Size', 'One person, no staff'], ['Reply time', 'By your next business day'], ['Email', EMAIL, `mailto:${EMAIL}`]],
   },
   faqs: [

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useForm } from '@formspree/react'
 import { SiteFoot, SiteHead } from '../Chrome.jsx'
 import { AdFeed, AdPictures, AdTrades, AdWall } from '../SampleAds.jsx'
+import Posting from '../Posting.jsx'
 import '../free-sample.css'
 
 const PHONE = '+61468825328'
@@ -27,6 +28,7 @@ const FAQS = [
   ['How many leads will I get?', 'I can’t tell you, and nobody honestly can. I promise the work: ads made for your business that you see before they run. What they bring in depends on your offer, your area and your budget.'],
   ['Who pays for the ad spend?', 'You do, straight to Facebook, on your own card in your own ad account. My fee is separate and fixed. The account stays yours if we stop.'],
   ['Is the voice a real person?', 'The voice is made with an AI tool, and the music is made for the ad. Everything said in the ad comes from you: your prices, your services, your reviews. Nothing is made up, and no fake customers or results are shown.'],
+  ['Will the posts bring me customers?', 'I can’t promise that. Posting keeps your page looking active for people who check you out before they ring. If you want new people to see you, that’s what ads are for.'],
   ['Do I need a website first?', 'No. An ad can send people to call, text or message you. If you want a site as well, I build those too, and you see a free sample before you pay.'],
 ]
 
@@ -69,7 +71,7 @@ export default function FreeAd() {
 
   return (
     <div className="fs fa">
-      <SiteHead links={[['#samples', 'Sample ads'], ['#trades', 'Ads by trade'], ['#price', 'Price'], ['#faq', 'Questions']]} cta={[smsHref(TEXT_BODY), 'Text me']} />
+      <SiteHead links={[['#samples', 'Sample ads'], ['#trades', 'Ads by trade'], ['#posting', 'Posting'], ['#price', 'Price'], ['#faq', 'Questions']]} cta={[smsHref(TEXT_BODY), 'Text me']} />
 
       <div className="fs-hero">
         <div className="wrap">
@@ -103,8 +105,10 @@ export default function FreeAd() {
         <p className="fa-note">House photo in the roofers ad by NJM2010 and Kgbo, CC BY-SA, changed.</p>
       </section>
 
+      <Posting smsHref={smsHref} />
+
       <section className="fs-section wrap">
-        <h2>Free first, then your call.</h2>
+        <h2>Your first ad is free, then it&rsquo;s your call.</h2>
         <ol className="fa-steps">
           {STEPS.map(([t, d], n) => (
             <li key={t}>
@@ -119,7 +123,7 @@ export default function FreeAd() {
       </section>
 
       <section className="fs-section wrap" id="price">
-        <h2>Three fixed prices.</h2>
+        <h2>Three fixed prices for ads.</h2>
         <div className="fa-rows">
           {PLANS.map(([name, price, text]) => (
             <div className="row" key={name}>
