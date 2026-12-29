@@ -8,6 +8,9 @@
 //     Sessions over time, 30 days: 769 against 104 (+639%). Not shown: the home page card below replaced it.
 //   Shopify home page, Sessions card, read 18 Dec 2026 about 1:20pm, "Month to date, All channels": 723, +904%,
 //     1 to 18 Dec against 1 to 18 Nov 2026. The 72 for November is the sum of the card's daily figures and matches +904%.
+//   Same card read again 29 Dec 2026 about 10pm, 1 to 29 Dec against 1 to 29 Nov 2026: 1,414, shown as +1.3K%.
+//     November: 72 to the 18th, plus 33 for the 19th to the 29th (2, 0, 3, 5, 5, 1, 2, 1, 1, 3, 10 on the card) = 105.
+//     1,414 against 105 is +1,247%, just under what Shopify rounds to 1.3K%, so the page uses the lower, exact figure.
 //   Google Search Console, read 18 Dec 2026, data 29 Nov to 16 Dec 2026 (none before 29 Nov):
 //     470 clicks, 24.2K impressions, average CTR 1.9%, average position 8.3
 //   Search Console, 28 days to mid-December (read 16 Dec 2026): free games guide 115 clicks
@@ -17,44 +20,42 @@
 //   Google Merchant Center, read 18 Dec 2026, "Your performance on Google", last 28 days (19 Nov to 16 Dec 2026):
 //     507 total clicks against 41 for 22 Oct to 18 Nov, shown as +1,136.6% (screenshot merchant-center-clicks-28d.png)
 
+export const count = (n) => n.toLocaleString('en-US') // 1414 as 1,414
+
 // ALL VISITS TO THE STORE: the one place for this figure, its dates and the screenshot that backs it.
 // For a newer reading, change everything in this block and put the new PNG in public/proof/.
 export const ALL_VISITS = {
-  before: 72,
-  after: 723,
-  change: '+904%',
+  before: 105,
+  after: 1414,
+  change: '+1,247%',
   kpi: {
-    au: '723 visits from 1 to 18 Dec, against 72 on the same days in November',
-    us: '723 visits from Dec 1 to 18, against 72 on the same days in November',
+    au: '1,414 visits from 1 to 29 Dec, against 105 on the same days in November',
+    us: '1,414 visits from Dec 1 to 29, against 105 on the same days in November',
   },
-  labels: { au: ['1 to 18 Nov', '1 to 18 Dec'], us: ['Nov 1 to 18', 'Dec 1 to 18'] },
+  labels: { au: ['1 to 29 Nov', '1 to 29 Dec'], us: ['Nov 1 to 29', 'Dec 1 to 29'] },
   source: {
-    au: 'All visits: the Sessions card on the Shopify home page, 1 to 18 Dec against 1 to 18 Nov 2026. Shopify shows 723 and +904%. The 72 for November adds up its daily figures.',
-    us: 'All visits: the Sessions card on the Shopify home page, Dec 1 to 18 against Nov 1 to 18, 2026. Shopify shows 723 and +904%. The 72 for November adds up its daily figures.',
+    au: 'All visits: the Sessions card on the Shopify home page, read 29 Dec 2026, 1 to 29 Dec against 1 to 29 Nov. Shopify shows 1,414 and rounds the change to 1.3K%. The 105 for November adds up its daily figures, which makes it 1,247%.',
+    us: 'All visits: the Sessions card on the Shopify home page, read Dec 29, 2026, Dec 1 to 29 against Nov 1 to 29. Shopify shows 1,414 and rounds the change to 1.3K%. The 105 for November adds up its daily figures, which makes it 1,247%.',
   },
-  shot: 'shopify-home-sessions-723.png',
-  alt: 'Shopify home page card, Sessions over time: 723, up 904%. The line of visits per day from 1 to 18 December 2026 climbs to its highest on 17 December, while the dotted line for 1 to 18 November 2026 stays low.',
+  shot: 'shopify-home-sessions-1414.png',
+  alt: 'Shopify home page card, Sessions over time: 1,414, up 1.3K%. The line of visits per day from 1 to 29 December 2026 climbs from 12 to its highest on 29 December, while the dotted line for 1 to 29 November 2026 stays at 10 or below.',
   caption: {
-    au: 'Visits to my store, 1 to 18 December against 1 to 18 November. Shopify home page, 18 Dec 2026.',
-    us: 'Visits to my store, December 1 to 18 against November 1 to 18. Shopify home page, Dec 18, 2026.',
+    au: 'Visits to my store, 1 to 29 December against 1 to 29 November. Shopify home page, 29 Dec 2026.',
+    us: 'Visits to my store, December 1 to 29 against November 1 to 29. Shopify home page, Dec 29, 2026.',
   },
 }
 
-// NEWEST READING, shown under Gen Retro Games in Recent work. Read 26 Dec 2026
-// (dropship-lab/genretro-seo/convert-2026-12-26/reports.txt):
-//   Shopify report, visits per day, people only (no bots): 1 to 26 Dec adds up to 1,395. The 26th was part-way through.
-//   Search Console, 29 Nov to 24 Dec: 702 clicks, 33.2K impressions.
-// This report counts more visits than the home page card above (937 against 723 for 1 to 18 Dec), so never
-// compare 1,395 with the 72 for November or work out a percentage from the two.
+// Shown under Gen Retro Games in Recent work. Visits are the card above. Google is Search Console, read 26 Dec 2026,
+// 29 Nov to 24 Dec: 702 clicks, 33.2K impressions (dropship-lab/genretro-seo/convert-2026-12-26/reports.txt).
 const now = (visits, google, read) => ({
-  figures: [['1,395', `visits, ${visits}`], ['702', `clicks from Google, ${google}`], ['33.2K', 'times shown in Google, same dates']],
-  source: `My own store, not a client. From Shopify and Google Search Console, read ${read}. Results vary.`,
+  figures: [[count(ALL_VISITS.after), `visits, ${visits}`], ['702', `clicks from Google, ${google}`], ['33.2K', 'times shown in Google, same dates']],
+  source: `My own store, not a client. ${read} Results vary.`,
   cta: 'See the SEO results',
   href: '#seo-proof',
 })
 export const STORE_NOW = {
-  au: now('1 to 26 Dec 2026', '29 Nov to 24 Dec', '26 Dec 2026'),
-  us: now('Dec 1 to 26, 2026', 'Nov 29 to Dec 24', 'Dec 26, 2026'),
+  au: now('1 to 29 Dec 2026', '29 Nov to 24 Dec', 'Shopify, read 29 Dec 2026. Google Search Console, read 26 Dec 2026.'),
+  us: now('Dec 1 to 29, 2026', 'Nov 29 to Dec 24', 'Shopify, read Dec 29, 2026. Google Search Console, read Dec 26, 2026.'),
 }
 
 const GOOGLE_CLICKS_SHOT = 'merchant-center-clicks-28d.png'
@@ -69,8 +70,8 @@ export const HOME_SHOT_FILES = [ALL_VISITS.shot, GOOGLE_CLICKS_SHOT]
 // pairs cover different dates. The value is printed at the end of each bar, so bars are measured against the track
 // less 56px for it.
 export const barWidth = (n, max) => `calc((100% - 56px) * ${(n / max).toFixed(4)})`
-const bars = (labels) => [
-  { group: 'Visits from Google search', before: ['The 30 days before', 36], after: ['Last 30 days', 422] },
+const bars = (labels, to) => [
+  { group: 'Visits from Google search', before: ['The 30 days before', 36], after: [`30 days to ${to}`, 422] },
   { group: 'All visits to the store', before: [labels[0], ALL_VISITS.before], after: [labels[1], ALL_VISITS.after] },
 ].map((b) => ({ ...b, max: Math.max(b.before[1], b.after[1]) }))
 
@@ -92,15 +93,15 @@ const shots = (captions) => Object.fromEntries(Object.entries(captions).map(([fi
 export const PROOF_AU = {
   eyebrow: 'My own store, not a client',
   title: 'Visits from Google search: 36 to 422 in 30 days',
-  intro: 'Gen Retro Games is my own online store. I did its SEO myself, the same work I offer you. These numbers come from its Shopify admin and from Google, read on 18 Dec 2026.',
+  intro: 'Gen Retro Games is my own online store. I did its SEO myself, the same work I offer you. These numbers come from its Shopify admin and from Google, read from 16 to 29 Dec 2026.',
   kpis: [
-    ['+1,072%', 'visits from Google search: 36 to 422, last 30 days against the 30 before'],
+    ['+1,072%', 'visits from Google search: 36 to 422, the 30 days to 18 Dec against the 30 before'],
     [ALL_VISITS.change, ALL_VISITS.kpi.au],
     ['$0', 'spent on Google ads'],
   ],
   chartTitle: 'Visits to the store',
-  bars: bars(ALL_VISITS.labels.au),
-  source: `Shopify admin of Gen Retro Games, read 18 Dec 2026. Visits from Google search: 18 Nov to 18 Dec against 18 Oct to 17 Nov 2026, which Shopify rounds to 1.1K%. ${ALL_VISITS.source.au} Shopify calls visits "sessions". Google ads: Google Merchant Center, read 16 Dec 2026, shows 0 ad clicks and $0.00 cost.`,
+  bars: bars(ALL_VISITS.labels.au, '18 Dec'),
+  source: `Shopify admin of Gen Retro Games. Visits from Google search: read 18 Dec 2026, 18 Nov to 18 Dec against 18 Oct to 17 Nov 2026, which Shopify rounds to 1.1K%. ${ALL_VISITS.source.au} Shopify calls visits "sessions". Google ads: Google Merchant Center, read 16 Dec 2026, shows 0 ad clicks and $0.00 cost.`,
   scTitle: 'Google Search Console',
   sc: { when: '29 Nov to 16 Dec 2026', figures: [['470', 'clicks'], ['24.2K', 'times shown in Google'], ['8.3', 'average position']] },
   scNote: 'Search Console was only set up at the end of November, so there is nothing earlier to compare with. One guide, on free games for the handheld the store sells, brought 115 clicks in the 28 days to mid-December.',
@@ -119,10 +120,10 @@ export const PROOF_AU = {
 
 export const PROOF_US = {
   ...PROOF_AU,
-  intro: 'Gen Retro Games is my own online store in Australia. I did its SEO myself, the same work I offer you. These numbers come from its Shopify admin and from Google, read on Dec 18, 2026.',
-  kpis: [PROOF_AU.kpis[0], [ALL_VISITS.change, ALL_VISITS.kpi.us], PROOF_AU.kpis[2]],
-  bars: bars(ALL_VISITS.labels.us),
-  source: `Shopify admin of Gen Retro Games, read Dec 18, 2026. Visits from Google search: Nov 18 to Dec 18 against Oct 18 to Nov 17, 2026, which Shopify rounds to 1.1K%. ${ALL_VISITS.source.us} Shopify calls visits "sessions". Google ads: Google Merchant Center, read Dec 16, 2026, shows 0 ad clicks and $0.00 cost.`,
+  intro: 'Gen Retro Games is my own online store in Australia. I did its SEO myself, the same work I offer you. These numbers come from its Shopify admin and from Google, read from Dec 16 to 29, 2026.',
+  kpis: [[PROOF_AU.kpis[0][0], 'visits from Google search: 36 to 422, the 30 days to Dec 18 against the 30 before'], [ALL_VISITS.change, ALL_VISITS.kpi.us], PROOF_AU.kpis[2]],
+  bars: bars(ALL_VISITS.labels.us, 'Dec 18'),
+  source: `Shopify admin of Gen Retro Games. Visits from Google search: read Dec 18, 2026, Nov 18 to Dec 18 against Oct 18 to Nov 17, 2026, which Shopify rounds to 1.1K%. ${ALL_VISITS.source.us} Shopify calls visits "sessions". Google ads: Google Merchant Center, read Dec 16, 2026, shows 0 ad clicks and $0.00 cost.`,
   sc: { ...PROOF_AU.sc, when: 'Nov 29 to Dec 16, 2026' },
   shots: shots({
     'shopify-google-search-30d.png': 'Visits by where they came from, last 30 days against the 30 before. Shopify admin, Gen Retro Games, Dec 18, 2026.',

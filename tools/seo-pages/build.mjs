@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, STAND_LINE, HUB_SHOTS } from './content.mjs'
 import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
 import { SETUP_GUIDES } from './guides-setup.mjs'
-import { PROOF_AU, PROOF_SHOT_FILES, barWidth } from '../../src/seo-proof.js'
+import { PROOF_AU, PROOF_SHOT_FILES, barWidth, count } from '../../src/seo-proof.js'
 import { EXAMPLES, cover } from '../../src/examples.js'
 
 const GUIDES = [...SETUP_GUIDES, ...WEBSITE_GUIDES]
@@ -306,7 +306,7 @@ function proofSection(p, smsBody) {
           <!--proof-shot:${file}--><figure class="pf-shot"><a href="/proof/${file}"><img src="/proof/${file}" alt="${esc(p.shots[file].alt)}" loading="lazy" decoding="async" /></a><figcaption>${esc(p.shots[file].caption)}</figcaption></figure><!--/proof-shot-->`).join('')
   const bars = p.bars.map((b) => `
             <div class="pf-group"><p class="pf-group-t">${esc(b.group)}</p>${[b.before, b.after].map(([label, n], i) => `
-              <div class="pf-row"><span class="pf-label">${esc(label)}</span><span class="pf-track"><span class="${i ? 'pf-bar' : 'pf-bar was'}" aria-hidden="true" style="width:${barWidth(n, b.max)}"></span><span class="pf-val">${n}</span></span></div>`).join('')}
+              <div class="pf-row"><span class="pf-label">${esc(label)}</span><span class="pf-track"><span class="${i ? 'pf-bar' : 'pf-bar was'}" aria-hidden="true" style="width:${barWidth(n, b.max)}"></span><span class="pf-val">${count(n)}</span></span></div>`).join('')}
             </div>`).join('')
   return `
     <section class="sp-sec sp-alt" id="proof">

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useForm } from '@formspree/react'
 import { AU, US, EMAIL, PHONE } from './home-copy.js'
 import { chooseRegion, sendToRegion } from './region.js'
-import { HOME_SHOT_FILES, barWidth } from './seo-proof.js'
+import { HOME_SHOT_FILES, barWidth, count } from './seo-proof.js'
 import TradeBoard from './TradeBoard.jsx'
 import ExampleWall from './ExampleWall.jsx'
 import RecentWork from './RecentWork.jsx'
@@ -307,7 +307,7 @@ function ProofCard({ p }) {
             {[b.before, b.after].map(([label, n], i) => (
               <div className="pf-row" key={label}>
                 <span className="pf-label">{label}</span>
-                <span className="pf-track"><span className={i ? 'pf-bar' : 'pf-bar was'} aria-hidden="true" style={{ width: barWidth(n, b.max) }} /><span className="pf-val">{n}</span></span>
+                <span className="pf-track"><span className={i ? 'pf-bar' : 'pf-bar was'} aria-hidden="true" style={{ width: barWidth(n, b.max) }} /><span className="pf-val">{count(n)}</span></span>
               </div>
             ))}
           </div>
