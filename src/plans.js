@@ -66,7 +66,7 @@ export function pricing(region) {
         best: 'Work that sells on looks: builders, salons, cafes, landscapers, gyms.',
       },
       {
-        name: 'Custom', what: 'Designed from a blank page around what you want.', see: ['#custom', 'See custom examples'], from: true, figure: usd(custom.from), per: 'once, with the first year included',
+        name: 'Custom', what: 'Designed from a blank page around what you want.', see: ['#custom', 'How Custom works'], from: true, figure: usd(custom.from), per: 'once, with the first year included',
         sum: 'A fixed price in writing first. Half once you like your homepage, half when the site goes live.', cta: 'Tell me what you want', href: '#contact',
         gets: 'Designed from a blank page: an online shop, bookings, 3D or film. Live on the date in your quote.',
         ways: [

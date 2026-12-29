@@ -750,7 +750,7 @@ export const ROUTES = [
   US_ROUTE,
   { path: 'free-sample', title: 'See your site first. Free sample homepage for your trade | On The Edge', desc: 'Tell me your trade and suburb and I build a homepage for your business, free, within two business days. See it on your phone before you pay anything.' },
   { path: 'free-ad', title: 'See your ad first. A free ad video for your business | On The Edge', desc: 'A free short ad video for your business, made before you pay anything. Then an Ad Pack of three videos and three images for $249 once if you want more.' },
-  { path: 'examples', title: 'Website examples by trade and price | On The Edge', desc: `See what a ${FOUND_OWN}, ${STAND_OWN} or custom website looks like. Example sites for builders, plumbers, electricians, cafes, salons and more. Open any of them.`, image: 'examples/previews/electrician-desk.jpg' },
+  { path: 'examples', title: 'Website examples by trade and price | On The Edge', desc: `See what a ${FOUND_OWN} and a ${STAND_OWN} website look like. Example sites for builders, plumbers, electricians, cafes, salons and more. Open any of them.`, image: 'examples/previews/electrician-desk.jpg' },
   { path: 'review-card', title: 'Free Google review QR card maker for your business | On The Edge', desc: 'Make a printable QR card that takes customers straight to your Google review form. Free, made in your browser.' },
   { path: 'refer', title: 'Refer a tradie, get $250 | On The Edge', desc: 'Know a business that needs a website? I pay $250 for each business you refer that signs up, paid after their second monthly payment.' },
   { path: 'privacy', title: 'Privacy policy | On The Edge', desc: 'How On The Edge collects, uses and protects your information.' },

@@ -3,7 +3,7 @@
 import { US_PRICES, usd } from './region.js'
 import { pricing } from './plans.js'
 import { PROOF_AU, PROOF_US } from './seo-proof.js'
-import { SIMPLE, US_SIMPLE, SHOPS } from './examples.js'
+import { SIMPLE, US_SIMPLE } from './examples.js'
 
 export const PHONE = '+61468825328'
 export const EMAIL = 'ontheedgeai@ontheedgeau.com'
@@ -22,7 +22,7 @@ export const AU = {
   },
   samplesTitle: 'See what you get for each price',
   samplesIntro: 'Open any of them and have a play. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your suburbs and your prices.',
-  examples: { simple: SIMPLE, custom: SHOPS },
+  examples: { simple: SIMPLE },
   steps: [
     ['You text your trade and suburb', 'Or fill in the free sample form. Nothing else is needed. I start from your Google listing and your Facebook page.'],
     ['I build your homepage, free', 'Within two business days you get a link. It opens a real homepage for your business on your phone.'],
@@ -109,7 +109,7 @@ export const US = {
   },
   samplesTitle: 'See what you get for each price',
   samplesIntro: 'Open any of them and have a play. Get Found and Stand Out show made-up businesses, so you can see the work before you ask. Yours would carry your name, your service area and your prices.',
-  examples: { simple: US_SIMPLE, custom: SHOPS },
+  examples: { simple: US_SIMPLE },
   steps: [
     ['You tell me your trade and city', 'Use the form on this page. Nothing else is needed. I start from your Google listing and your Facebook page.'],
     ['I build your homepage first', 'Within two business days you get a link by email. It opens a real homepage for your business on your phone.'],

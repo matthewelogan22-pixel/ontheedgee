@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { EXAMPLES, WALL } from './examples.js'
-import { PlanTop, Tile, useFilms } from './PlanSamples.jsx'
+import { FromScratch, PlanTop, Tile, useFilms } from './PlanSamples.jsx'
 
-// The examples on the homepage: each plan, what it costs, and six of the sites it buys. The full list is at /examples.
-export default function ExampleWall({ examples, tiers }) {
+// The examples on the homepage: each plan, what it costs, and six of the sites it buys (Custom has none, on purpose). The full list is at /examples.
+export default function ExampleWall({ examples, tiers, us }) {
   const box = useRef(null)
   useFilms(box)
   const [found, stand, custom] = tiers
@@ -24,8 +24,7 @@ export default function ExampleWall({ examples, tiers }) {
       </div>
       <div className="ps" id="custom">
         <PlanTop plan={custom} />
-        <div className="ps-wall two">{examples.custom.map((s) => <Tile key={s.key} site={s} />)}</div>
-        <p className="ps-more"><span>Both are my own online shops, open for orders. Want something else? <a href="#contact">Tell me what you want</a></span></p>
+        <FromScratch href="#contact" us={us}>Tell me what you want</FromScratch>
       </div>
     </div>
   )

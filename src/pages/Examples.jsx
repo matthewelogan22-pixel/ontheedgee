@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SiteHead, SiteFoot } from '../Chrome.jsx'
-import { PlanTop, Shot, Tile, useFilms } from '../PlanSamples.jsx'
-import { EXAMPLES, SIMPLE, SHOPS, wantsStill } from '../examples.js'
+import { FromScratch, PlanTop, Shot, Tile, useFilms } from '../PlanSamples.jsx'
+import { EXAMPLES, SIMPLE, wantsStill } from '../examples.js'
 import { AU, PHONE } from '../home-copy.js'
 import { pricing } from '../plans.js'
 import './examples.css'
@@ -36,9 +36,9 @@ const CLIENT = AU.work.find((w) => w.key === 'gc-massage')
 const TEXT = `sms:${PHONE}?&body=${encodeURIComponent("Hi Matt, I've been looking at your example sites. My business is ")}`
 const byKey = (list, key) => list.find((s) => s.key === key)
 const PLANS = [
-  { id: 'simple', plan: found, count: `${SIMPLE.length} examples`, site: byKey(SIMPLE, 'builder') },
-  { id: 'animated', plan: stand, count: `${EXAMPLES.length} examples`, site: byKey(EXAMPLES, 'builder'), moves: true },
-  { id: 'custom', plan: custom, count: `${SHOPS.length} examples`, site: byKey(SHOPS, 'oldfriend') },
+  { id: 'simple', plan: found, see: `See ${SIMPLE.length} examples`, site: byKey(SIMPLE, 'builder') },
+  { id: 'animated', plan: stand, see: `See ${EXAMPLES.length} examples`, site: byKey(EXAMPLES, 'builder'), moves: true },
+  { id: 'custom', plan: custom, see: 'What you can ask for' },
 ]
 
 export default function Examples() {
@@ -84,17 +84,17 @@ export default function Examples() {
         <div className="ch-hero">
           <div className="ch-wrap">
             <h1>See what each price gets you.</h1>
-            <p className="lede">Three kinds of website, and every example I have of each. Open any of them and have a play.</p>
+            <p className="lede">Every example site I have, sorted by price. Open any of them and have a play.</p>
             <ul className="ex-pick">
-              {PLANS.map(({ id, plan, count, site, moves }) => (
+              {PLANS.map(({ id, plan, see, site, moves }) => (
                 <li key={id}>
                   <a href={`#${id}`}>
-                    <Shot site={site} moves={moves} lazy={false} />
+                    {site ? <Shot site={site} moves={moves} lazy={false} /> : <span className="blank" aria-hidden="true">Your idea here</span>}
                     <span className="words">
                       <b>{plan.name}</b>
                       <span className="big">{plan.ways[0].big} <span>once</span></span>
                       <span className="or">{plan.from ? 'Fixed price in writing first' : `or ${plan.setup}, then ${plan.ways[1].big} a month`}</span>
-                      <span className="n">See {count}</span>
+                      <span className="n">{see}</span>
                     </span>
                   </a>
                 </li>
@@ -141,8 +141,7 @@ export default function Examples() {
 
           <section className="ps" id="custom">
             <PlanTop plan={custom} included="/#price" />
-            <div className="ps-wall two">{SHOPS.map((s) => <Tile key={s.key} site={s} />)}</div>
-            <p className="ps-more"><span>Both are my own online shops, open for orders. Want 3D, film, bookings or a quote calculator? <a href={TEXT}>Text me what you want</a></span></p>
+            <FromScratch href={TEXT}>Text me what you want</FromScratch>
           </section>
 
           <section className="ex-client">

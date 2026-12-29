@@ -23,21 +23,40 @@ export function PlanTop({ plan, included = '#price' }) {
   )
 }
 
+// Custom has no ready-made examples. It says so, and says what you can ask for.
+export function FromScratch({ href, us, children }) {
+  return (
+    <div className="ps-scratch">
+      <div>
+        <p className="h">No examples here, because every one is different.</p>
+        <p>Custom means fully {us ? 'customized' : 'customised'}. I start with a blank page and design it around your business and what you want it to do, so nobody else has the same site. You see your homepage before you pay anything.</p>
+        <a className={children.startsWith('Text') ? 'ch-btn' : 'hm-btn'} href={href}>{children}</a>
+      </div>
+      <ul aria-label="What you can ask for">
+        <li>An online shop</li>
+        <li>Bookings and deposits</li>
+        <li>3D and film</li>
+        <li>A quote calculator</li>
+        <li>Your own idea</li>
+      </ul>
+    </div>
+  )
+}
+
 export function Shot({ site, moves, lazy = true }) {
   return (
     <span className="ps-pic" data-film={moves ? site.key : undefined}>
       <picture>
         <source media="(max-width: 760px)" srcSet={site.phone} width="560" height="1006" />
-        <img src={site.desk} width="1100" height="688" alt={site.shop ? `${site.trade}, an online shop` : `Example website for ${site.name}, ${site.trade.toLowerCase()}`} loading={lazy ? 'lazy' : undefined} decoding="async" />
+        <img src={site.desk} width="1100" height="688" alt={`Example website for ${site.name}, ${site.trade.toLowerCase()}`} loading={lazy ? 'lazy' : undefined} decoding="async" />
       </picture>
     </span>
   )
 }
 
 export function Tile({ site, moves, id, hidden }) {
-  const away = site.shop ? { target: '_blank', rel: 'noreferrer' } : {}
   return (
-    <a className="ps-tile" id={id} href={site.href} hidden={hidden} {...away}>
+    <a className="ps-tile" id={id} href={site.href} hidden={hidden}>
       <Shot site={site} moves={moves} />
       <span className="ps-cap"><b>{site.trade}</b><span>{site.name}</span></span>
     </a>

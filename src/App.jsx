@@ -184,13 +184,13 @@ function Shorts() {
 }
 
 function Samples() {
-  const { samplesTitle, samplesIntro, examples, price } = useCopy()
+  const { region, samplesTitle, samplesIntro, examples, price } = useCopy()
   return (
     <section className="hm-samples" id="samples">
       <div className="hm-wrap">
         <h2>{samplesTitle}</h2>
         <p className="intro">{samplesIntro}</p>
-        <ExampleWall examples={examples} tiers={price.tiers} />
+        <ExampleWall examples={examples} tiers={price.tiers} us={region === 'us'} />
       </div>
     </section>
   )

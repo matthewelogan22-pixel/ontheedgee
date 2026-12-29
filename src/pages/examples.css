@@ -9,6 +9,8 @@
 .ex-pick { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 28px); margin: clamp(28px, 2.8vw, 46px) 0 0; padding: 0; }
 .ex-pick a { display: block; color: #fff; text-decoration: none; }
 .ex-pick .words { display: block; padding-top: 16px; }
+/* Custom has no example to show, so its card is an empty page */
+.ex-pick .blank { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #fff; color: var(--ink); font: 500 clamp(28px, 2.9vw, 48px)/1.05 var(--display); letter-spacing: -0.034em; text-align: center; }
 .ex-pick b { display: block; font: 500 clamp(24px, 1.9vw, 30px)/1.15 var(--display); letter-spacing: -0.025em; }
 .ex-pick .big { display: block; margin-top: 6px; font: 500 clamp(32px, 3vw, 48px)/1.05 var(--display); letter-spacing: -0.034em; }
 .ex-pick .big span { font: 500 19px/1 var(--text); letter-spacing: 0; color: var(--on-dark); }
@@ -64,6 +66,7 @@
   .ex-pick { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
   .ex-pick a { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
   .ex-pick .words { padding: 0; }
+  .ex-pick .blank { aspect-ratio: 4 / 5; padding: 10px; font-size: 21px; line-height: 1.15; }
   .ex-pick b { font-size: 21px; }
   .ex-pick .big { margin-top: 2px; font-size: 30px; }
   .ex-pick .big span, .ex-pick .or { font-size: 15px; }

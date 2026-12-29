@@ -28,7 +28,7 @@ const STAGES = [
 const PLANS = [
   { key: 'found', name: 'Get Found', price: '$299 at launch, then $79 a month', period: 'Clean and simple. No lock-in: cancel any time on 30 days’ notice, with no exit fee', see: ['/#simple', 'See simple examples'] },
   { key: 'stand', name: 'Stand Out', price: '$699 at launch, then $129 a month', period: 'Animated, and built around your trade. No lock-in: cancel any time on 30 days’ notice, with no exit fee', see: ['/#animated', 'See animated examples'], rec: true },
-  { key: 'custom', name: 'Custom', price: 'From $4,500 once', period: 'Designed around what you want. A fixed price in writing first, with the first year included', see: ['/#custom', 'See custom examples'] },
+  { key: 'custom', name: 'Custom', price: 'From $4,500 once', period: 'Designed around what you want. A fixed price in writing first, with the first year included', see: ['/#custom', 'How Custom works'] },
 ]
 const ROWS = [
   ['How it adds up', '$378 for the first month. $1,247 for a full year', '$828 for the first month. $2,247 for a full year', 'Half once you like your homepage, half when the site goes live. After the first year, $99 a month or host it yourself'],

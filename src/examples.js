@@ -38,11 +38,7 @@ export const US_SIMPLE = [
   us('pool-service', 'Pool service', 'Kingfisher Pool Care'),
   us('concrete', 'Concrete', 'Bobolink Concrete'),
 ]
-// Matt's own two shops (Custom)
-export const SHOPS = [
-  { key: 'oldfriend', trade: 'Up, Old Friend', name: 'Gear for older dogs', href: 'https://upoldfriend.com', desk: '/img/work/oldfriend-desk.webp', phone: '/img/work/oldfriend-phone.webp', shop: true },
-  { key: 'r36s', trade: 'Gen Retro Games', name: 'Handheld consoles', href: 'https://genretrogames.com/pages/r36s', desk: '/img/work/r36s-desk.webp', phone: '/img/work/r36s-phone.webp', shop: true },
-]
+// Custom has no examples on purpose: every one is made from scratch (see FromScratch in PlanSamples.jsx).
 
 // Animated ones (Stand Out): public/examples, copied in by tools/examples/import.mjs.
 // verb goes on the board: 13 letters or fewer.
