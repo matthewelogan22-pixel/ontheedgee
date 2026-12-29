@@ -89,6 +89,131 @@
       "source": "/list/:page*",
       "destination": "/:page*?utm_source=directory&utm_medium=listing",
       "permanent": false
+    },
+    {
+      "source": "/simple",
+      "destination": "/#simple",
+      "permanent": false
+    },
+    {
+      "source": "/animated",
+      "destination": "/#animated",
+      "permanent": false
+    },
+    {
+      "source": "/prices",
+      "destination": "/#price",
+      "permanent": false
+    },
+    {
+      "source": "/mechanic",
+      "destination": "/preview/sample-mobile-mechanic.html",
+      "permanent": false
+    },
+    {
+      "source": "/driving",
+      "destination": "/preview/sample-driving-school.html",
+      "permanent": false
+    },
+    {
+      "source": "/groomer",
+      "destination": "/preview/sample-dog-groomer.html",
+      "permanent": false
+    },
+    {
+      "source": "/concreter",
+      "destination": "/preview/sample-concreter.html",
+      "permanent": false
+    },
+    {
+      "source": "/removalist",
+      "destination": "/preview/sample-removalist.html",
+      "permanent": false
+    },
+    {
+      "source": "/roofer",
+      "destination": "/preview/sample-roofer.html",
+      "permanent": false
+    },
+    {
+      "source": "/pest",
+      "destination": "/preview/sample-pest-control.html",
+      "permanent": false
+    },
+    {
+      "source": "/pool",
+      "destination": "/preview/showcase-pool-care.html",
+      "permanent": false
+    },
+    {
+      "source": "/plumber",
+      "destination": "/examples/plumber",
+      "permanent": false
+    },
+    {
+      "source": "/builder",
+      "destination": "/examples/builder",
+      "permanent": false
+    },
+    {
+      "source": "/cafe",
+      "destination": "/examples/cafe",
+      "permanent": false
+    },
+    {
+      "source": "/cleaner",
+      "destination": "/examples/cleaner",
+      "permanent": false
+    },
+    {
+      "source": "/electrician",
+      "destination": "/examples/electrician",
+      "permanent": false
+    },
+    {
+      "source": "/painter",
+      "destination": "/examples/painter",
+      "permanent": false
+    },
+    {
+      "source": "/landscaper",
+      "destination": "/examples/landscaper",
+      "permanent": false
+    },
+    {
+      "source": "/hair",
+      "destination": "/examples/hair",
+      "permanent": false
+    },
+    {
+      "source": "/barber",
+      "destination": "/examples/barber",
+      "permanent": false
+    },
+    {
+      "source": "/beauty",
+      "destination": "/examples/beauty",
+      "permanent": false
+    },
+    {
+      "source": "/massage",
+      "destination": "/examples/massage",
+      "permanent": false
+    },
+    {
+      "source": "/gym",
+      "destination": "/examples/gym",
+      "permanent": false
+    },
+    {
+      "source": "/tattoo",
+      "destination": "/examples/tattoo",
+      "permanent": false
+    },
+    {
+      "source": "/restaurant",
+      "destination": "/examples/restaurant",
+      "permanent": false
     }
   ],
   "rewrites": [

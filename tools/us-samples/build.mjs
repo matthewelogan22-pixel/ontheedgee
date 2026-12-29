@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BANNED, WORDS } from './words.mjs'
+import { addNote, stripNote, BAR_ROOM } from '../examples/note.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const preview = path.join(here, '..', '..', 'public', 'preview')
@@ -29,7 +30,7 @@ for (const name of fs.readdirSync(path.join(here, 'tables'))) {
   if (only && only !== trade) continue
   const t = (await import(`./tables/${name}`)).default
   const out = `us-${trade}.html`
-  let html = fs.readFileSync(path.join(preview, t.source), 'utf8').replace(/\r\n/g, '\n')
+  let html = stripNote(fs.readFileSync(path.join(preview, t.source), 'utf8').replace(/\r\n/g, '\n'))
 
   // Photos are embedded in the page. Take them out while the words change.
   const photos = []
@@ -66,6 +67,7 @@ for (const name of fs.readdirSync(path.join(here, 'tables'))) {
     const file = t.photos?.[n]
     return file ? 'data:image/jpeg;base64,' + fs.readFileSync(path.join(here, 'photos', file)).toString('base64') : photos[n - 1]
   })
+  html = addNote(html, { plan: 'Get Found', region: 'us', barRoom: BAR_ROOM.includes(t.source.replace('.html', '')) })
   fs.writeFileSync(path.join(preview, out), html.replace(/\n/g, '\r\n'))
   console.log(`${out} ${Math.round(html.length / 1024)} KB, ${t.swaps.length} swaps`)
 }

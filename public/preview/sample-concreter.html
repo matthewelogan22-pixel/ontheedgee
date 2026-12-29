@@ -766,5 +766,50 @@
 </script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- sample note: start (tools/examples/note.mjs) -->
+<style>
+.ote-line{all:initial;display:block;box-sizing:border-box;position:relative;z-index:1;width:100%;background:#15181c;color:#e9ebee;font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:26px 22px 28px}
+.ote-line div{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.ote-line p{all:unset;display:block;flex:1 1 420px;max-width:62ch}
+.ote-line b{font-weight:650;color:#fff}
+.ote-line span{display:flex;flex-wrap:wrap;gap:10px}
+.ote-line a{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid #59616b;color:#fff;font-weight:600;white-space:nowrap}
+.ote-line a:first-child{background:#fff;color:#15181c;border-color:#fff}
+.ote-line a:hover{border-color:#fff}
+.ote-line a:focus-visible{outline:3px solid #8ab8ff;outline-offset:2px}
+@media (max-width:760px){.ote-line{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
+@media print{.ote-line{display:none}}
+</style>
+<aside class="ote-line" aria-label="About this sample site"><div><p><b>This is a Get Found sample, and the business is made up.</b> One like it is $299 when it goes live, then $79 a month. You see your own homepage before you pay anything.</p><span><a href="tel:+61468825328">Call Matt</a><a href="sms:+61468825328?&amp;body=Hi%20Matt%2C%20I%20was%20looking%20at%20one%20of%20your%20sample%20websites.%20My%20business%20is%3A%20">Text</a><a href="https://ontheedge.app/#price">All prices</a></span></div></aside>
+<script>
+(function () {
+  // Only the made-up numbers and address are caught. Matt's own links, and anything else on the page, work as normal.
+  var FAKE = /^(tel|sms|mailto):(\+?61491570|0491570|\+?1\d{3}555|\d{3}555|[^?]*@example\.com)/i, box, last;
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || !document.body.attachShadow) return;
+  function make() {
+    var host = document.createElement('div'); host.className = 'ote-box'; document.body.appendChild(host);
+    var root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>:host{all:initial}dialog{box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;border:0;border-radius:14px;padding:26px 24px 22px;background:#fff;color:#15181c;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 24px 70px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(12,14,17,.62)}h2{margin:0 0 8px;font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.01em}p{margin:0 0 12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}a.main{grid-column:1/-1}a,button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 12px;border-radius:9px;border:1.5px solid #15181c;background:#fff;color:#15181c;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;width:100%}.main{background:#15181c;color:#fff}.quiet{border-color:#b9c0c8;font-weight:600}a:focus-visible,button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}</style>'
+      + '<dialog aria-labelledby="t"><h2 id="t">This is a sample site</h2><p id="what"></p><p>I&rsquo;m Matt Logan, a web designer on the Gold Coast, and I built it. One like it is $299 when it goes live, then $79 a month. An animated one is $699 when it goes live, then $129 a month.</p><p>You see your own homepage before you pay anything.</p><div class="row"><a class="main" href="tel:+61468825328">Call 0468 825 328</a><a href="sms:+61468825328?&amp;body=Hi%20Matt%2C%20I%20was%20looking%20at%20one%20of%20your%20sample%20websites.%20My%20business%20is%3A%20">Text me</a><button class="quiet" type="button">Keep looking</button></div></dialog>';
+    var d = root.querySelector('dialog');
+    root.querySelector('button').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () { if (last && last.focus) last.focus({ preventScroll: true }); });
+    return { d: d, what: root.getElementById('what') };
+  }
+  // The page's own code can call this too, for buttons that open a message without a link.
+  window.oteSample = function (kind, from) {
+    box = box || make(); last = from || document.activeElement;
+    box.what.textContent = 'The business and its contact details are made up. On your site, this button would ' + (kind === 'tel' ? 'ring your phone.' : kind === 'sms' ? 'text your phone.' : 'send you an email.');
+    if (!box.d.open) box.d.showModal();
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'), m = a && FAKE.exec(a.getAttribute('href').replace(/[\s()-]/g, ''));
+    if (!m) return;
+    e.preventDefault(); window.oteSample(m[1].toLowerCase(), a);
+  }, true);
+})();
+</script>
+<!-- sample note: end -->
 </body>
 </html>
