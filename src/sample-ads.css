@@ -1,0 +1,55 @@
+/* The sample ads: a generic feed post around each one, the moving wall on /free-ad and the strip on the homepage.
+   Square corners like the rest of the site; only the round initial and nothing else is curved. */
+.ad-loop { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #17181a; }
+.ad-loop img, .ad-loop video { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; }
+.ad-loop video { opacity: 0; }
+.ad-loop video.on { opacity: 1; }
+
+.ad-feed, .ad-pictures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 52px) clamp(18px, 2vw, 32px); margin-top: clamp(32px, 4vw, 56px); }
+.ad-item { margin: 0; min-width: 0; }
+.ad-item figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font: 500 20px/1.2 var(--display); letter-spacing: -0.015em; }
+.ad-item figcaption span { font: 400 16px/1.5 var(--text); letter-spacing: 0; color: var(--muted); }
+.ad-post { display: flex; flex-direction: column; background: #fff; color: #14161c; }
+.ad-post p { margin: 0; }
+.ad-post b, .ad-post p span { display: block; }
+.ad-post b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-post p span { font-size: 15px; color: #4a4e57; }
+.ad-post .who { display: flex; align-items: center; gap: 12px; padding: 16px 16px 0; font-size: 17px; line-height: 1.3; }
+.ad-post .who p { min-width: 0; }
+.ad-post .who i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font: 700 20px/1 var(--display); }
+.ad-post .say { padding: 12px 16px 14px; font-size: 17px; line-height: 1.4; min-height: calc(2.8em + 26px); }
+.ad-post .media video { display: block; width: 100%; aspect-ratio: 4 / 5; background: #17181a; }
+.ad-post .media button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; cursor: pointer; }
+.ad-post .go { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 14px; background: #14161c; color: #fff; font: 700 16px/1 var(--text); transition: background-color .16s; }
+.ad-post .media button:hover .go { background: var(--accent); }
+.ad-post .end { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; background: #f3f4f3; font-size: 17px; line-height: 1.3; }
+.ad-post .end p { min-width: 0; }
+.ad-post .btn { flex: none; padding: 9px 14px; background: #dcdedd; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ad-pictures img { display: block; width: 100%; height: auto; }
+
+/* top of /free-ad */
+.ad-wall { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; height: clamp(560px, 52vw, 760px); overflow: hidden; }
+.ad-wall > div { display: grid; gap: 14px; align-content: start; }
+.ad-wall > div:nth-child(1) { margin-top: -7%; }
+.ad-wall > div:nth-child(2) { margin-top: -62%; }
+.ad-wall > div > img { display: block; width: 100%; height: auto; }
+
+/* homepage */
+.ad-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 18px); }
+.ad-strip > * { display: block; }
+
+@media (max-width: 1000px) {
+  .ad-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .ad-feed, .ad-pictures { display: flex; gap: 14px; margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gut); scrollbar-width: none; }
+  .ad-feed::-webkit-scrollbar, .ad-pictures::-webkit-scrollbar, .ad-strip::-webkit-scrollbar { display: none; }
+  .ad-feed .ad-item { flex: 0 0 min(82vw, 350px); scroll-snap-align: start; }
+  .ad-pictures .ad-item { flex: 0 0 min(70vw, 300px); scroll-snap-align: start; }
+  .ad-wall { height: 108vw; max-height: 560px; margin-inline: calc(var(--gut) * -1); padding: 0 10px; gap: 10px; }
+  .ad-wall > div { gap: 10px; }
+  .ad-wall > div:nth-child(1) { margin-top: 0; }
+  .ad-wall > div:nth-child(2) { margin-top: -38%; }
+  .ad-strip { display: flex; gap: 10px; margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gut); scrollbar-width: none; }
+  .ad-strip > * { flex: 0 0 min(64vw, 280px); scroll-snap-align: start; }
+}

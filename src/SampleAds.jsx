@@ -1,0 +1,98 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { keepMotion, wantsStill } from './examples.js'
+import { AD_POSTS, AD_PICTURES } from './sample-ads.js'
+import './sample-ads.css'
+
+// The sample ads on /free-ad and the homepage. Each one shows a still first, then a short silent clip while it is on the
+// screen (not for anyone who has animations switched off). The full ad, with sound, only loads when it is tapped.
+function Loop({ id, alt = '' }) {
+  const box = useRef(null)
+  useEffect(() => {
+    if (location.hash.includes('motion')) keepMotion()
+    else if (wantsStill()) return undefined
+    const el = box.current
+    let v
+    const seen = new IntersectionObserver(([{ isIntersecting }]) => {
+      if (!isIntersecting) { v?.pause(); return }
+      if (!v) {
+        v = document.createElement('video')
+        v.muted = true; v.loop = true; v.playsInline = true
+        v.setAttribute('aria-hidden', 'true')
+        v.src = `/social/ads/${id}-loop.mp4`
+        v.onplaying = () => v.classList.add('on')
+        el.append(v)
+      }
+      v.play().catch(() => {})
+    }, { threshold: 0.35 })
+    seen.observe(el)
+    return () => { seen.disconnect(); v?.remove() }
+  }, [id])
+  return <span className="ad-loop" ref={box}><img src={`/social/ads/${id}.jpg`} width="720" height="900" alt={alt} loading="lazy" decoding="async" /></span>
+}
+
+function Post({ ad, on, play }) {
+  return (
+    <figure className="ad-item">
+      <div className="ad-post">
+        <div className="who">
+          <i style={{ background: ad.colour, color: ad.ink }} aria-hidden="true">{ad.name[0]}</i>
+          <p><b>{ad.name}</b><span>Sponsored</span></p>
+        </div>
+        <p className="say">{ad.say}</p>
+        <div className="media">
+          {on
+            ? <video controls autoPlay playsInline poster={`/social/ads/${ad.id}.jpg`} src={`/social/ads/${ad.id}.mp4`} aria-label={`Sample ad for a made-up ${ad.trade.toLowerCase()}`} />
+            : (
+              <button type="button" onClick={play} aria-label={`Play the ${ad.trade.toLowerCase()} sample ad with sound`}>
+                <Loop id={ad.id} />
+                <span className="go"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="currentColor" /></svg>Play</span>
+              </button>
+            )}
+        </div>
+        <div className="end">
+          <p><b>{ad.head}</b><span>{ad.sub}</span></p>
+          <span className="btn" aria-hidden="true">{ad.button}</span>
+        </div>
+      </div>
+      <figcaption>{ad.trade}<span>{ad.secs} seconds</span></figcaption>
+    </figure>
+  )
+}
+
+export function AdFeed() {
+  const [on, setOn] = useState(null)
+  return <div className="ad-feed">{AD_POSTS.map((ad) => <Post key={ad.id} ad={ad} on={on === ad.id} play={() => setOn(ad.id)} />)}</div>
+}
+
+export function AdPictures() {
+  return (
+    <div className="ad-pictures">
+      {AD_PICTURES.map((p) => (
+        <figure className="ad-item" key={p.id}>
+          <img src={`/social/ads/picture-${p.id}.jpg`} width="864" height="1080" alt={p.alt} loading="lazy" decoding="async" />
+          <figcaption>{p.trade}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+// Two columns of ads that run off the edge of the dark panel at the top of /free-ad.
+export function AdWall() {
+  return (
+    <div className="ad-wall" aria-hidden="true">
+      <div><Loop id="mechanic" /><img src="/social/ads/picture-dog.jpg" width="864" height="1080" alt="" decoding="async" /><Loop id="barber" /></div>
+      <div><img src="/social/ads/picture-pizza.jpg" width="864" height="1080" alt="" decoding="async" /><Loop id="driving" /><Loop id="couch" /></div>
+    </div>
+  )
+}
+
+// The row on the homepage. The button above it goes to the same page, so the tiles stay out of the tab order.
+export function AdStrip({ ids, to }) {
+  return (
+    <div className="ad-strip" aria-hidden="true">
+      {ids.map((id) => (to ? <Link key={id} to={to} tabIndex={-1}><Loop id={id} /></Link> : <span key={id}><Loop id={id} /></span>))}
+    </div>
+  )
+}

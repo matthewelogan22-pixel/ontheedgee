@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useForm } from '@formspree/react'
 import { SiteFoot, SiteHead } from '../Chrome.jsx'
+import { AdFeed, AdPictures, AdWall } from '../SampleAds.jsx'
 import '../free-sample.css'
 
 const PHONE = '+61468825328'
@@ -9,18 +10,9 @@ const EMAIL = 'ontheedgeai@ontheedgeau.com'
 const FORMSPREE = 'mgogwzrb'
 const TEXT_BODY = "Hi Matt, I'd like a free ad video. My business is "
 
-const SAMPLE_ADS = [
-  { id: 'mechanic', label: 'Mobile mechanic' },
-  { id: 'groomer', label: 'Dog groomer' },
-  { id: 'concreter', label: 'Concreter' },
-  { id: 'cleaner', label: 'End of lease cleaner' },
-  { id: 'driving', label: 'Driving school' },
-  { id: 'pest', label: 'Pest control' },
-]
-
 const STEPS = [
   ['You answer five questions by text', 'The job you want more of, your offer or price, your suburbs, how people should contact you, and one thing customers like about you.'],
-  ['I make your first video, free', 'About 20 seconds, upright for phones, with captions and sound. It uses your name, your words and your own photos or clips.'],
+  ['I make your first video, free', 'About 15 seconds, sized for phones, with captions and sound. It uses your name, your words and your own photos or clips.'],
   ['You watch it on your phone', 'Like it, and the rest of the pack follows. Don’t like it, and you pay nothing.'],
 ]
 
@@ -34,7 +26,7 @@ const FAQS = [
   ['Do I have to film anything?', 'No. A few short phone clips of you on the job make the ads work better, and I send a ten-minute shot list if you want to. If you can’t, I use the photos already on your Facebook page, with your OK.'],
   ['How many leads will I get?', 'I can’t tell you, and nobody honestly can. I promise the work: ads made for your business that you see before they run. What they bring in depends on your offer, your area and your budget.'],
   ['Who pays for the ad spend?', 'You do, straight to Facebook, on your own card in your own ad account. My fee is separate and fixed. The account stays yours if we stop.'],
-  ['Is the voice a real person?', 'The voice and music are made with AI tools. Everything said in the ad comes from you: your prices, your services, your reviews. Nothing is made up, and no fake customers or results are shown.'],
+  ['Is the voice a real person?', 'The voice is made with an AI tool, and the music is made for the ad. Everything said in the ad comes from you: your prices, your services, your reviews. Nothing is made up, and no fake customers or results are shown.'],
   ['Do I need a website first?', 'No. An ad can send people to call, text or message you. If you want a site as well, I build those too, and you see a free sample before you pay.'],
 ]
 
@@ -86,24 +78,19 @@ export default function FreeAd() {
             <p>A free short ad video for your business, made for Facebook and Instagram. Pay nothing unless you want the rest.</p>
             <MobileForm id="fa-mobile-top" subject="Free ad video request (free-ad page, top)" button="Get my free ad" className="fs-hero-form" />
           </div>
-          <div className="fs-hero-pics" aria-hidden="true">
-            {['cleaner', 'groomer', 'pest'].map((k) => <img key={k} src={`/social/sample-ad-${k}.jpg`} alt="" decoding="async" />)}
-          </div>
+          <AdWall />
         </div>
       </div>
 
-      <section className="fs-section wrap" id="samples">
-        <h2>Here&rsquo;s the kind of ad you get.</h2>
-        <p className="fa-lede">
-          Six sample ads, each for a made-up business. Tap one to play it with sound. Yours uses your name, your prices and your own photos or clips.
-        </p>
-        <div className="fa-strip">
-          {SAMPLE_ADS.map((v) => (
-            <figure key={v.id}>
-              <video controls preload="none" playsInline poster={`/social/sample-ad-${v.id}.jpg`} src={`/social/sample-ad-${v.id}.mp4`} aria-label={`Sample ad for a made-up ${v.label.toLowerCase()}`} />
-              <figcaption>{v.label}</figcaption>
-            </figure>
-          ))}
+      <section className="fa-samples" id="samples">
+        <div className="wrap">
+          <h2>Here&rsquo;s the kind of ad you get.</h2>
+          <p className="fa-lede">
+            Six sample ads, each for a made-up business. Tap one to play it with sound. The clips here are licensed stock footage. Yours uses your name, your prices and your own photos or clips.
+          </p>
+          <AdFeed />
+          <h3 className="fa-sub">Three pictures come in the pack too.</h3>
+          <AdPictures />
         </div>
       </section>
 

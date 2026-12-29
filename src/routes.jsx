@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import App from './App.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import Terms from './pages/Terms.jsx'
@@ -12,7 +13,24 @@ import Examples from './pages/Examples.jsx'
 // Shared by the browser entry (main.jsx) and the build-time prerender (entry-server.jsx).
 export const PRERENDER_ROUTES = ['/', '/us', '/privacy', '/terms', '/refer', '/free-sample', '/free-ad', '/review-card', '/examples']
 
+// A link to another page opens that page at its top. Without this it kept the scroll position of the page you left.
+// The back button is left to the browser, which remembers where you were.
+function useTopOfPage() {
+  const { pathname, hash } = useLocation()
+  const how = useNavigationType()
+  const last = useRef(pathname)
+  useLayoutEffect(() => {
+    if (last.current === pathname) return
+    last.current = pathname
+    if (how === 'POP') return
+    const to = hash && document.getElementById(hash.slice(1))
+    if (to) to.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash, how])
+}
+
 export default function AppRoutes() {
+  useTopOfPage()
   return (
     <Routes>
       <Route path="/" element={<App />} />

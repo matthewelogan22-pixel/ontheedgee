@@ -6,6 +6,7 @@ import { chooseRegion, sendToRegion } from './region.js'
 import { HOME_SHOT_FILES, barWidth } from './seo-proof.js'
 import TradeBoard from './TradeBoard.jsx'
 import ExampleWall from './ExampleWall.jsx'
+import { AdStrip } from './SampleAds.jsx'
 import './home.css'
 import './seo-proof.css'
 
@@ -151,11 +152,13 @@ function More() {
     <section className="hm-ads hm-more" id="more">
       <div className="hm-wrap">
         <h2>More ways I can help</h2>
-        <div className="rows">
+        <div className="three">
           {more.map((m) => (
-            <div className="row" id={m.id} key={m.id}>
-              <h3>{m.name}</h3><p className="price">{m.price}</p>
-              <p className="text">{m.text} <Cta className="link" href={m.href}>{m.cta}</Cta></p>
+            <div id={m.id} key={m.id}>
+              <h3>{m.name}</h3>
+              <p className="price">{m.price}</p>
+              <p className="text">{m.text}</p>
+              <Cta className="link" href={m.href}>{m.cta}</Cta>
             </div>
           ))}
         </div>
@@ -228,6 +231,12 @@ function How() {
   )
 }
 
+// On phones the detail under a plan sits behind a tap; on a computer the button is hidden and the detail always shows (home.css).
+function Fold({ children }) {
+  const [open, setOpen] = useState(false)
+  return <button type="button" className="fold" aria-expanded={open} onClick={() => setOpen(!open)}>{children}</button>
+}
+
 function Pricing() {
   const { price } = useCopy()
   return (
@@ -247,6 +256,7 @@ function Pricing() {
               </p>
               <p className="sum">{t.sum}</p>
               <Cta className={t.pick ? 'hm-btn' : 'hm-btn light'} href={t.href}>{t.cta}</Cta>
+              <Fold>What you get</Fold>
               <dl>{t.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               <p className="best"><b>Best for</b> {t.best}</p>
             </article>
@@ -257,6 +267,7 @@ function Pricing() {
             <h3>On all three</h3>
             <ul>{price.all.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
+          <Fold>Leaving, the 90-day promise, what you own and other costs</Fold>
           <dl>{price.terms.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </div>
         <div className="others">
@@ -381,11 +392,15 @@ function SeoProof() {
         <h2>{proof.title}</h2>
         <p className="pf-intro">{proof.intro}</p>
         <ProofCard p={proof} />
-        <HomeShots p={proof} />
-        <p className="pf-note">{proof.note}</p>
-        <div className="pf-acts">
-          <a className="hm-btn" href="#contact">{proof.cta}</a>
-          <a className="pf-link" href="/seo-for-small-business#proof">{proof.more}</a>
+        <div className="pf-end">
+          <HomeShots p={proof} />
+          <div>
+            <p className="pf-note">{proof.note}</p>
+            <div className="pf-acts">
+              <a className="hm-btn" href="#contact">{proof.cta}</a>
+              <a className="pf-link" href="/seo-for-small-business#proof">{proof.more}</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -412,20 +427,31 @@ function Seo() {
   )
 }
 
+// Four sample ads playing in a row. The American page has no ads page of its own, so its prices sit under the row.
 function Ads() {
   const { ads } = useCopy()
   return (
-    <section className="hm-ads" id="ads">
+    <section className="hm-adband" id="ads">
       <div className="hm-wrap">
-        <h2>Ads for your business</h2>
-        <p className="intro">A website waits to be found. Ads go and find people. I make short videos and images for Facebook and Instagram, and the first video is free.</p>
-        <div className="rows">
-          {ads.list.map(([name, price, text]) => (
-            <div className="row" key={name}><h3>{name}</h3><p className="price">{price}</p><p className="text">{text}</p></div>
-          ))}
+        <div className="top">
+          <h2>Ads for your business</h2>
+          <div>
+            <p>{ads.intro}</p>
+            <Cta href={ads.href}>{ads.cta}</Cta>
+          </div>
         </div>
-        <p className="note">{ads.note}</p>
-        <Cta href={ads.href}>{ads.cta}</Cta>
+        <AdStrip ids={['mechanic', 'groomer', 'detailer', 'couch']} to={ads.href.startsWith('/') ? ads.href : null} />
+        <p className="made-up">Sample ads for made-up businesses.</p>
+        {ads.list && (
+          <>
+            <dl>
+              {ads.list.map(([name, price, text]) => (
+                <div key={name}><dt>{name}<b>{price}</b></dt><dd>{text}</dd></div>
+              ))}
+            </dl>
+            <p className="note">{ads.note}</p>
+          </>
+        )}
       </div>
     </section>
   )
@@ -631,7 +657,7 @@ export default function App({ region = 'au' }) {
         <Pricing />
         <Work />
         {region === 'au' && <Proof />}
-        {region === 'us' ? <><Ads /><Seo /></> : <><SeoProof /><More /></>}
+        {region === 'us' ? <><Ads /><Seo /></> : <><Ads /><SeoProof /><More /></>}
         <About />
         <Faq />
         {region === 'us' ? <UsContact /> : <Contact />}

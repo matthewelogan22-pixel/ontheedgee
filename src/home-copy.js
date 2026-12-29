@@ -46,8 +46,7 @@ export const AU = {
   // The short list that replaces the long SEO, ads, videos and guides sections on the Australian page
   more: [
     { id: 'seo', name: 'More clicks without ads', price: 'fixed quote first', text: 'This is called SEO. I set up your Google profile, your titles and a page for each main job, so more people can find you. It takes months, and nobody can promise you first place.', cta: 'See how SEO works', href: '/seo-for-small-business' },
-    { id: 'ads', name: 'Facebook and Instagram ads', price: 'from $249 once', text: 'Three short videos, three images and the wording, ready to run. The first video is free. You pay Facebook for the ad spend on your own card.', cta: 'See sample ads and get a free one', href: '/free-ad' },
-    { id: 'win-back', name: 'Bring past customers back', price: 'from $99 a month', text: 'Some of your customers have already said yes to hearing from you. I write a short text and email inviting them back, send it for you and pass every reply straight to you. $199 for one campaign, or $99 a month for one every month. Texts cost about 6c each, at cost. Only people who agreed to get offers from you, and every message has an opt-out.', cta: 'Ask about a win-back campaign', href: '#contact' },
+    { id: 'win-back', name: 'Bring past customers back', price: 'from $99 a month', text: 'I write a short text and email inviting past customers back, send it, and pass every reply to you. $199 for one campaign, or $99 a month for one every month, plus about 6c a text. It only goes to people who agreed to get offers from you, and every message has an opt-out.', cta: 'Ask about a win-back campaign', href: '#contact' },
     { id: 'guides', name: 'Do it yourself', price: 'free', text: 'Step-by-step guides with short videos: your Google profile, your Facebook page and building your own website. No email address needed.', cta: 'See all the guides', href: '/guides' },
   ],
   // Numbers from my own store (src/seo-proof.js): a short block before "More ways I can help"
@@ -63,14 +62,10 @@ export const AU = {
     cta: 'See how SEO works',
     href: '/seo-for-small-business',
   },
+  // Prices for all three ad packs are on /free-ad
   ads: {
-    list: [
-      ['Ad Pack', '$249 once', 'Three short videos, three images and the wording, ready for you to run.'],
-      ['Ads Kickstart', '$399 once', 'The Ad Pack, plus I set up one campaign in your own ad account.'],
-      ['Ads Care', '$249 a month', 'I look after your ads every week. No lock-in.'],
-    ],
-    note: 'You pay Facebook for the ad spend on your own card. My fee is separate, and no GST is added.',
-    cta: 'See sample ads and get a free one',
+    intro: 'Short videos and pictures for Facebook and Instagram, made from your own photos and prices. Your first video is free. Three videos and three pictures are $249 once.',
+    cta: 'Watch the sample ads',
     href: '/free-ad',
   },
   about: {
@@ -144,6 +139,7 @@ export const US = {
     href: '#contact',
   },
   ads: {
+    intro: 'Short videos and pictures for Facebook and Instagram, made from your own photos and prices. Your first video is free.',
     list: [
       ['Ad Pack', `${usd(p.adPack)} once`, 'Three short videos, three images and the wording, ready for you to run.'],
       ['Ads Kickstart', `${usd(p.adsKickstart)} once`, 'The Ad Pack, plus I set up one campaign in your own ad account.'],

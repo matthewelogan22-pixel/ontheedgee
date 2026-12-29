@@ -7,7 +7,7 @@
   --ink: #14161c; --muted: #4a4e57; --panel: #17181a; --ground: #ecedec; --line: #cfd1d1; --accent: #1f55d6; --accent-dark: #17409f;
   --on-dark: #c3c6cb; --line-dark: #3a3c41;
   --display: "Red Hat Display", "Segoe UI", sans-serif; --text: "Red Hat Text", "Segoe UI", sans-serif;
-  --gut: clamp(20px, 3.4vw, 56px); --gap: clamp(76px, 9.5vw, 148px); --bar: 72px;
+  --gut: clamp(20px, 3.4vw, 56px); --gap: clamp(72px, 8.4vw, 128px); --bar: 72px;
   background: #fff; color: var(--ink); font-family: var(--text); font-size: 18px; line-height: 1.55; overflow-x: clip;
 }
 .hm *, .hm *::before, .hm *::after { box-sizing: border-box; }
@@ -161,6 +161,8 @@
 .hm-price .others .link { color: #fff; }
 .hm-price .others .link:hover { color: #a9c1fb; }
 
+.hm-price .fold { display: none; }
+
 /* real work: each picture runs off one side of the screen */
 .hm-work { padding: var(--gap) 0; }
 .hm-work .feat { display: grid; grid-template-columns: 63vw minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: end; margin-top: clamp(40px, 5vw, 84px); padding-right: var(--gut); }
@@ -187,15 +189,28 @@
 
 .hm .pf { --pf-card: var(--ground); }
 
-/* other ways to help, and the American ads and SEO sections */
+/* ads: four samples playing on the dark panel (tiles are in src/sample-ads.css) */
+.hm-adband { padding: var(--gap) 0; background: var(--panel); color: #fff; }
+.hm-adband .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 90px); align-items: end; margin-bottom: clamp(32px, 4vw, 64px); }
+.hm-adband .top p { color: var(--on-dark); max-width: 52ch; }
+.hm-adband .top .hm-btn { margin-top: 24px; }
+.hm-adband .made-up { margin-top: 14px; font-size: 16px; color: var(--on-dark); }
+.hm-adband dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 52px); margin-top: clamp(32px, 4vw, 56px); }
+.hm-adband dl div { padding-top: 18px; border-top: 1px solid var(--line-dark); }
+.hm-adband dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font: 500 clamp(20px, 1.6vw, 24px)/1.2 var(--display); letter-spacing: -0.02em; }
+.hm-adband dt b { font-weight: 500; }
+.hm-adband dd { margin-top: 8px; color: var(--on-dark); font-size: 17px; }
+.hm-adband .note { margin-top: 24px; font-size: 16px; color: var(--on-dark); }
+
+/* other ways to help, and the American SEO section */
 .hm-ads, .hm-seo { padding: var(--gap) 0; background: var(--ground); }
 .hm-seo { background: #fff; }
-.hm-ads .rows { margin-top: clamp(32px, 4vw, 64px); border-bottom: 1px solid var(--line); }
-.hm-ads .rows .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); gap: 6px clamp(20px, 3vw, 52px); align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); }
-.hm-ads .price { font: 500 22px/1.25 var(--display); letter-spacing: -0.02em; }
-.hm-ads .text { color: var(--muted); }
-.hm-ads .text .link { display: block; width: fit-content; }
-.hm-ads .note, .hm-seo .note { margin: 24px 0; max-width: 70ch; color: var(--muted); font-size: 16px; }
+.hm-ads .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 3.4vw, 60px); margin-top: clamp(32px, 4vw, 64px); }
+.hm-ads .three > div { display: flex; flex-direction: column; align-items: flex-start; padding-top: 22px; border-top: 3px solid var(--ink); }
+.hm-ads .price { margin-top: 6px; font: 500 22px/1.25 var(--display); letter-spacing: -0.02em; color: var(--accent); }
+.hm-ads .price::first-letter { text-transform: uppercase; }
+.hm-ads .text { flex: 1; margin: 14px 0 12px; color: var(--muted); }
+.hm-seo .note { margin: 24px 0; max-width: 70ch; color: var(--muted); font-size: 16px; }
 .hm-seo dl:not([class]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 2.8vw, 44px) clamp(24px, 4vw, 72px); margin: clamp(32px, 4vw, 64px) 0; }
 .hm-seo dl:not([class]) dt { font: 500 24px/1.2 var(--display); letter-spacing: -0.02em; }
 .hm-seo dl:not([class]) dd { margin-top: 6px; color: var(--muted); }
@@ -298,7 +313,7 @@
 }
 @media (max-width: 760px) {
   .hm { --bar: 62px; --gap: 60px; font-size: 17px; padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); background: var(--panel); }
-  .hm main > section:not([class*="hero"]):not(.hm-how):not(.hm-price):not(.hm-proof):not(.hm-ads):not(.hm-contact) { background-color: #fff; }
+  .hm main > section:not([class*="hero"]):not(.hm-how):not(.hm-price):not(.hm-proof):not(.hm-ads):not(.hm-adband):not(.hm-contact) { background-color: #fff; }
   .hm h2 { font-size: 37px; text-wrap: pretty; }
   .hm-head .hm-btn { display: none; }
   .hm-head .tel { font-size: 18px; }
@@ -323,8 +338,15 @@
   .hm-proof .copy { padding-bottom: 44px; }
   .hm-proof .pic { padding: 0; width: 78%; margin: 0 auto; }
   .hm .pf .pf-shots-home { display: none; }
-  .hm-ads .rows .row { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
-  .hm-ads .price { font-size: 17px; font-family: var(--text, inherit); font-weight: 500; letter-spacing: 0; color: var(--ink); }
+  .hm-adband .top, .hm-adband dl { grid-template-columns: minmax(0, 1fr); }
+  .hm-ads .three { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .hm-price .fold { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 14px 0; border: 0; border-top: 1px solid var(--line-dark); background: none; color: inherit; font: 700 17px/1.35 var(--text); text-align: left; cursor: pointer; }
+  .hm-price .fold::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 16px no-repeat; }
+  .hm-price .fold[aria-expanded="true"]::after { background: linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat; }
+  .hm-price .fold[aria-expanded="false"] + dl { display: none; }
+  .hm-price .tier .hm-btn { margin-bottom: 20px; }
+  .hm-price .all { gap: 0; }
+  .hm-price .all .fold + dl { padding: 8px 0 12px; }
   .hm-faq summary { min-height: 64px; }
   .hm-faq details p { padding-right: 0; }
   .hm-contact .big { font-size: clamp(42px, 13.2vw, 72px); }
