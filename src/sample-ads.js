@@ -15,3 +15,20 @@ export const AD_PICTURES = [
   { id: 'dog', trade: 'Dog groomer', alt: 'Sample picture ad for a made-up dog groomer: the same small dog soaking wet at 2:00pm and fluffy at 3:15pm. Same dog.' },
   { id: 'couch', trade: 'Couch cleaner', alt: 'Sample picture ad for a made-up couch cleaner: brown water in the machine’s tank. This came out of a “clean” couch.' },
 ]
+
+// The ads On The Edge made for itself, one per trade. Each one shows that trade's animated example site (key in examples.js).
+// Files: trade-<id>.mp4, trade-<id>-loop.mp4 and trade-<id>.jpg. Made in shorts-studio/ote-trade-ads-2026-12-29.
+export const AD_TRADES = [
+  { id: 'plumber', trade: 'Plumbers', secs: 15 },
+  { id: 'electrician', trade: 'Electricians', secs: 14 },
+  { id: 'builder', trade: 'Builders', secs: 14 },
+  { id: 'concreter', trade: 'Concreters', secs: 15 },
+  { id: 'cleaner', trade: 'Cleaners', secs: 15 },
+  { id: 'mechanic', trade: 'Mechanics', secs: 15 },
+  { id: 'hair', trade: 'Hairdressers', secs: 16 },
+  { id: 'cafe', trade: 'Cafes', secs: 15 },
+  { id: 'roofer', trade: 'Roofers', secs: 14 },
+  { id: 'painter', trade: 'Painters', secs: 15 },
+  { id: 'landscaper', trade: 'Landscapers', secs: 16 },
+  { id: 'removalist', trade: 'Removalists', secs: 15 },
+]

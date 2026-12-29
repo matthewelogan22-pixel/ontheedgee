@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { keepMotion, wantsStill } from './examples.js'
-import { AD_POSTS, AD_PICTURES } from './sample-ads.js'
+import { EXAMPLES, keepMotion, wantsStill } from './examples.js'
+import { AD_POSTS, AD_PICTURES, AD_TRADES } from './sample-ads.js'
 import './sample-ads.css'
 
 // The sample ads on /free-ad and the homepage. Each one shows a still first, then a short silent clip while it is on the
@@ -31,6 +31,13 @@ function Loop({ id, alt = '' }) {
   return <span className="ad-loop" ref={box}><img src={`/social/ads/${id}.jpg`} width="720" height="900" alt={alt} loading="lazy" decoding="async" /></span>
 }
 
+// Only one ad with sound plays at a time.
+function hushOthers(e) {
+  document.querySelectorAll('video[controls]').forEach((v) => { if (v !== e.currentTarget) v.pause() })
+}
+
+const PlayMark = () => <span className="go"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="currentColor" /></svg>Play</span>
+
 function Post({ ad, on, play }) {
   return (
     <figure className="ad-item">
@@ -42,11 +49,11 @@ function Post({ ad, on, play }) {
         <p className="say">{ad.say}</p>
         <div className="media">
           {on
-            ? <video controls autoPlay playsInline poster={`/social/ads/${ad.id}.jpg`} src={`/social/ads/${ad.id}.mp4`} aria-label={`Sample ad for a made-up ${ad.trade.toLowerCase()}`} />
+            ? <video controls autoPlay playsInline onPlay={hushOthers} poster={`/social/ads/${ad.id}.jpg`} src={`/social/ads/${ad.id}.mp4`} aria-label={`Sample ad for a made-up ${ad.trade.toLowerCase()}`} />
             : (
               <button type="button" onClick={play} aria-label={`Play the ${ad.trade.toLowerCase()} sample ad with sound`}>
                 <Loop id={ad.id} />
-                <span className="go"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="currentColor" /></svg>Play</span>
+                <PlayMark />
               </button>
             )}
         </div>
@@ -63,6 +70,32 @@ function Post({ ad, on, play }) {
 export function AdFeed() {
   const [on, setOn] = useState(null)
   return <div className="ad-feed">{AD_POSTS.map((ad) => <Post key={ad.id} ad={ad} on={on === ad.id} play={() => setOn(ad.id)} />)}</div>
+}
+
+// The twelve ads for On The Edge itself, one per trade. No feed post around these: each ad already carries its own words.
+export function AdTrades() {
+  const [on, setOn] = useState(null)
+  return (
+    <div className="ad-trades">
+      {AD_TRADES.map(({ id, trade, secs }) => {
+        const file = `/social/ads/trade-${id}`
+        return (
+          <figure className="ad-item" key={id}>
+            {on === id
+              ? <video controls autoPlay playsInline onPlay={hushOthers} poster={`${file}.jpg`} src={`${file}.mp4`} aria-label={`The ad for ${trade.toLowerCase()}`} />
+              : (
+                <button type="button" onClick={() => setOn(id)} aria-label={`Play the ad for ${trade.toLowerCase()} with sound`}>
+                  <Loop id={`trade-${id}`} />
+                  <PlayMark />
+                </button>
+              )}
+            <figcaption>{trade}<span>{secs} seconds</span></figcaption>
+            <a href={EXAMPLES.find((e) => e.key === id).href} aria-label={`Open the website in the ad for ${trade.toLowerCase()}`}>Open its website</a>
+          </figure>
+        )
+      })}
+    </div>
+  )
 }
 
 export function AdPictures() {

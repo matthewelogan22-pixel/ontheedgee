@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useForm } from '@formspree/react'
 import { SiteFoot, SiteHead } from '../Chrome.jsx'
-import { AdFeed, AdPictures, AdWall } from '../SampleAds.jsx'
+import { AdFeed, AdPictures, AdTrades, AdWall } from '../SampleAds.jsx'
 import '../free-sample.css'
 
 const PHONE = '+61468825328'
@@ -69,7 +69,7 @@ export default function FreeAd() {
 
   return (
     <div className="fs fa">
-      <SiteHead links={[['#samples', 'Sample ads'], ['#price', 'Price'], ['#faq', 'Questions']]} cta={[smsHref(TEXT_BODY), 'Text me']} />
+      <SiteHead links={[['#samples', 'Sample ads'], ['#trades', 'Ads by trade'], ['#price', 'Price'], ['#faq', 'Questions']]} cta={[smsHref(TEXT_BODY), 'Text me']} />
 
       <div className="fs-hero">
         <div className="wrap">
@@ -92,6 +92,15 @@ export default function FreeAd() {
           <h3 className="fa-sub">Three pictures come in the pack too.</h3>
           <AdPictures />
         </div>
+      </section>
+
+      <section className="fs-section wrap" id="trades">
+        <h2>Twelve ads I made for my own business.</h2>
+        <p className="fa-lede">
+          One for each trade, to sell the websites I build. The businesses are made up, but the websites work, so open one and have a look. Tap an ad to play it with sound.
+        </p>
+        <AdTrades />
+        <p className="fa-note">House photo in the roofers ad by NJM2010 and Kgbo, CC BY-SA, changed.</p>
       </section>
 
       <section className="fs-section wrap">
