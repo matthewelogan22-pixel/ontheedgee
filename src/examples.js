@@ -46,6 +46,7 @@ const site = (key, verb, trade, name) => ({ key, verb, trade, name, href: `/exam
 
 export const EXAMPLES = [
   site('mechanic', 'fix cars', 'Mechanic', 'Kestrel Automotive'),
+  site('panel', 'fix dents', 'Panel beater', 'Gannet Smash Repairs'),
   site('hair', 'cut hair', 'Hairdresser', 'Avocet Hair'),
   site('electrician', 'wire houses', 'Electrician', 'Figbird Electrical'),
   site('restaurant', 'cook noodles', 'Restaurant', 'Brolga Noodle Bar'),

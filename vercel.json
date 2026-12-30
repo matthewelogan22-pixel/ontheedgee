@@ -146,6 +146,11 @@
       "permanent": false
     },
     {
+      "source": "/panelbeater",
+      "destination": "/examples/panel",
+      "permanent": false
+    },
+    {
       "source": "/plumber",
       "destination": "/examples/plumber",
       "permanent": false
