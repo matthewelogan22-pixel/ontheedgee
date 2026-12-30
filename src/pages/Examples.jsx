@@ -13,8 +13,9 @@ const TRADES = [
   ['Beauty, nails or tattoo', 'beauty', 'tattoo'],
   ['Builder', 'builder'],
   ['Cafe or restaurant', 'cafe', 'restaurant'],
+  ['Car detailer', 'detailer'],
   ['Cleaner', 'cleaner'],
-  ['Concreter', 'concreter'],
+  ['Concreter', 'concreter', 'polished'],
   ['Dentist', 'dentist'],
   ['Dog groomer', 'dog-groomer'],
   ['Driving school', 'driving-school'],
@@ -28,9 +29,10 @@ const TRADES = [
   ['Panel beater or smash repairs', 'panel', 'smash-repair'],
   ['Pest control', 'pest-control'],
   ['Plumber', 'plumber'],
-  ['Pool care', 'pool-care'],
+  ['Pool care', 'pool', 'pool-care'],
   ['Removalist', 'removalist'],
   ['Roofer', 'roofer'],
+  ['Welder or metal fabricator', 'welder'],
 ]
 const [found, stand, custom] = pricing('au').tiers
 const CLIENT = AU.work.find((w) => w.key === 'gc-massage')

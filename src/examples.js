@@ -47,6 +47,8 @@ const site = (key, verb, trade, name) => ({ key, verb, trade, name, href: `/exam
 export const EXAMPLES = [
   site('mechanic', 'fix cars', 'Mechanic', 'Kestrel Automotive'),
   site('panel', 'fix dents', 'Panel beater', 'Gannet Smash Repairs'),
+  site('detailer', 'wash cars', 'Car detailer', 'Rosella Car Detailing'),
+  site('pool', 'clean pools', 'Pool care', 'Grebe Pool Care'),
   site('hair', 'cut hair', 'Hairdresser', 'Avocet Hair'),
   site('electrician', 'wire houses', 'Electrician', 'Figbird Electrical'),
   site('restaurant', 'cook noodles', 'Restaurant', 'Brolga Noodle Bar'),
@@ -57,6 +59,8 @@ export const EXAMPLES = [
   site('roofer', 'fix roofs', 'Roofer', 'Osprey Roofing'),
   site('cafe', 'pour coffee', 'Cafe', 'Galah Bakery'),
   site('concreter', 'pour concrete', 'Concreter', 'Curlew Concreting'),
+  site('polished', 'polish floors', 'Polished concrete', 'Lapwing Polished Concrete'),
+  site('welder', 'weld gates', 'Metal fabricator', 'Goshawk Steel'),
   site('barber', 'do fades', 'Barber', 'Currawong Barbers'),
   site('cleaner', 'clean houses', 'Cleaner', 'Fairywren Cleaning'),
   site('gym', 'lift things', 'Gym', 'Cassowary Gym'),

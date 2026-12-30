@@ -236,7 +236,9 @@ h1{letter-spacing:-.02em}
 @media(hover:hover){.top nav a{transition:opacity .2s}.top nav:hover a:not(:hover){opacity:.55}}
 .top.solid{border-color:transparent}
 .top::before{content:"";position:absolute;z-index:-1;inset:0 0 -48px;background:linear-gradient(rgb(17 24 19/.82),rgb(17 24 19/.6) 50%,rgb(17 24 19/0));opacity:0;transition:opacity .35s;pointer-events:none} /* a soft shade under the words while the lawn slides away beneath them */
-.top.off:not(.solid)::before{opacity:1}
+.top:is(.off,.over):not(.solid)::before{opacity:1}
+.top.over::before{bottom:-14px}
+.hand{isolation:isolate}.hand::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--pad));top:calc(-3.6svh - var(--head));width:100vw;height:calc(var(--head) + 3.6svh + var(--h2)*2.6);background:linear-gradient(rgb(17 24 19/.5),rgb(17 24 19/.42) 62%,rgb(17 24 19/0))} /* the same shade, behind the line on the grass */
 html:not(.js,.live) .top{position:absolute} /* no scripts: nothing can turn the bar solid, so it leaves with the picture */
 
 /* the yard. "live" is set in the head when the page is going to move, so the first screen is right before the scripts at the end arrive */
@@ -1401,7 +1403,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
   const AT = [.012, .10, .268, .385, .552, .668]; let P = 0, G = null, dirty = true, now = -2;
   const words = (p) => {
     let n = -1; while (n < 5 && p > AT[n + 1]) n++; if (n !== now) { now = n; steps.forEach((s, i) => s.classList.toggle('on', i === Math.max(0, n))); box.classList.toggle('go', n > -1); }
-    box.classList.toggle('away', p > .783); box.classList.toggle('lawn', p > .926);
+    box.classList.toggle('away', p > .783); box.classList.toggle('lawn', p > .865); bar.classList.toggle('over', p > .8);
   };
   const plain = () => { G = null; cv.classList.remove('on'); box.classList.add('flat'); box.style.height = ''; };    // no 3D here: the finished yard as one picture
   // the picture is sliding away under the name and number: a soft shade for the lawn, whose line fades before it gets there; a solid bar if it is one still picture with all the words on it
@@ -1422,7 +1424,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
   });
 
   // the lawn: the mouse just passes over it, a finger draws when it moves sideways or rests first, and otherwise the page scrolls as usual
-  const at = (e) => { const r = cv.getBoundingClientRect(); G.lawn.touch(e.clientX - r.left, e.clientY - r.top); }, open = () => G && P > .90;
+  const at = (e) => { const r = cv.getBoundingClientRect(); G.lawn.touch(e.clientX - r.left, e.clientY - r.top); }, open = () => G && P > .88;
   pin.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && open()) at(e); }); pin.addEventListener('pointerleave', () => G && G.lawn.lift());
   let from = null; const over = () => { from = null; if (G) G.lawn.lift(); };
   pin.addEventListener('touchstart', (e) => { if (!open() || e.touches.length > 1) return over(); const f = e.touches[0]; from = { x: f.clientX, y: f.clientY, t: e.timeStamp, own: null }; at(f); }, { passive: true });

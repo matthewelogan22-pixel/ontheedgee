@@ -151,6 +151,26 @@
       "permanent": false
     },
     {
+      "source": "/detailer",
+      "destination": "/examples/detailer",
+      "permanent": false
+    },
+    {
+      "source": "/poolcare",
+      "destination": "/examples/pool",
+      "permanent": false
+    },
+    {
+      "source": "/polished",
+      "destination": "/examples/polished",
+      "permanent": false
+    },
+    {
+      "source": "/welder",
+      "destination": "/examples/welder",
+      "permanent": false
+    },
+    {
       "source": "/plumber",
       "destination": "/examples/plumber",
       "permanent": false

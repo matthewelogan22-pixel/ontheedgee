@@ -323,7 +323,7 @@ h2{line-height:1.16;letter-spacing:-.02em}
 .btn,.opts input:checked+span,.callbar a:nth-child(2){-webkit-text-stroke:.5px}
 
 /* prices: the room against the left edge, an ordinary table beside it */
-.prices{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5.6vw,96px);padding:var(--sp) var(--pad) 0 0}
+.prices{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5.6vw,96px);padding:var(--sp) var(--pad) 0 0}.move .prices{padding-top:calc(var(--sp)*.5)}
 .prices figure{position:relative;margin:0}.prices img{width:100%}
 @media (min-width:1001px){.prices img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 60%}}
 .menu2>p{max-width:44ch}.menu2>.note{max-width:none}
@@ -336,10 +336,10 @@ h2{line-height:1.16;letter-spacing:-.02em}
 .menu2 td.no{font-size:var(--small);color:var(--soft)}
 .menu2 .lk{margin-left:16px;color:var(--ink)}
 
-/* one breath: a brown wall until somebody presses it */
-.breath{position:relative;height:100vh;height:100svh;margin-top:var(--sp);overflow:hidden}
+/* one breath: a wall at dusk until somebody presses it */
+.breath{position:relative;height:100vh;height:100svh;margin-top:calc(var(--sp)*.6);overflow:hidden}
 .breath picture{display:block}.breath .wall,.veil{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.wall{object-fit:cover;pointer-events:none}
+.wall{object-fit:cover;pointer-events:none;clip-path:inset(1px 0)}
 .air{position:absolute;left:56%;right:var(--pad);top:clamp(calc(var(--head) + 36px),18vh,176px)}.live{display:flex;flex-direction:column;align-items:flex-start}
 .move .calm,.still .live,.still .veil,html:not(.js) .live,html:not(.js) .veil{display:none}
 .move .breath{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y;cursor:pointer}
@@ -1142,12 +1142,12 @@ function ropeFilm(k) {
   const near = (el, fn) => new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '900px 0px' }).observe(el);
   const sharp = (most) => Math.min(most, devicePixelRatio || 1);
 
-  /* ---- one breath: late sun spreads over the wall from where you press ---- */
+  /* ---- one breath: the wall in the last of the light, leaves moving on it; the sun comes back from where you press ---- */
   const sec = $('.breath'), veil = $('.veil', sec), wall = $('.wall', sec), btn = id('hold');
   if (!still) near(sec, () => {
     const g = veil.getContext('2d'), skin = document.createElement('canvas'), sg = skin.getContext('2d'), sun = document.createElement('canvas');
-    const words = { a: $('.tell .a', sec), in: id('in4'), out: id('out6'), one: id('one') }, BG = [70, 50, 44];
-    let w = 0, h = 0, W = 1, H = 1, im = null, rough = null, on = false, done = false, at = 0, x = 0, y = 0, R = 0, far = 1, open = 0, idle = 1, shade = 0, said = 'a', auto = false;
+    const words = { a: $('.tell .a', sec), in: id('in4'), out: id('out6'), one: id('one') }, BG = [70, 50, 44], DUSK = .5;
+    let w = 0, h = 0, W = 1, H = 1, im = null, rough = null, on = false, done = false, at = 0, x = 0, y = 0, R = 0, far = 1, open = 0, idle = 1, shade = .7, said = 'a', auto = false;
 
     // gum leaves outside the window: a few twigs, each drawn once, each swinging from where it hangs
     // [hangs at x, y, how long (parts of the picture), lean, leaf length, softness, strength, pace]
@@ -1192,11 +1192,11 @@ function ropeFilm(k) {
       g.clearRect(0, 0, w, h);
       if (shade > .01) { for (const s of twigs) { g.save(); g.globalAlpha = shade * s.dark; g.translate(s.x, s.y); g.rotate(.03 * Math.sin(t * s.pace + s.off) + .013 * Math.sin(t * s.pace * 2.3 + s.off * 2)); g.translate(-s.x, -s.y); g.drawImage(s.c, 0, 0); g.restore(); } g.globalCompositeOperation = 'destination-in'; g.drawImage(sun, 0, 0); g.globalCompositeOperation = 'source-over'; }
       if (open < .998) {
-        const D = im.data; for (let j = 0, o = 0; j < h; j++) { const py = (j + .5) * px, ya = py - y, yb = py - iy; for (let i = 0; i < w; i++, o += 4) {
+        const D = im.data; for (let j = 0, o = 0; j < h; j++) { const dusk = DUSK * ease(Math.min(j + .5, h - j - .5) / h / .2), py = (j + .5) * px, ya = py - y, yb = py - iy; for (let i = 0; i < w; i++, o += 4) {
           const qx = (i + .5) * px, xa = qx - x, xb = qx - ix, n = rough[j * w + i]; let v = 0;
           if (R > 1) { const u = (R - Math.sqrt(xa * xa + ya * ya) - n * amp * Math.min(1, R / side * 2)) / (soft * Math.min(1, .35 + R / side)); v = u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u); }
           if (ir > 4) { const u = (ir - Math.sqrt(xb * xb + yb * yb) - n * amp * .55) / (ir * .9), s = u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u); v = 1 - (1 - v) * (1 - s * .82); }
-          v = 1 - (1 - v) * (1 - open); const m = 4 * v * (1 - v); D[o] = BG[0] + 22 * m; D[o + 1] = BG[1] + 12 * m; D[o + 2] = BG[2] + 5 * m; D[o + 3] = 255 * (1 - v);
+          v = 1 - (1 - v) * (1 - open); const m = 4 * v * (1 - v); v = 1 - (1 - v) * (1 - dusk); D[o] = BG[0] + 22 * m; D[o + 1] = BG[1] + 12 * m; D[o + 2] = BG[2] + 5 * m; D[o + 3] = 255 * (1 - v);
         } }
         sg.putImageData(im, 0, 0); g.drawImage(skin, 0, 0);
       }
@@ -1206,7 +1206,7 @@ function ropeFilm(k) {
     fit(); wall.addEventListener('load', light); new ResizeObserver(fit).observe(sec); paint(0);
     MO.loop(sec, (dt, t) => {
       if (!w) return; if (on) { const s = (performance.now() - at) / 1000, r1 = far * .56; R = s < 4 ? 96 * (1 - Math.exp(-s * 5)) + (r1 - 96) * ease(s / 4) : r1 + (far - r1) * ease((s - 4) / 6); if (s >= 10) whole(); else if (s >= 4) say('out'); } else if (!done) R *= Math.exp(-dt * 3.4);
-      open += ((done ? 1 : 0) - open) * (1 - Math.exp(-dt * (done ? 2.4 : 3))); idle += ((on || done ? 0 : 1) - idle) * (1 - Math.exp(-dt * 1.6)); shade += ((done ? 1 : 0) - shade) * (1 - Math.exp(-dt * (done ? .7 : 4))); paint(t);
+      open += ((done ? 1 : 0) - open) * (1 - Math.exp(-dt * (done ? 2.4 : 3))); idle += ((on || done ? 0 : 1) - idle) * (1 - Math.exp(-dt * 1.6)); shade += ((done ? 1 : on ? .35 : .7) - shade) * (1 - Math.exp(-dt * (done ? .7 : 1.6))); paint(t);
     });
 
     // press: a finger, a mouse, the space bar, or one click from a switch or screen reader (then it runs by itself)

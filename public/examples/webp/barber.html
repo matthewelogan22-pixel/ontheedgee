@@ -377,8 +377,8 @@ select,input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea{p
 .floor canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ring{font-size:calc(var(--w)/5.168);font-weight:600;line-height:.7;letter-spacing:-.03em;margin-left:-.024em;white-space:nowrap}.ring span{letter-spacing:-.03em}
 .ring a{display:block;width:max-content;text-decoration:none}
-.ring+p{margin-top:calc(var(--bar) + .2em);font-size:var(--h3);line-height:1.35;text-wrap:balance}
-:is(#end.flat,html:not(.js) #end)>.pin{height:min(100svh - 60px,150vw)}:is(#end.flat,html:not(.js) #end) .floor{isolation:isolate}:is(#end.flat,html:not(.js) #end) .floor canvas{z-index:-1}:is(#end.flat,html:not(.js) #end) .floor{--w:calc((100cqw - 2*var(--pad))*.74);inset:0}:is(#end.flat,html:not(.js) #end) .ring+p{max-width:var(--w)}
+.floor .first{margin:0 0 calc(24px + 3.6cqw);font-size:var(--h3);line-height:1.35;text-wrap:balance}
+:is(#end.flat,html:not(.js) #end)>.pin{height:min(100svh - 60px,150vw)}:is(#end.flat,html:not(.js) #end) .floor{isolation:isolate}:is(#end.flat,html:not(.js) #end) .floor canvas{z-index:-1}:is(#end.flat,html:not(.js) #end) .floor{--w:calc((100cqw - 2*var(--pad))*.74);inset:0}:is(#end.flat,html:not(.js) #end) .floor .first{max-width:var(--w)}
 
 /* foot */
 .foot .ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--gap);margin-bottom:34px}
@@ -415,7 +415,7 @@ select,input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea{p
   #prices th,#prices td{height:clamp(27px,5.1svh,70px)}
   #prices .eg{position:absolute;right:0;bottom:100%;margin:0 0 calc(clamp(6px,1.6vw,18px) + 1px)}
   .ring{font-size:inherit;margin-left:0}.ring span{display:block;line-height:.7;font-size:calc(var(--w)/1.8);margin-left:-.024em}
-  .ring span+span{margin:var(--bar) 0 0 -.022em;font-size:calc(var(--w)/3.088)}.ring+p{margin-top:.9em}
+  .ring span+span{margin:var(--bar) 0 0 -.022em;font-size:calc(var(--w)/3.088)}.floor .first{margin-bottom:46px}
   :is(#end.flat,html:not(.js) #end) .floor{--w:calc((100cqw - 2*var(--pad))*.6)}
 }
 @media(max-width:760px){
@@ -603,8 +603,8 @@ select,input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea{p
 </section>
 <section class="scene" id="end" aria-label="Call the shop">
   <div class="pin"><div class="floor">
+    <p class="first">Ring before you leave home and we’ll tell you how long the wait is.</p>
     <p class="ring"><a href="tel:+61491570157"><span>0491</span> <span>570 157</span></a></p>
-    <p>Ring before you leave home and we’ll tell you how long the wait is.</p>
     <canvas aria-hidden="true"></canvas>
   </div></div>
 </section>
@@ -1319,19 +1319,19 @@ window.GO = (sec, pics, grid, film) => {
 // The last screen: what came off is all over the floor, and one push of the broom leaves the phone number.
 // Where every lock lies and how far ahead of the bristles it ends up is worked out once; the scroll only moves the broom.
 window.END = (sec, pics) => {
-  const floor = sec.querySelector('.floor'), cv = floor.querySelector('canvas'), num = MO.all('.ring span', floor), line = floor.querySelector('.ring+p'), { clamp, lerp } = MO;
+  const floor = sec.querySelector('.floor'), cv = floor.querySelector('canvas'), num = MO.all('.ring span', floor), line = floor.querySelector('.first'), { clamp, lerp } = MO;
   const PX = 2.42, BLOCK = 799, POLE = 620, IN = 1240;   // the broom picture: pixels to the mm, the middle of its head, the middle of its handle, its height
   let pic = null, art = null, p = 0;
-  // top of the capitals and foot of the letters: a one-line box, or the first line of a paragraph when told how tall its lines are
-  const cap = (el, tall) => { const r = el.getBoundingClientRect(), f = parseFloat(getComputedStyle(el).fontSize), y = r.top - floor.getBoundingClientRect().top + ((tall || r.height) - .92 * f) / 2 + .7 * f; return [y - .672 * f, y]; };
+  // top of the capitals and foot of the letters: a one-line box,
+  const cap = (el) => { const r = el.getBoundingClientRect(), f = parseFloat(getComputedStyle(el).fontSize), y = r.top - floor.getBoundingClientRect().top + (r.height - .92 * f) / 2 + .7 * f; return [y - .672 * f, y]; };
   const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
 
   function lay(w, h, d) {
     // as big as fits; the handle runs through a gap in the lettering, so it never covers a digit
     let s = Math.min(h * .76 / 450, w * .28 / 133); const two = () => cap(num[1])[0] > cap(num[0])[1];
     floor.style.setProperty('--bar', (62 / PX * s * 1.8).toFixed(1) + 'px');
-    const [a, b] = [cap(num[0]), cap(num[1])], t = cap(line, parseFloat(getComputedStyle(line).lineHeight)), foot = line.getBoundingClientRect().bottom - floor.getBoundingClientRect().top, y = two() ? (a[1] + b[0]) / 2 : (a[1] + t[0]) / 2;
-    const m = 10 + h * .012, half = Math.max(450 * s / 2, y - a[0] + m, foot - y + m); s = half / 225;
+    const [a, b] = [cap(num[0]), cap(num[1])], bar = 62 / PX * s * 1.8, foot = b[1], y = two() ? (a[1] + b[0]) / 2 : a[1] + bar * .5;
+    const m = 10 + h * .012, half = Math.max(y - a[0] + m, foot - y + m); s = half / 225;
     // the broom with a longer handle: the picture's own handle again, turned round, with a rounded end
     const long = Math.max(400, w * .62 / s), more = Math.max(0, long - BLOCK / PX), sx = s * d, k = sx / PX, M = Math.round(more * sx), bw = M + 959 * k, bh = IN * k, [bc, bx] = sheet(bw, bh), r = 31 * k, P = Math.round(640 * k);
     bx.save(); bx.beginPath(); bx.moveTo(bw, 0); bx.lineTo(bw, bh); bx.lineTo(M, bh); bx.lineTo(M, POLE * k + r); bx.lineTo(r * .8, POLE * k + r); bx.ellipse(r * .8, POLE * k, r * .8, r, 0, Math.PI / 2, Math.PI * 1.5); bx.lineTo(M, POLE * k - r); bx.lineTo(M, 0); bx.closePath(); bx.clip();
