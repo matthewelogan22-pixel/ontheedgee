@@ -198,7 +198,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -446,6 +449,20 @@ select,input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea{p
 @media(max-width:760px) and (orientation:portrait) and (max-height:720px){.board .at{display:none}}
 @media(max-width:430px){#prices .eg span{display:none}}
 @media(max-width:340px){.board [data-open],#prices .eg{font-size:15px}}
+/* an upright phone: "Who's next?" stays shaved in the hair at the top, the clippers work below it and never cross it, and the prices come up where the hair was */
+@media (max-width:760px) and (max-aspect-ratio:105/100){
+  .move #scene>.pin{height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .move #scene .stage{--room:calc(100lvh - 60px - var(--head));--t:16px;--lw:min(var(--w),calc(var(--room)*.56));--cut:calc(var(--t) + var(--lw)*.621 + 42px)}
+  .move .hair h1 span{font-size:calc(var(--lw)/2.861)}.move .hair h1 span+span{font-size:calc(var(--lw)/2.684)}
+  .move .words{bottom:calc(100lvh - 100svh + 16px)}
+  .move .words .say{font-size:20px;line-height:1.25}.move .words .say span{display:inline}
+  .move .clean{padding-top:var(--cut)}.move .sign{display:none}
+  .move .board{gap:0}.move .board h2{line-height:1.1}.move .board h2 b,.move .board h2 i{display:inline;font-size:clamp(24px,7.2cqw,32px);line-height:1.1;letter-spacing:-.02em;margin:0;text-transform:none}
+  .move .board .at{display:none}.move .board>div:first-child p{margin-top:2px}
+  .move #prices{margin-top:8px}.move #prices th,.move #prices td{height:clamp(25px,calc((var(--room) - var(--cut) - 100px)/8),46px)}
+  .move #prices .eg{margin-bottom:9px}
+}
+@media (max-width:760px) and (max-aspect-ratio:105/100) and (max-height:640px){.move .board>div:first-child p{display:none}.move #prices{margin-top:4px}.move #prices th,.move #prices td{height:clamp(24px,calc((var(--room) - var(--cut) - 58px)/8),46px)}}
 /* animations off: the first screen's words sit above the "Play the motion" button */
 @media(max-width:760px) and (min-height:521px) and (prefers-reduced-motion:reduce){html:not(.move) .words{bottom:76px}}
 /* a phone on its side */
@@ -656,7 +673,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -667,7 +684,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -675,8 +692,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -699,7 +720,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -848,12 +872,13 @@ window.HAIR = (K, pic, grid, patch = false) => {
   float left(vec2 r){ return textureLod(uCut,r/S,0.).r*35.5-1.5; }
   float off(vec2 r,float far){ return smoothstep(-1.2,1.2,far-left(r)); }
   float bare(vec2 q){ return -9.; }` : `
-  uniform float uF[6],uD[6],uT[3],uB[3];
+  uniform float uF[6],uD[6],uT[3],uB[3]; uniform vec2 uLid;   // uLid: nothing above here is cut (upright phones), 0 = no such line
   float row(vec2 q,int i){ float n=float(i),y=q.y+sin(q.x*.047+n*2.1)*.8+sin(q.x*.131+n*4.3)*.4; return min(uD[i]*(uF[i]-q.x),min(y-uT[i%3],uB[i%3]-y)); }
-  float cut(vec2 r){ return max(row(r,0),max(row(r,1),row(r,2))); }
+  float lid(float x,float at){ return at>0.?at-x:999.; }
+  float cut(vec2 r){ return min(lid(r.x,uLid.x),max(row(r,0),max(row(r,1),row(r,2)))); }
   float left(vec2 r){ return cut(r)>0.?0.:99.; }
   float off(vec2 r,float far){ return smoothstep(-.16,.16,cut(r)); }
-  float bare(vec2 q){ return max(row(q,3),max(row(q,4),row(q,5))); }`;
+  float bare(vec2 q){ return min(lid(q.x,uLid.y),max(row(q,3),max(row(q,4),row(q,5)))); }`;
 
   // 1. which strand is where: the picture's own light and dark, plus noise, followed along the direction of the hair
   const strands = K.target(480, 1024, true);
@@ -1021,6 +1046,10 @@ window.SCENE = (sec, pics, grid) => {
   const WIDE = [[2, -1, 0, .15], [1, 1, .165, .315], [0, -1, .33, .475], [0, 1, .535, .655], [1, -1, .67, .785], [2, 1, .8, .915]];
   const TALL = [[0, 1, .015, .16], [1, -1, .175, .32], [2, 1, .335, .475], [2, -1, .535, .655], [1, 1, .67, .785], [0, -1, .8, .915]];
   const LOW = [[1, -1, 0, .2], [0, 1, .22, .46], [0, -1, .54, .71], [1, 1, .73, .9]];
+  // an upright phone: the clippers go across, one block of the page at a time from the top: the heading first, then the prices two by two. Between cuts they glide back
+  // over the hair that is next, so what has been uncovered stays uncovered. In each: when they start back, when they cut
+  const held = MO.still ? {} : matchMedia('(max-width:760px) and (max-aspect-ratio:105/100)'), HELD = [[0, .045, .165], [.165, .225, .345], [.345, .405, .525], [.525, .585, .705], [.705, .765, .885]]; let phone = false, edge = 0, hide = 1, start = null;
+  const spot = (r, along, side) => r.held ? V.at(r.mid + side, along) : V.at(along, rows[r.row] + side);
   const tipAt = (r, t) => lerp(r.from, r.to, t * (.84 + .16 * t));
   const when = (r, x) => { let a = 0, b = 1; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if ((tipAt(r, m) - x) * r.dir < 0) a = m; else b = m; } return lerp(r.a, r.b, (a + b) / 2); };
   const dice = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
@@ -1033,9 +1062,17 @@ window.SCENE = (sec, pics, grid) => {
     const far = LONG * size + 8, list = n === 2 ? LOW : V.tall ? TALL : WIDE;
     runs = list.map(([row, dir, a, b], i) => ({ row, dir, a, b, long: i < n, from: dir < 0 ? V.x1 + 6 : V.x0 - 24, to: dir < 0 ? V.x0 - far : V.x1 + far }));
     if (!V.tall) { runs[0].from = lerp(V.x0, V.x1, .735); runs[0].begun = true; }
-    letters(); hair.grow(V, mask); if (heap) heap.free(); heap = K.target(V.res[0], V.res[1]); done = 0; scatter();
+    letters(); if (phone = !!held.matches && V.tall) strips(f); hair.grow(V, mask); if (heap) heap.free(); heap = K.target(V.res[0], V.res[1]); done = 0; scatter();
     words.style.cssText = ''; const w = words.getBoundingClientRect(), c = cv.getBoundingClientRect(); room = [w.left - c.left, w.right - c.left];
     was = -1; settle(); draw(); wake();
+  }
+  function strips(f) {
+    const box = cv.getBoundingClientRect(), foot = (e) => e.getBoundingClientRect().bottom - box.top, y = (v) => V.mm(0, v * f.d)[0], tr = MO.all('#prices tr', sec), lines = [sec.querySelector('.board>div'), tr[1], tr[3], tr[5]].map(foot);
+    const stop = foot(h1) + 30, said = words.getBoundingClientRect().top - box.top, cuts = [stop, ...lines, f.h]; edge = y(stop); size = Math.max(...lines.map((v, i) => v - cuts[i])) / 43.5 / V.s;
+    // they wait on the hair between the headline and the words, whole and touching neither
+    size = Math.min(size, (said - foot(h1) - 26) / 58 / V.s, f.w * .8 / 128 / V.s); start = { tip: V.y1 - (f.w / V.s - 128 * size) / 2, mid: y((foot(h1) + said) / 2 + 2) };
+    runs = HELD.map(([s, a, b], i) => ({ row: 0, dir: 1, s, a, b, long: true, held: true, from: V.y0 - 2, to: V.y1 + 3, mid: y((cuts[i] + cuts[i + 1]) / 2), foot: i < 4 ? y(cuts[i + 1] + 4) - 1.6 : -99 }));
+    let i = 1; while (i < 4 && cuts[i + 1] + 16 < said) i++; hide = lerp(runs[i - 1].a, runs[i - 1].b, .55);   // the words go just before the cut that would reach them
   }
   // the headline, drawn where the real h1 sits, tells the hair where it has been shaved
   function letters() {
@@ -1047,11 +1084,11 @@ window.SCENE = (sec, pics, grid) => {
   function scatter() {
     const R = dice(4177), k = V.s, wide = 66 * k, tall = 44 * k; bits = [];
     runs.forEach((r) => {
-      const a = r.dir < 0 ? Math.min(r.from, V.x1) : V.x0, b = r.dir < 0 ? V.x0 : V.x1, N = Math.round(Math.abs((r.begun ? V.x1 : a) - b) / (r.long ? V.tall ? 14 : 8 : 16));
+      const a = r.held ? V.y0 : r.dir < 0 ? Math.min(r.from, V.x1) : V.x0, b = r.held ? V.y1 : r.dir < 0 ? V.x0 : V.x1, a0 = r.begun ? V.x1 : a, N = Math.round(Math.abs(a0 - b) / (r.long ? V.tall ? 14 : 8 : 16));
       for (let j = 0; j < N; j++) {
-        const x = lerp(r.begun ? V.x1 : a, b, (j + .15 + R() * .7) / N), early = r.begun && x > r.from, ride = r.long ? 5 + R() * 19 : 3 + R() * 6;
-        const cut = early ? -1 : when(r, x), go = early ? (x - ride > r.from ? -1 : when(r, x - ride)) : when(r, clamp(x + r.dir * ride, -999, 999)), end = x + r.dir * ride;
-        const back = (r.long ? 9 + R() * 17 : 1 + R() * 8) * size, off = (R() - .5) * 33 * size, s = V.at(end - r.dir * back, rows[r.row] + off);
+        const x = lerp(a0, b, (j + .15 + R() * .7) / N), early = r.begun && (x - r.from) * r.dir < 0, ride = r.long ? 5 + R() * 19 : 3 + R() * 6;
+        const cut = early ? -1 : when(r, x), go = early ? ((x + r.dir * ride - r.from) * r.dir < 0 ? -1 : when(r, x + r.dir * ride)) : when(r, clamp(x + r.dir * ride, -999, 999)), end = x + r.dir * ride;
+        const back = (r.long ? 9 + R() * 17 : 1 + R() * 8) * size, off = (R() - .5) * 33 * size, s = spot(r, end - r.dir * back, off);
         bits.push({ r, cut, go, ride, back, off, sx: s[0] / V.d, sy: s[1] / V.d, cell: r.long ? Math.floor(R() * 12) : 12 + Math.floor(R() * 4), flip: R() < .5 ? -1 : 1, turn: (R() - .5) * 2.6, spin: (R() - .5) * 5, rest: (R() - .5) * (R() < .3 ? 1.9 : .9),
           grow: size * (r.long ? .5 + R() * .38 : .5 + R() * .4), tone: .8 + R() * .5, vx: (R() - .5) * 300 * k / 6, sway: 6 + R() * 14, beat: 4 + R() * 4, t: 0 });
       }
@@ -1095,7 +1132,7 @@ window.SCENE = (sec, pics, grid) => {
     let x, y, a, s = b.grow, flatten = 1; const { r } = b;
     if (b.t <= 0) {
       if (p < b.cut || p >= b.go) return; const on = clamp((p - b.cut) / Math.max(1e-6, b.go - b.cut));
-      const q = V.at(tip - r.dir * b.back * lerp(.6, 1, on), rows[r.row] + b.off * lerp(.8, 1, on)); x = q[0] / V.d; y = q[1] / V.d; a = b.turn * lerp(.4, 1, on); s *= lerp(.3, 1, Math.min(1, on * 2.2));
+      const q = spot(r, tip - r.dir * b.back * lerp(.6, 1, on), b.off * lerp(.8, 1, on)); x = q[0] / V.d; y = q[1] / V.d; a = b.turn * lerp(.4, 1, on); s *= lerp(.3, 1, Math.min(1, on * 2.2));
     } else {
       const t = b.t, w = MO.part(t / b.T, .5, 1); x = b.sx + b.side(t); y = Math.min(b.ly, b.sy + b.fall(t)); a = lerp(b.turn + b.spin * t, b.rest, w); x = lerp(x, b.lx, w); if (t >= b.T) { x = b.lx; y = b.ly; a = b.rest; } if (!r.long) flatten = lerp(1, .3, w);
     }
@@ -1122,15 +1159,32 @@ window.SCENE = (sec, pics, grid) => {
     gl.colorMask(true, true, true, true);
   }
 
+  // the phone's own frame: everything above the last cut is clean page, the block being cut is clean as far as the blade, and a hair's breadth of stubble runs along the edge
+  function drawHeld() {
+    let i = 0; while (i < 4 && p >= runs[i + 1].s) i++; const r = runs[i], over = i ? runs[i - 1].foot : edge, none = 9999, soft = (k) => k * k * (3 - 2 * k);
+    runs.forEach((q) => { q.tip = tipAt(q, clamp((p - q.a) / (q.b - q.a))); });
+    const F = [i ? over : none, p > r.a ? r.foot : none, none], vals = { uF: [...F, ...F.map((v) => v + 1.6)], uD: [-1, -1, -1, -1, -1, -1], uT: [-99, -99, 0], uB: [999, r.tip - 1.5 * size, 0], uLid: [edge, edge - 1.6] };
+    K.to(null); K.blend(false); hair.draw(V, mask, vals); K.blend(true);
+    hair.wisps(V, mask, vals, { ...area, cell: [.7, .42], len: [.4, 1.9, 1.5, .04], wide: .12, swing: .5, seg: 3, into: 1 });
+    const fringe = (x, y0, y1) => hair.wisps(V, mask, vals, { x0: x - 1.6, x1: x + .4, y0, y1, cell: [.5, .45], len: [.8, 3.4, 1.6, 0], wide: .14, swing: .7, seg: 4, cast: true });
+    if (i) fringe(over, p > r.a ? r.tip : V.y0 - 3, V.y1 + 3); if (p > r.a && i < 4) fringe(r.foot, V.y0 - 3, r.tip);
+    // back over the hair to the right-hand side, then across to the left; after the last cut they leave
+    const back = soft(clamp((p - r.s) / (r.a - r.s))), gone = i === 4 ? soft(clamp((p - r.b) / .07)) : 0; if (gone === 1) return;
+    const was = i ? runs[i - 1].to : start.tip, tip = p < r.a ? lerp(was, r.from, back) : r.tip + gone * 150 * size, mid = lerp(i ? runs[i - 1].mid : start.mid, r.mid, Math.min(1, back * 1.7)), lift = 1 + .05 * Math.sin(Math.PI * back);
+    const buzz = hot && p > r.a && p < r.b ? beat * .1 : 0, th = Math.sin(tip * .055 + i) * .03, C = Math.cos(th), Sn = Math.sin(th), rot = (a, b) => [-a * Sn - b * C, a * C - b * Sn], o = rot(-.3889 * 144 * size, .1 * 100 * size), m = V.at(mid + o[0] + buzz, tip + o[1]), A = V.turn(...rot(72 * size * lift, 0)), B = V.turn(...rot(0, 50 * size * lift));
+    K.add(m[0], m[1], A[0], A[1], B[0], B[1], [0, 0, 1, 1]); K.flush(clip, V.res);
+  }
+
   function draw() {
     const uF = [], uD = []; let on = null;
+    if (phone) drawHeld(); else {
     runs.forEach((r) => {
       const t = clamp((p - r.a) / (r.b - r.a)), begun = t > 0 || r.begun; r.tip = tipAt(r, t); if (begun && t < 1) on = r;
       // going with the hair the cut line trails under the body of the clippers, so nothing vanishes ahead of the blade
       const i = (r.long ? 0 : 3) + r.row; uD[i] = r.dir; uF[i] = begun ? r.tip - r.dir * (r.long && r.dir > 0 ? 11 : TEETH) * size : -r.dir * 999;
     });
     for (let i = 0; i < 6; i++) if (uD[i] === undefined) { uD[i] = 1; uF[i] = -999; }
-    const vals = { uF, uD, uT: top, uB: end };
+    const vals = { uF, uD, uT: top, uB: end, uLid: [0, 0] };
     K.to(null); K.blend(false); hair.draw(V, mask, vals); K.blend(true);
     // single strands along every edge that shows: round the letters, down over the mown strips, and over the teeth of the blade
     const whole = runs.filter((r) => r.long); if (p < whole[many - 1].b) {
@@ -1146,6 +1200,7 @@ window.SCENE = (sec, pics, grid) => {
       K.add(m[0], m[1], A[0], A[1], B[0], B[1], [0, 0, 1, 1]); K.flush(clip, V.res);
       if (on.long && dir < 0) hair.wisps(V, mask, vals, { x0: tip - 26 * size, x1: tip + 2 * size, y0: rows[on.row] - 23 * size, y1: rows[on.row] + 23 * size, cell: [2.6, 1.1], len: [6, 25, 1.5, .03], wide: .17, swing: .36, cast: true });
     }
+    }
     // the heap: locks that are down, in the order they fell, are kept as one picture
     let n = 0; while (n < bits.length && bits[n].t >= bits[n].T) n++;
     if (n < done) { done = Math.max(0, n - 12); K.to(heap); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); stack(0, done); }
@@ -1153,7 +1208,7 @@ window.SCENE = (sec, pics, grid) => {
     K.to(null); if (done) { K.add(V.res[0] / 2, V.res[1] / 2, V.res[0] / 2, 0, 0, V.res[1] / 2, [0, 1, 1, 0]); K.flush(heap, V.res); }
     for (let i = done; i < bits.length; i++) lock(bits[i], bits[i].r.tip); K.flush(locks, V.res);
     // the words lie on the hair, so they go with it
-    if (V.tall) { const o = 1 - MO.part(p, .004, .04); words.style.opacity = o; words.style.visibility = o ? '' : 'hidden'; }
+    if (V.tall) { const o = 1 - (phone ? MO.part(p, hide, hide + .04) : MO.part(p, .004, .04)); words.style.opacity = o; words.style.visibility = o ? '' : 'hidden'; }
     else { const x = V.at(runs[0].tip, 0)[0] / V.d, c = Math.max(0, room[1] - x); words.style.clipPath = c ? `inset(-9px ${c.toFixed(1)}px -9px -9px)` : ''; words.style.visibility = x < room[0] ? 'hidden' : ''; }
   }
   const tick = (now) => { const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; beat = -beat; const moving = step(dt); if (now - hot > 700) hot = 0; draw(); id = moving || hot ? requestAnimationFrame(tick) : 0; };
@@ -1165,7 +1220,7 @@ window.SCENE = (sec, pics, grid) => {
     hair = HAIR(K, pic.hair, grid); clip = K.tex(pic.clip, { premul: true }); locks = K.tex(pic.locks, { premul: true, fine: true }); shade = K.tex(pic.shade);
     layout(); new ResizeObserver(() => { if (V && (cv.clientWidth !== V.w || cv.clientHeight !== V.h)) layout(); }).observe(cv); sec.classList.add('ready');
   });
-  return Object.assign(MO.scene(sec, (v) => { p = v; wake(); }, { screens: 5, still: 0, speed: 10 }), { up, pile });
+  return Object.assign(MO.scene(sec, (v) => { p = v; wake(); }, { screens: held.matches ? 4.4 : 5, still: 0, speed: 10 }), { up, pile });
 };
 
 // Have a go: a band of the same long hair, and the visitor holds the clippers. All it keeps is a map of how long the hair is on every

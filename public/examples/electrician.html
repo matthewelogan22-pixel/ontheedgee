@@ -196,7 +196,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -263,6 +266,14 @@ h1,h2,.big{font-weight:300}h1,.big{font-size:var(--h1);line-height:1.09;letter-s
   .say{top:calc(var(--head) + 2px)}.c h1,.c .big{font-size:27px}.c p,.c .big+p,.c p+.eg{margin-top:8px;font-size:15px;max-width:13em}.c .btn,.c.home p{display:none}
   .plate{width:290px;bottom:16px}
   .mo-ask:not(.in-foot){left:50%;right:auto;translate:-50% 0}
+}
+.m{display:none}
+@media(max-width:760px) and (orientation:portrait){ /* upright phones: words in the sky, the whole house, a slim plate of switches */
+  .c h1,.c .big{font-size:clamp(33px,9.4vw,40px);line-height:1.06}
+  .c p,.c .big+p{margin-top:7px;max-width:none;text-wrap:wrap}.c p.big{margin-top:0}.c p+.eg{margin-top:1px}
+  .home p:not(.m),.corner,.plate .tip{display:none}.c p.m{display:block}.c .m+.m{margin-top:1px}
+  .tall .wall{height:94px;opacity:.999}.tall .plate{width:min(100vw - 48px,360px);right:50%;translate:50% 0;height:80px;aspect-ratio:auto;bottom:7px}
+  .plate canvas{border-radius:8px}.plate button{font-size:12px;padding-bottom:5px}
 }
 
 /* ---- the page after the house ---- */
@@ -404,6 +415,7 @@ h3{font-size:var(--h3);font-weight:500;line-height:1.3;letter-spacing:-.01em}
       <div class="c home on">
         <h1>We get your lights back on.</h1>
         <p>Licensed electricians from Robina, on call 24 hours a day.</p>
+        <p class="m">Robina electricians, on call 24 hours.</p><p class="m">4.9 on Google, 186 reviews <span class="eg">(example)</span></p>
         <a class="btn" href="tel:+61491570156">Call 0491 570 156</a>
       </div>
       <div class="c" aria-hidden="true"><p class="big">Downlights</p><p>LED, $85 each, supplied and fitted.</p><p class="eg">Example price</p></div>
@@ -585,7 +597,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -596,7 +608,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -604,8 +616,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -628,7 +644,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -739,6 +758,13 @@ void main(){
   }
 
   // where the photo sits: it fills a wide screen; on an upright one the house is up top and the switches are under it
+  // an upright phone: words in the sky, the whole house from edge to edge under them, a slim plate along the bottom. The camera steps back a little for the garden and the pool
+  const phone = () => innerWidth <= 760 && innerHeight > innerWidth; let at = 0;
+  function look() {
+    const k = clamp((at - .5) / .16), e = k * k * (3 - 2 * k), room = 198, s = Math.min(W / lerp(930, 1090, e), (H - wall.offsetHeight - room) / 900);
+    view = { s, x: W / 2 - lerp(893, 815, e) * s, y: Math.max(room, H - wall.offsetHeight - S[1] * s) };
+    [off, on].forEach((i) => Object.assign(i.style, { left: view.x + 'px', top: view.y + 'px', width: S[0] * s + 'px', height: S[1] * s + 'px' }));
+  }
   function place() {
     W = pin.clientWidth; H = pin.clientHeight; if (!W) return; tall = W / H < 1.25; pin.classList.toggle('tall', tall);
     if (tall) {
@@ -746,7 +772,7 @@ void main(){
       const phone = W < 600, room = phone ? 180 : 250, dip = phone ? 40 : 60, low = wall.offsetHeight, s = Math.min(W / (phone ? 930 : 1150), Math.max(W / 1500, (H - low + dip - room) / S[1])), span = W / s;
       view = { s, x: -Math.min(430 - (span - 930) * .45, S[0] - span) * s, y: Math.max(H - low + dip - S[1] * s, phone ? 140 : 180) };
     } else { const s = Math.max(W / S[0], H / S[1]); view = { s, x: (W - S[0] * s) / 2, y: (H - S[1] * s) * .15 }; }
-    [off, on].forEach((i) => Object.assign(i.style, { left: view.x + 'px', top: view.y + 'px', width: S[0] * view.s + 'px', height: S[1] * view.s + 'px' }));
+    [off, on].forEach((i) => Object.assign(i.style, { left: view.x + 'px', top: view.y + 'px', width: S[0] * view.s + 'px', height: S[1] * view.s + 'px' })); if (phone()) look();
     D = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2600000 / (W * H))); cv.width = Math.round(W * D); cv.height = Math.round(H * D); gl && gl.viewport(0, 0, cv.width, cv.height);
     const d = Math.min(3, devicePixelRatio || 1); sw.width = Math.round(sw.clientWidth * d); sw.height = Math.round(sw.clientHeight * d); shown = ''; draw(); switches();
   }
@@ -791,23 +817,23 @@ void main(){
     try { start(); } catch (e) { gl = null; } if (!gl) { cv.hidden = true; on.hidden = false; } ready = true; place(); return api;
   });
   new ResizeObserver(place).observe(pin); place();
-  const api = { load, step, goal, level: L, set(i, v) { goal[i] = v ? 1 : 0; if (still) { L[i] = rock[i] = goal[i]; draw(); switches(); } }, jump() { goal.forEach((g, i) => { L[i] = rock[i] = g; }); draw(); switches(); } };
+  const api = { load, step, goal, level: L, set(i, v) { goal[i] = v ? 1 : 0; if (still) { L[i] = rock[i] = goal[i]; draw(); switches(); } }, at(p) { at = p; if (ready && W && phone()) { look(); draw(); } }, jump() { goal.forEach((g, i) => { L[i] = rock[i] = g; }); draw(); switches(); } };
   return api;
 };
 </script>
 <script>
 (() => {
   const el = document.getElementById('scene'), pin = document.getElementById('house'), bar = document.getElementById('top'), says = [...pin.querySelectorAll('.c')], tip = pin.querySelector('.tip'), corner = pin.querySelector('.corner'), keys = [...pin.querySelectorAll('.plate button')];
-  const AT = [.14, .3, .46, .62, .78], EDGE = [0, 22.02, 40.67, 59.33, 77.98, 100], own = [null, null, null, null, null], { still } = MO, house = Lights(pin, MO); let p = 0, step = 0;
+  const AT = innerWidth <= 760 && innerHeight > innerWidth ? [.09, .26, .43, .6, .77] : [.14, .3, .46, .62, .78], EDGE = [0, 22.02, 40.67, 59.33, 77.98, 100], own = [null, null, null, null, null], { still } = MO, house = Lights(pin, MO); let p = 0, step = 0;
   const lit = (i) => (own[i] === null ? p >= AT[i] : own[i]);
   const apply = () => keys.forEach((k, i) => { house.set(i, lit(i)); k.setAttribute('aria-pressed', lit(i)); });
   function to(v) {
-    AT.forEach((a, i) => { if ((v >= a) !== (p >= a)) own[i] = null; }); p = v; apply();
-    const n = still || p < .11 ? 0 : p >= .925 ? 6 : AT.filter((a) => p >= a - .012).length; if (n !== step) { step = n; says.forEach((s, i) => s.classList.toggle('on', i === n)); corner.classList.toggle('gone', n > 0); }
+    AT.forEach((a, i) => { if ((v >= a) !== (p >= a)) own[i] = null; }); p = v; house.at(v); apply();
+    const n = still || p < AT[0] - .03 ? 0 : p >= .925 ? 6 : AT.filter((a) => p >= a - .012).length; if (n !== step) { step = n; says.forEach((s, i) => s.classList.toggle('on', i === n)); corner.classList.toggle('gone', n > 0); }
     tip.classList.toggle('gone', !still && p > .1);
   }
   keys.forEach((k, i) => { k.style.left = EDGE[i] + '%'; k.style.width = EDGE[i + 1] - EDGE[i] + '%'; k.addEventListener('click', () => { own[i] = !lit(i); apply(); navigator.vibrate && navigator.vibrate(8); }); });
-  MO.scene(el, to, { screens: 5, still: 1 }); if (still) tip.textContent = 'Press a switch.';
+  MO.scene(el, to, { screens: innerWidth <= 760 && innerHeight > innerWidth ? 4.2 : 5, still: 1 }); if (still) tip.textContent = 'Press a switch.';
   house.load.then(() => { if (still) house.jump(); else MO.loop(pin, house.step); });
   const head = () => bar.classList.toggle('solid', pin.getBoundingClientRect().top < -12); addEventListener('scroll', head, { passive: true }); head();
   window.houseAt = (v) => { to(v); house.jump(); };

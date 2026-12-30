@@ -196,7 +196,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -240,7 +243,7 @@ h3{font-weight:var(--wt2)}
 .wet .stage canvas{opacity:1}
 .bit{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:calc(var(--head) + clamp(12px,3.4vh,34px));opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
 .bit.on{opacity:1;visibility:visible;transition:opacity .32s .2s,visibility 0s .2s}
-.bit.pale{color:#fff}
+.bit.pale{color:#fff}.bit.fin{display:none}
 .bit .big{max-width:9.2em;text-wrap:balance}
 .first{display:flex;flex-direction:column;align-items:flex-start}
 .sub{max-width:24em;margin-top:16px;font-size:var(--h3);line-height:1.36;text-wrap:balance}
@@ -296,6 +299,14 @@ html:not(.js) .stage,.dry .stage{background-position:50% 100%;background-size:co
   .callbar{border:0;transition:background-color .3s,color .3s}
   .callbar a{border:0!important}.callbar a:nth-child(2){font-weight:var(--wt2)}
   .callbar{background:var(--bar)}.callbar.night{background:var(--night);color:#fff}
+}
+@media (max-width:760px) and (orientation:portrait){ /* phones: words up in the sky, the whole house under them */
+  .scene .acts{display:none}
+  .bit.fin{display:block}
+  .bit{top:calc(var(--head) + 12px)}
+  .bit .big{font-size:clamp(34px,9.9vw,42px)}
+  .bit:not(.first) .sub{max-width:20em}
+  .chart{padding-top:10px;padding-bottom:12px}.sheets{margin-top:14px}
 }
 @media (max-width:350px){.first .btn{padding-inline:15px}} /* both buttons on one row, clear of the roof */
 /* phones on their side: everything has to fit in the bit of sky left of the roof */
@@ -562,12 +573,13 @@ html:not(.js) .stage,.dry .stage,html:not(.js) .end::before,.dry .end::before{ba
 <main id="top">
 <section class="scene" id="scene" aria-label="A storm takes the roof off a house, the tape runs back, and a new roof goes on">
 <div class="pin"><div class="stage"><canvas aria-hidden="true"></canvas>
-<div class="bit first on" data-a="0" data-b=".056"><h1>Roofs that stay on.</h1><p class="sub">Re-roofing, leaks and gutters in Helensvale and the rest of the Gold Coast.</p><p class="rate">4.9 from 186 Google reviews <span class="eg">Example</span></p><p class="acts"><a class="btn" href="tel:+61491570159">Call 0491 570 159</a><a class="btn line" href="#size">Price a roof</a></p></div>
-<div class="bit pale" data-a=".162" data-b=".288"><p class="big">Fine until about four o’clock.</p></div>
-<div class="bit pale" data-a=".306" data-b=".43"><p class="big">It only needs one loose sheet.</p></div>
-<div class="bit pale" data-a=".592" data-b=".6245"><p class="big">Let’s have that again.</p></div>
-<div class="bit" data-a=".654" data-b=".728"><p class="big">Same house, a&nbsp;month earlier.</p><p class="sub">Old iron off. New&nbsp;battens&nbsp;and&nbsp;sarking&nbsp;on.</p></div>
-<div class="bit" data-a=".742" data-b=".81"><p class="big">One sheet, gutter to ridge.</p><p class="sub">No join halfway up for the water to find.</p></div>
+<div class="bit first on" data-a="0" data-b=".056" data-pb=".098"><h1>Roofs that stay on.</h1><p class="sub">Re-roofing, leaks and gutters in Helensvale and the rest of the Gold Coast.</p><p class="rate">4.9 from 186 Google reviews <span class="eg">Example</span></p><p class="acts"><a class="btn" href="tel:+61491570159">Call 0491 570 159</a><a class="btn line" href="#size">Price a roof</a></p></div>
+<div class="bit pale" data-a=".162" data-b=".288" data-pa=".122" data-pb=".304"><p class="big">Fine until about four o’clock.</p></div>
+<div class="bit pale" data-a=".306" data-b=".43" data-pb=".588"><p class="big">It only needs one loose sheet.</p></div>
+<div class="bit pale" data-a=".592" data-b=".6245" data-pb=".646"><p class="big">Let’s have that again.</p></div>
+<div class="bit" data-a=".654" data-b=".728" data-pb=".74"><p class="big">Same house, a&nbsp;month earlier.</p><p class="sub">Old iron off. New&nbsp;battens&nbsp;and&nbsp;sarking&nbsp;on.</p></div>
+<div class="bit" data-a=".742" data-b=".81" data-pb=".845"><p class="big">One sheet, gutter to ridge.</p><p class="sub">No join halfway up for the water to find.</p></div>
+<div class="bit fin" data-a=".905" data-b="2" data-pa=".85"><p class="big">This one stays on.</p></div>
 </div>
 <div class="chart" id="chart" data-ui><h2 id="chart-h">Now pick the colour.</h2><p class="now" aria-hidden="true">Raincloud</p>
 <div class="sheets" role="radiogroup" aria-labelledby="chart-h"></div></div>
@@ -730,7 +742,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -741,7 +753,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -749,8 +761,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -773,7 +789,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -1221,8 +1240,14 @@ void main(){
   }
 
   // ---- where the photo sits on the screen ----
+  const phone = () => innerWidth <= 760 && innerHeight > innerWidth;
   function frame(p) {
     const asp = W / H, tall = asp < .8, low = H < 520 && asp > 1.2; let a, z, fx, fy, end;
+    // an upright phone: the whole house, fence to fence, sits low with the weather over it, and the camera hardly moves
+    if (phone()) {
+      const at = (s, x, foot) => ({ s, x: x - W / 2 / s, y: 1500 - (H - foot) / s }), a = at(W / 1960, 1104, 88), b = at(W / 1860, 1120, 80), d = H < 620 ? at(W / 1860, 1300, 80) : at(W / 1660, 1356, 100);
+      return still ? a : keys(p, a, b, b, d, at(W / 1960, 1104, 146));
+    }
     if (tall) {
       const s = W / 2010; a = { s, x: 1166 - W / 2 / s, y: 126 - (Math.max(H * .383, 298) + Math.max(0, H / W - 1.6) * 130) / s }; // a long phone gets more sky over the ridge, not more road
       const s2 = Math.min(W / 1010, H * .00058), b = { s: s2, x: 1440 - W / 2 / s2, y: 126 - H * .30 / s2 }, s3 = Math.min(s2 * 1.42, .76), d = { s: s3, x: 1330 - W / 2 / s3, y: 60 - Math.max(H * .19, 166) / s3 }, s4 = W / 1560, e = { s: s4, x: 1340 - W / 2 / s4, y: 126 - Math.max(104, H * .17) / s4 };
@@ -1265,7 +1290,7 @@ void main(){
       else {
         any = true; mv = 1; const e = clamp(w / .52), u = e * e * (3 - 2 * e), cap = c.kind > .5; g = clamp((w - .40) / .60); const gg = Math.pow(g, pl.e || 1.75);
         s0 = L * lerp(.80, -.02, Math.pow(u, .8)); len = L * lerp(.20, cap ? .9 : .62, u); f = (cap ? .9 : 2.25) * Math.pow(u, .85) * (1 - .45 * g); f += (still ? 0 : 1) * .05 * Math.sin(t * (17 + 6 * sd[0]) + k) * (.4 + .6 * u); tw = (sd[2] - .5) * 1.0 * u + (still ? 0 : .05 * Math.sin(t * 11 + k * 1.7)) * u;
-        of = pl.go.map((v, i) => v * (i === 2 ? .35 * g * g + .65 * gg : gg) + (i === 2 ? .22 * u * (1 - g) : 0)); ro = quat(pl.ro.map((v) => v * Math.pow(g, 1.35))); mv = clamp(w * 9);
+        of = pl.go.map((v, i) => v * (i === 2 && phone() ? (v < 0 ? 1.4 : .35) : 1) * (i === 2 ? .35 * g * g + .65 * gg : gg) + (i === 2 ? .22 * u * (1 - g) : 0)); ro = quat(pl.ro.map((v) => v * Math.pow(g, 1.35))); mv = clamp(w * 9);
         if (!c.ver && !cap && g < .8) sh.push([[c.u0, c.u1, -1, c.vt - s0 * .98], [.22, .62 * u * (1 - g / .8)]]); if (c.ver && g < .8) sh.push([[c.u0, c.u1, -3.4, -1.4 - 1.6 * s0 / L], [.2, .6 * u * (1 - g / .8)]]);
       }
       const mid = Math.min(L * .5, s0 + len * .5), a0 = clamp((mid - s0) / len) * f, rr = len / Math.max(f, .002), al0 = mid > s0 ? s0 + rr * Math.sin(a0) : mid, up0 = mid > s0 && f > .002 ? rr * (1 - Math.cos(a0)) : 0, C = add(c.H, mul(c.T, al0), mul(c.N, up0));
@@ -1282,7 +1307,7 @@ void main(){
       if (w <= 0) { al = -1; down = false; }
       else if (w < 1.6) {
         any = true; const e = clamp(w / .66), out = 1 - Math.pow(1 - e, 2.6), h = 1 - part(w, .52, 1), k1 = 1 - out, cap = c.kind > .5; if (w < 1) down = false;
-        const side = c.H[0] < -5 ? -1 : 1, from = cap ? [7.6 * side, -1.8, .45] : c.ver ? [1.3, -8.4, -5.3] : [8.6, -3.2, 5.2], hover = cap ? .22 : c.ver ? .34 : .46; of = add(mul(from, k1), mul(c.N, hover * h), mul(c.T, .10 * h));
+        const side = c.H[0] < -5 ? -1 : 1, from = cap ? [7.6 * side, -1.8, .45] : c.ver ? [1.3, -8.4, -5.3] : [8.6, -3.2, 5.2], hover = cap ? .22 : c.ver ? .34 : .46; if (phone()) from[2] *= .3; of = add(mul(from, k1), mul(c.N, hover * h), mul(c.T, .10 * h));
         ro = quat(c.ver ? [.95 * k1 - .035 * h, .22 * k1, -.30 * k1] : cap ? [-.5 * k1 - .035 * h, .42 * k1 * side, -.36 * k1 * side] : [-.55 * k1 - .035 * h, .50 * k1, -.42 * k1]); mv = clamp(h * 1.6); f = .16 * h * (still ? .8 : .8 + .2 * Math.sin(t * 9 + k)); gl_ = w > .62 ? 1.5 * Math.sin(PI * clamp((w - .62) / .98)) : 0; gp = lerp(-.3, L + .4, clamp((w - .70) / .8));
         if (!cap && h < .999 || (!cap && e > .55)) { const st = clamp((e - .5) * 2.4) * (w < 1 ? 1 : 0) * .55; if (st > 0) sh.push([[c.u0 + .1 * h, c.u1 + .22 * h, c.ver ? -3.2 : c.v0 - .3, c.ver ? -1.3 : c.vt + .1], [.03 + .34 * h, st * (1 - .35 * h)]]); }
       }
@@ -1296,8 +1321,8 @@ void main(){
     if (!gl || !W) return; const g = gl, p = S.p, st = story(p), v = from || frame(p), t = S.wind, px = 1 / (v.s * D), w = cv.width, h = cv.height;
     const sh0 = !st.day && st.q > .20 ? oldPieces(st.q, t, st) : null, nw = st.day ? newPieces(p, t) : null, mode = st.day ? (nw.down ? 2 : 1) : st.q > .20 ? 1 : 0, sh = (sh0 || nw || { sh: [] }).sh.slice(-5);
     // light
-    const A = blend(blend([1, 1, 1], [.112 + .045 * st.lift, .136 + .052 * st.lift, .158 + .050 * st.lift], st.dark), [.80, .81, .83], st.sun), fog = blend(PAGE, [.115, .135, .150], st.dark); if (st.b1 || st.b2) fog.forEach((_, i) => { fog[i] += (st.b1 * .10 + st.b2 * .12) * [.85, .95, 1.1][i]; });
-    const K = [st.lamp * 1.25, st.lamp, st.sun * .62 + st.dark * (.11 + .06 * st.lift), st.wet], O = [st.open, st.over, st.dark * (1 + 1.3 * st.lift), st.rain];
+    const A = blend(blend([1, 1, 1], [.112 + .045 * st.lift, .136 + .052 * st.lift, .158 + .050 * st.lift].map((v) => v * (phone() ? 2.7 : 1)), st.dark), [.80, .81, .83], st.sun), fog = blend(PAGE, phone() ? [.22, .26, .285] : [.115, .135, .150], st.dark); if (st.b1 || st.b2) fog.forEach((_, i) => { fog[i] += (st.b1 * .10 + st.b2 * .12) * [.85, .95, 1.1][i]; });
+    const K = [st.lamp * 1.25, st.lamp, st.sun * .62 + st.dark * (.11 + .06 * st.lift), st.wet], O = [st.open, st.over, st.dark * (1 + 1.3 * (phone() ? .55 + .45 * st.lift : st.lift)), st.rain];
     // the storm comes up from behind the roof and goes over our heads
     const ks = Math.max(W / 1024 * 1.08, H / 846 * .80) * D, ridge = (126 - v.y) * v.s * D, y1 = Math.max(ridge * 1.75, H * D * .52), y2 = Math.min(ridge * .94 - 446 * ks, -238 * ks), fy = lerp(y1, y2, st.front), F = [1 / ks, .03 * (st.q - .1), fy, st.q > .012 && !st.day ? clamp(st.q * 60 - .7) + part(-fy / ks, 60, 127) : 0]; // above 1: once the front is past the top of the screen, the last gaps in it close over
     const sk = Math.max(W, H * .9) * D, C = [1 / sk, .5 - .5 * W * D / sk, .02, v.y]; // the day clouds keep the shape they had in the photo (3 to 2), upright screens see the middle of it
@@ -1367,11 +1392,12 @@ void main(){
   const SHEETS = window.SHEETS = [['Cockatoo', 226, 224, 214], ['Beach sand', 196, 183, 158], ['Zinc', 168, 175, 180], ['Raincloud', 118, 124, 130], ['Low tide', 88, 112, 130], ['Old bottle', 54, 78, 64], ['Red dirt', 124, 52, 42], ['Wet bark', 82, 66, 56], ['Cast iron', 56, 60, 64]];
   chart.querySelector('.sheets').innerHTML = SHEETS.map(([n, ...c], i) => `<label><input type="radio" name="sheet" value="${i}"${i === 3 ? ' checked' : ''}><i style="background-color:rgb(${c})"></i><span>${n}</span></label>`).join('');
 
+  const PH = innerWidth <= 760 && innerHeight > innerWidth; if (PH) caps.forEach((c) => { c.dataset.a = c.dataset.pa || c.dataset.a; c.dataset.b = c.dataset.pb || c.dataset.b; }); // a phone never has an empty sky
   const R = Roof(stage, MO); window.R = R;
   MO.scene(el, (p) => {
     R.at(p); caps.forEach((c, i) => c.classList.toggle('on', MO.still ? i === 0 : p >= +c.dataset.a && p < +c.dataset.b));
     chart.classList.toggle('on', MO.still || p >= .896);
-  }, { screens: 9, still: .95 });
+  }, { screens: PH ? 4.6 : 9, still: .95 });
   /* each word in the header turns white as the edge of the storm goes over it */
   all('a', bar).forEach((a) => { a.innerHTML = a.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' '); });
   let spots = [], low = false, deep = false; const measure = () => { spots = all('span', bar).filter((a) => a.offsetWidth).map((a) => { const r = a.getBoundingClientRect(); return { a, x: r.left + r.width / 2, w: r.width * .3, y: r.top + r.height / 2, on: false }; }); spots.push({ x: innerWidth / 2, w: innerWidth * .3, y: 34, on: false });

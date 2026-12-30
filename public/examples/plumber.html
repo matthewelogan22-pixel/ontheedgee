@@ -196,7 +196,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -239,6 +242,11 @@ html:not(.js) .say{--gapy:20px;top:calc(18vh + 17.6vw)}
 @media(max-aspect-ratio:1/1){html:not(.js) .scene h1{--hy:43vh;--hs:17vw}html:not(.js) .say{top:calc(43vh + 37.4vw)}}
 @media(max-width:760px){.say .bit:first-child .btn.line{display:none}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){.say .bit{width:100%}.say .sub{font-size:15px;max-width:none}.say .big{max-width:none}.say .bit>p+p{margin-top:10px}.say .btn{min-height:44px}.say .rate{display:none}}
+/* an upright phone: the tank on top, the words on white under it */
+.say .m{display:none}.say .m+.sub{margin-top:0}
+@media(max-width:760px) and (orientation:portrait){.scene.mb .pin{background:#fff}.scene.mb h1{pointer-events:none}
+.mb .say .m{display:block;font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.01em}.mb .say .sub,.mb .say .acts{display:none}.mb .say .rate{margin-top:4px;font-size:16px}
+.mb .say .bit{width:100%}.mb .say .big{font-size:28px;line-height:1.14;max-width:none}.mb .say .night.on{display:flex;align-items:center;justify-content:space-between;gap:14px}.mb .say .night .big{font-size:min(23px,5.7vw)}.mb .say .night .acts{display:block;margin:0;flex:none}}
 /* the glazed tiles of the price wall */
 .wall li:nth-child(4n+1) a{background-image:url(data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAAAwKQCdASpAAUABPlUqlEajoqIhJLsIaHAKiWlux7/eAt1m+eYeWkh1we/9p9j0AqSoYT5DeBXhcAaZR2goBOn0p0BmyMVOn0si4FeDFPyq2/UWIkmCpy9yyle5OIlPZoTVP1vczIoyyCqgTrDDMiiHs/4OyHtqB9KGHe48ZmN42ENdSuhzeAgYm6/jjpeOElf24cOZLw5bkMp9141uNKgwb8jYI+5VdoJTYqb5IBJ7AJDyyUr5SjjuU44loWgj7lViz0F6Hcxvc/hxZ86XgGWMVDuOvP5iwvbPq5g7F3NgcyuQ1f96tsIEUQJmfS0H9rmLBCCeeCGoNUcs75e2M9okeqnCss754W+1zhkuqC/58uRB6B7RRtIKNJoOs2GZFGWrzJ0d/Q2sM4q6MwoQI+Z8cBu2jHTrZYBAKBVkLh7fcYULh/2fBViYCPvfYdqtP4NDjAD++ho0rz39TCjrxJSePFaOQbYutxyS/mk0KYAhCKaQp4y5WSmjdVCauhaRuguenLiavCs44DfEnOFDTr6MVue4nKAmT1DyF++OyPMT0ciWEw3xf5NM9fG6qOMwi4XC6VPh5qbtqapEgGOe4qOK7+o2OG8tFzbIXSCaOBnPeC6UgfckOxHwHngqTUto0+kIvuofx7BbyH/WlhLo2O/SRojEHk0sFizQxfAOcd/NGSvyTddDEHVfoX3grWouJXMbZReLGaD7A8iZ+q84C2l5/T4MwL+MSouJJjgurahcw3V1cv7jGO6SLnMhXWDorHSwiNxEOiaq32MgeDp8kzK+CpxLD6wMnB0Hh9k7xVW5l7oE3FY3Ua1M5WzqIHWFwhm7YLH4V/ZsYCgv+1e0mHyB2Nfmz+ufZlMjZHI5UklD0Gh4sKZW7wcH3COLG2/F9datAo3BUPFuRNr0OehoJFWayPViKvGRGDadAlaoz6tIqRAChZ3Of8mjP3CBAH9SatyRdgzO/+VVu3/Zk93zcJG7j0RZUaEsVCHjCeEgeDNjStwpCL7aCW3oimXfupqGNBeihWEXF0ktq2zIv4OFz+cMi4wHYlNGy2NQaBVBxLV1hsCIqjgpAMg6m+3rxM05bYEhBGLZyCsiXIFE9fV7mf+YVE6EhacWLelQlRDi8mV0HCS5QgwHNRlRrtQUWcmMI3clvPi5/mQm2mAA)}.wall li:nth-child(4n+2) a{background-image:url(data:image/webp;base64,UklGRpoCAABXRUJQVlA4II4CAACQJQCdASpAAUABPlUqkkakpKGhJhhoAJAKiWlu+CQEf/N7uNVtAj+6ZFue7MPawaBOrVuJNlusHRwawaBOrVnWbl67TpLOkO52dYbl/TZYxhleBXT89YVPbrXMvzrUSzvz4ZiVx61Es78+42WmF5JJDZbfcGNVO7fzgtQrwL3B4W+4sVDOfh/OtRLO/PtG9lTmZFES96sTEJ3NFAyKIcWd+fb9C74y1YXuC9xsttGDgy4s78+4L3BgUZIHSzvz7gvcF7RvZU5/z1qJZ4S8XXcOD3MR7lvuC+ZS9MKVh14A9gvcbLcDFqhvZ6qX53WW33Be0b2VOZkUQ4s79aKZGObXWEioriz529wXhd3S3YAuiLeV7OSVjSTCGn4jwIfm64J972e6SuuyApYhZAUsQ3jR2prUIgwA/vjqDJD4Ly39uIE/4Jq9ijNn9Sf9l60hgF1XrISqNG/AcTuc6bFwkeYi5Uz2kn4XPdIaR5KJWBdU/3Yv0yz1zwdqLmC/8Tu0npwg1xzL2IcKwInseaMbmCQIkOQn3/ImLDm6L1U1h4Rx15khQZFlCLoskkmoRhsIVUwwk7h+r/AimKMovnIw/vJLFqKLDccBtvj4c8CbXZuSuFrBatYzYO28PPPaMFODWcBOfDg99axZJUwW870sQ5Zxa+YeSFdoH0pINx3AZiMGxaglm+l29bns7jz+v1g4qWuYTjm2do2j27npth8mm06g+dVxPKz8Ch8FEAE3mRhpNXpx9cFVRs11xzU9YAxvasJnGvhNgkcqa4qIMq0RbGwVkc6lj0es6kHYmlTFxLNvhjdGBm+edJiHSGq8IVdNCECqRMEVUwSxblr7Dlf7WhJJ7pADyA6Yh94AWxsAAAA=)}.wall li:nth-child(4n+3) a{background-image:url(data:image/webp;base64,UklGRqACAABXRUJQVlA4IJQCAABQJQCdASpAAUABPlUqkkakoqGhJhmoAJAKiWluxMAmBGP+isXGJlA1QPSux8SDC41e8FFiw9zlxq94KLFh7nLi9/ajNibbZuRF33nccvhHHgN1qcwBDTnWpvz7gvcbLdJS6Tqm3xd/861Es79SU+rWl+f69aiWfOUwa1Tz7gvmUu/+P/r96sL3B4W+4Lw1Stb8RmRRDlViusaIsFL8/1622Q1OXV7+gyOa/OtRLO/UlUrW33Be4L3Be0jMtewXwS8Dwt9v0yPvViYjMiiHFmrc1bnhI161Es79DK46EDCXgXuExGcdy7gXCCFL/PqjEdYmCXNurl6YVJuLO/NJWbQLv/n+vWolmuqVsN4zG98+dvb9Lz520xt4+xFm/2d5RSpXaPNQs7nfuH9bP23sPBwKmrsgAP736Jr/3E7YeRA3W0VU8r38qjt7RIliM3ztcW7uU6/Zi0gBnU7Xd5U8DDs2CcdCCCJg1beD+Hc0QHCV5t3VUhUyg+d+fffq/PfGa5khbziOP3gJq0PoLiRmTa3FvSc5ZDRkfvOVaoxmWpki2Ksz5ogF4ioS/XCb5Sj8eDJrCK65JY0z3ntpwOXCe0qy0Gy92DULzIGsQD3Rp925NWNkAvIRPaSU5B/kH39n8LEJqIM12vuAwK0uwUIoaIm/NGvZju8M4n+/Y38OiMghb9c9faLgd8QdBqfd+IZvkv4OEMhzf2Z0oTFgHF5rw5hXRqXqe4hDg4RzfQ9jfAJpT5FgjDU2NrmSVSMTjDj8fPLPa/nWlvJAZepP+3knihbfQSyfICl9JUbHO79L0mMtQIitJoCaTwNHFsl1XSPRZVRtsLbiWQwiHUxE/2pqizpHRKkBIg3PBYLoZrRpG24P7P3KAAA=)}.wall li:nth-child(4n) a{background-image:url(data:image/webp;base64,UklGRn4CAABXRUJQVlA4IHICAABwJQCdASpAAUABPlUqkkajoqGhJhv4AHAKiWluvHSun/oEmhiZQQeH1MFv3IqezPTJZBWsnSmlOoLe0xZBWsnSyCtIxvvZaLtEbBDDlxMQU6LTTty7nMCRlXcyNcpV+IHvWoqrFnfn2/XkLOtRVWLO/Pt+zk0G9zYKX51qJXPlqwRz7URyF+fcF7gvcFP6amEnpyrizvz7gvcWW8r9olnfn3Be4s4N+6Fnfn3Be4LxCJnJFFNlnfn5lGbeMfVhe4L3Be368hZ3WW33BfBLv68hZ/r1qJZ359v2cmj4KX51qJZ35plyrb7gvJE61ErtvOWqJZ32mmRQkVDmTvqwvmUu/+cbAfGwvcHhb8Eu0vbxj6sL3BfMpdzIco4MQyHfv1JXK5NAeUPKtRYA+zQbSecpurIjgAD+9xppN8jTk25AWWIagvYCz6NnIjEdGRKZSFiXon1i3CWEv3F+cXpog82uebPt5IovNxgoSPkkRb8WweEkWaCBvHKrU288m22Jtgc7b5HVX50S90fvkV0oGPYnBKREp+LiklfBJICBdr/88LtaiUEiC3x+uhzzxEJ9LiNV8zbTGa8n2hgRWC3BT5XDgOpt7gpeRZh01Ll2d/CoE4vzu8OOOtlb6TG5QXsmArtmBeWYwFR4EjD/56Xe279ZQKbo2fsK6Aqib5cLwQ/ykiAlN5kkk0gYtrK0eOui3eQfoohFDo3cknbkYwlkQh0awzQwRVPUKIljH6Y6CCA0aegooFP10stK/rWOM9cxBQy3cGsIocGlf+ITAX7dOb4g2J6Oph49c3BygxlTmrNQApumXUurAS6RYmP9uyIwzHgAAA==)}.wall .night:nth-child(n) a{background-image:url(data:image/webp;base64,UklGRm4DAABXRUJQVlA4IGIDAACwKACdASpAAUABPlUqlUajoySho1jIaJAKiWlu1QUkf/LRMFTwQ7bf76UAOlO/lhz0cyX9cbU50FRCyk3EPYC/tXdCw/m+AMYJqz0erPEGtcSCn4gxZKWQPlp3jo8QdLNflzF/gIF5l9EbALEX/lxMP2TanWR5mnMewZtZOydk7J/6Hq2uFAnZOydk9R0LSmdHAdY6x1jrHVmUzo4DrHWOstncj88h0s1+XmCBFgKKpTOjgOsdY9Um30X55Dq71/rbPIEIQg5TOjgOsdfYm5NyPcidkSGJXc1bAkBICQx0SJbRRZIh/JL6jDYAOsdY6szeYubJ00rxs6jMkVTVQoE9R0QRztq1ezyHSzX5cS4lx48A8MbPFymvy4nawyH55DpZsLr5DnbYId4/Ok9O9vCdxt5U77eEFVJWlNySGtJLeJuaIapJbxNrr6jVYBlgAP77SKnN8jGdzhZCvzezfG1m1CCQvlFftWdpX8t0lIpqk4EtLtSPD4NrAvKsvlg94Hx8oEfJwqwhZuJQ5ztGbSquzCYksWgzX1xXL/VV1nhhMHjjq69c5XcLpMGrFMIEcHFd+C3pufExZSbMbrFrxJgB8tik/i/t+WgKZI4+vxHF1VqkjregHiMl3FEi/5zHJ1bGtB7UEwPu9F5RiZuzJNBvamoOjAt1wH0SxBVWEKmUu80H/LZp2pJ78GbmFevHkEy0naAhE/Ii5KIVopAzw92j3OwT1Pq9zicKYJY+klrH9WyFWQbR5kkHAKHapSgyTlmdxgURXnjGwIoDLdJbgIdK0K4kmeQ69hZnYW0AuLEks2dzXAzStZrGEQcmfaEApWj42wk56Ek37iS9tBrOWsvb0mdd2Lsg9EkR3QdF8RWjUJif3BUdn5SZK44W8WQ3+N/88CYIIfyTi4bl+uoG73GgOFpGmm5OhUqcqO1SwXl+wjkT0XvH6hxaNJQdEJoZ5Du8WcrMyV6sSqbSxvSbEbRTmAaOyB+zzguqPXckgjTJon60yOrfti05dN2jg839XPQQcH54PxvXgZ+wOvQFi+mYwPeEEy7TMl84aA1TIZAHkQ6+rbgDIQ14pZUPj648t2qSpCyldISdGUFGZHPnGDFopPNjd51fdO4ESwepJZi9eOvPS9nsDJU3URTSxQflyXAAAA==)}
 /* ---------- under the flood ---------- */
@@ -334,10 +342,10 @@ h2{font-size:clamp(34px,3.7vw,58px);font-weight:700;line-height:1.04;letter-spac
 <h1>It starts<br>with a drip.</h1>
 <button id="knob" type="button" aria-label="The tap. Press to turn it on or off"></button>
 <div class="say">
-<div class="bit on" data-a="0" data-b=".075"><p class="sub">Plumbers in Miami, on call 24 hours, Tweed to Southport. You know the price before we leave home.</p><p class="acts"><a class="btn" href="tel:+61491570156">Call 0491 570 156</a><a class="btn line" href="#book">Book a plumber</a></p><p class="rate">4.9 from 186 Google reviews <span class="eg">Example</span></p></div>
-<div class="bit" data-a=".125" data-b=".262"><p class="big">You’ll get to it on the weekend.</p></div>
-<div class="bit" data-a=".47" data-b=".67"><p class="big">Now it’s Sunday night and it won’t turn off.</p><p class="acts"><button class="btn" id="off" type="button">Turn it off</button></p></div>
-<div class="bit" data-a=".945" data-b="2"><p class="big">New washer, twenty minutes, $165 all up.</p><p class="acts"><a class="btn" href="#book" data-job="The tap drips">Book a plumber</a><a class="btn line" href="#prices">See the prices</a></p></div>
+<div class="bit on" data-a="0" data-b=".075" data-pb=".07"><p class="m">Plumbers in Miami, on call 24 hours.</p><p class="sub">Plumbers in Miami, on call 24 hours, Tweed to Southport. You know the price before we leave home.</p><p class="acts"><a class="btn" href="tel:+61491570156">Call 0491 570 156</a><a class="btn line" href="#book">Book a plumber</a></p><p class="rate">4.9 from 186 Google reviews <span class="eg">Example</span></p></div>
+<div class="bit" data-a=".125" data-b=".262" data-pa=".07" data-pb=".42"><p class="big">You’ll get to it on the weekend.</p></div>
+<div class="bit night" data-a=".47" data-b=".67" data-pa=".42" data-pb=".7"><p class="big">Now it’s Sunday night and it won’t turn off.</p><p class="acts"><button class="btn" id="off" type="button">Turn it off</button></p></div>
+<div class="bit" data-a=".945" data-b="2" data-pa=".7"><p class="big">New washer, twenty minutes, $165 all up.</p><p class="acts"><a class="btn" href="#book" data-job="The tap drips">Book a plumber</a><a class="btn line" href="#prices">See the prices</a></p></div>
 </div></div></section>
 
 <section class="cost" id="prices">
@@ -496,7 +504,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -507,7 +515,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -515,8 +523,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -539,7 +551,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -611,26 +626,31 @@ window.FLOOD = { set() {} };
   const line = (t, x, z, k) => { const o = []; for (const c of t) { if (c !== ' ') o.push({ c, x: x + (INK[c][0] + INK[c][1]) / 2 * EM * k, z }); x += ADV[c] * EM * k; } return o; };
   let L = [], duck = {}, G = {};
 
+  // an upright phone: the tank is a window across the top with the whole tap in it, the words have their own band under it
+  const mob = () => ok && !sc.classList.contains('dry') && innerWidth <= 760 && innerHeight > innerWidth;
   function plan() {
-    const w = pin.clientWidth, h = pin.clientHeight, head = w <= 760 ? 60 : 68, tall = h > w * 1.02, short = h < 520;
-    const gap = tall ? 14 : clamp(h * .035, 8, 44), room = short ? 118 : tall ? 214 : 250;
-    const S = Math.min(tall ? w / .42 : w / .9, (h - head - gap - room) / (tall ? .473 : .273), 2000);
-    const M = tall ? -1 : 1, ox = tall ? w / 2 - .0155 * S + w * .036 : w * .735, oy = head + gap + .223 * S;
+    const mb = mob(), w = pin.clientWidth, H = pin.clientHeight, top = H < 600 ? 68 : 74, room1 = H - top - (H < 600 ? 146 : 154), S1 = Math.min(w / .355, room1 / .388), k1 = Math.min(1, (w - 64) / S1 / wide('with a drip'), (room1 / S1 - .272) / .152), dn = mb ? Math.min(.016, room1 / S1 - .272 - .152 * k1) : 0, h = mb ? Math.round(top + (.272 + .152 * k1 + dn) * S1) : H; sc.classList.toggle('mb', mb); cv.style.height = mb ? h + 'px' : '';
+    const head = w <= 760 ? 60 : 68, tall = mb || h > w * 1.02, short = h < 520;
+    const gap = mb ? top - 60 : tall ? 14 : clamp(h * .035, 8, 44), room = short ? 118 : tall ? 214 : 250;
+    const S = mb ? S1 : Math.min(tall ? w / .42 : w / .9, (h - head - gap - room) / (tall ? .473 : .273), 2000);
+    const M = tall ? -1 : 1, ox = mb ? w / 2 - .025 * S : tall ? w / 2 - .0155 * S + w * .036 : w * .735, oy = head + gap + .223 * S;
     const ex = (w / 2 - ox) / S, ez = (oy - h / 2) / S, pad = clamp(w * .025, 20, 40);
-    const x0 = (pad - ox) / S - INK.i[0] * EM, k = Math.min(1, ((tall ? ox + .17 * S - 12 : w * .5) - pad) / S / wide('with a drip'));
-    const r1 = tall ? -.1 : .1, r2 = tall ? -.2 : 0;
+    const x0 = (pad - ox) / S - INK.i[0] * EM, k = mb ? k1 : Math.min(1, ((tall ? ox + .17 * S - 12 : w * .5) - pad) / S / wide('with a drip'));
+    const r1 = mb ? -.043 - .034 * k1 - dn : tall ? -.1 : .1, r2 = mb ? -.043 - .1 * k1 - dn : tall ? -.2 : 0;
     const front = (y) => ez + (h / 2 - y) / S * (C - D) / C;
-    G = { w, h, S, M, ox, oy, ex, ez, tall, k, half: w / S / 2, low: ez - h / 2 / S - .035, high: front(head + .098 * S) };
+    G = { mb, w, h, S, M, ox, oy, ex, ez, tall, k, half: w / S / 2, low: ez - h / 2 / S - .035, high: front(head + .098 * S) };
     const a = [...line('it starts', x0, r1, k), ...line('with a drip', x0, r2, k)], z = line('that was it', x0, r2, k), free = a.map((_, i) => i);
     for (const f of z) { let b = -1, bd = 9; for (const i of free) if (a[i].c === f.c) { const q = Math.hypot(a[i].x - f.x, a[i].z - f.z); if (q < bd) { bd = q; b = i; } } a[b].end = f; free.splice(free.indexOf(b), 1); }
-    // where each one floats: left to right in the order they hang, further apart than the screen is wide
+    // on a phone they only drift off the wall, under the tap, so nothing leaves the sides or covers it; the water goes on up to the spout
+    // everywhere else: where each one floats, left to right in the order they hang, further apart than the screen is wide
     const span = Math.max(G.half * 2.15, .86), order = a.map((_, i) => i).sort((i, j) => a[i].x - a[j].x || a[i].z - a[j].z);
     order.forEach((i, n) => { a[i].slot = ex + ((n + .5) / a.length - .5) * span; });
     if (!L.length) L = a.map(() => ({ s: rnd(), t: rnd(), u: rnd(), v: rnd() }));
     L.forEach((o, i) => Object.assign(o, { end: null }, a[i], { fx: a[i].slot + (o.s - .5) * .024, fd: .06 + ((i * 7) % 17) / 17 * .19, sub: (o.t - .5) * .022, lean: (o.u - .5) * .8, n: SHEET.indexOf(a[i].c) }));
-    duck = { x: tall ? ex - .03 : ex - .2, d: .19 };
-    say.style.top = Math.round(oy - (r2 - .05) * S) + 'px';
-    say.style.setProperty('--gapy', Math.round(clamp(S * .016, 8, 28)) + 'px');
+    if (mb) { G.high = .058; L.forEach((o) => { o.fx = ex + (o.x - ex) * .87 + (o.s - .5) * .01; o.fd *= .55; o.lean *= .8; o.cap = o.z + .004 + o.v * .014; }); }
+    duck = { x: mb ? ex - G.half + .085 : tall ? ex - .03 : ex - .2, d: .19 };
+    say.style.top = (mb ? h : Math.round(oy - (r2 - .05) * S)) + 'px';
+    say.style.setProperty('--gapy', (mb ? 14 : Math.round(clamp(S * .016, 8, 28))) + 'px');
     for (const [n, v] of [['--hx', pad], ['--hy', oy - (r1 + .05) * S], ['--hl', .1 * S], ['--hs', EM * S * k]]) pin.style.setProperty(n, v.toFixed(1) + 'px');
     const hx = w / 2 + (-.1 * M - ex) * C / (C - .03) * S, hy = h / 2 - (0 - ez) * C / (C - .03) * S, hr = Math.max(.06 * S, 30);
     Object.assign(knob.style, { left: hx - hr + 'px', top: hy - hr + 'px', width: hr * 2 + 'px', height: hr * 2 + 'px' });
@@ -638,7 +658,7 @@ window.FLOOD = { set() {} };
 
   /* ---------- the story: everything that depends on the scroll ---------- */
   let p = MO.still ? window.FLOOD_STILL || 0 : 0;
-  const OPEN = [.05, .16], RISE = [.1, .54], SHUT = [.66, .75], FALL = [.75, .94];
+  const PH = innerWidth <= 760 && innerHeight > innerWidth, OPEN = PH ? [.03, .11] : [.05, .16], RISE = PH ? [.05, .62] : [.1, .54], SHUT = [.66, .75], FALL = [.75, .94];
   function level(q) {
     const u = clamp((q - RISE[0]) / (RISE[1] - RISE[0]), 0, 1), d = part(q, FALL[0], FALL[1]);
     return lerp(lerp(G.low, G.high, u < .5 ? u * (.6 + u * .8) : 1 - (1 - u) * (1.4 - (1 - u) * .8)), G.low, d);
@@ -811,13 +831,14 @@ window.FLOOD = { set() {} };
       else if (home) { const on = z - home.z - o.sub * G.k, k = clamp(on / .03, 0, 1); x = lerp(home.x, o.fx, loose); zz = Math.max(home.z, z - o.sub * G.k + s[0] * k); d = lerp(.004, o.fd, Math.max(loose, k * .12)); a = (o.lean * loose + (s[1] * 1.6 + Math.sin(time * (.7 + o.v) + o.s * 9) * .1) * k * Math.max(loose, .25)); }
       else { // left over: round and round, and down with the water
         const c = G.ex + (G.tall ? .02 : -.06), R0 = o.fx - c, q = spin * spin, an = (o.fd - .15) * 3 + q * (7 + o.t * 3), rr = R0 * (1 - .8 * spin); x = c + rr * Math.cos(an); d = clamp(lerp(o.fd, .15 + Math.abs(rr) * .5 * Math.sin(an), part(spin, 0, .4)), .05, .26); zz = z - o.sub + s[0]; a = o.lean + s[1] * 1.6 + Math.sin(time * (.7 + o.v) + o.s * 9) * .1 + q * 2 * (o.u - .5); }
+      if (o.cap !== undefined && G.mb) zz = Math.max(home ? home.z : -9, Math.min(zz, o.cap + .006 * Math.sin(time * (.8 + o.v * .6) + o.s * 9)));
       const lift = after ? (home ? Math.max(clamp((z - home.z - o.sub) / .03, 0, 1), loose) : 1) : up;
       list.push({ pic: 'letters', at: [x, zz, d], half: [.045 * G.k, .055 * G.k], rot: a, cell: cell(o.n, 5, 2), flip: 1, shade: 1 - part(lift, 0, 1), n: o.n });
     }
     // the duck
     if (water && !window.FLOOD_BARE) {
-      const come = part(p, .24, .45), q = spin * spin, c = G.ex + (G.tall ? .02 : -.06), x0 = lerp(G.ex - G.half - .12, duck.x, come) + Math.sin(time * .23) * .012, an = q * 9, rr = (x0 - c) * (1 - .75 * spin);
-      const x = spin > 0 ? c + rr * Math.cos(an) : x0, d = spin > 0 ? clamp(duck.d + Math.abs(rr) * .45 * Math.sin(an) * -1, .07, .26) : duck.d, s = swell(x, D - d);
+      const come = G.mb ? part(p, .3, .5) * (1 - part(p, .65, .77)) : part(p, .24, .45), q = spin * spin, c = G.ex + (G.tall ? .02 : -.06), x0 = lerp(G.ex - G.half - .12, duck.x, come) + Math.sin(time * .23) * .012, an = q * 9, rr = (x0 - c) * (1 - .75 * spin);
+      const x = spin > 0 && !G.mb ? c + rr * Math.cos(an) : x0, d = spin > 0 && !G.mb ? clamp(duck.d + Math.abs(rr) * .45 * Math.sin(an) * -1, .07, .26) : duck.d, s = swell(x, D - d);
       let y = 14 * Math.sin(time * .31) - 8 + an * 180 / Math.PI * -1; y = ((y + 30) % 360 + 360) % 360 - 30;
       const F = (y + 30) / 5, i0 = Math.floor(F) % 72;
       list.push({ pic: 'duck', at: [x, z + s[0] + .029, d], half: [.065, .065], rot: s[1] * 1.3 + Math.sin(time * .9) * .035, cell: cell(i0, 9, 8), cell2: cell((i0 + 1) % 72, 9, 8), rot2: 0, mix: part(F - Math.floor(F), .25, .75), flip: 1 });
@@ -921,9 +942,10 @@ window.FLOOD = { set() {} };
   /* the scene: press the tap, or the button, and the page scrolls itself there */
   const el = id('scene'), caps = all('.bit', el), bar = document.querySelector('.top'), knob = id('knob');
   let at = 0, trip = 0;
+  const PH = innerWidth <= 760 && innerHeight > innerWidth;
   MO.scene(el, (p) => {
-    at = p; FLOOD.set(p); caps.forEach((c, i) => c.classList.toggle('on', MO.still ? i === 0 : p >= +c.dataset.a && p < +c.dataset.b));
-  }, { screens: 6, still: window.FLOOD_STILL || 0, speed: 12 });
+    at = p; FLOOD.set(p); caps.forEach((c, i) => c.classList.toggle('on', MO.still ? i === 0 : p >= +(PH && c.dataset.pa || c.dataset.a) && p < +(PH && c.dataset.pb || c.dataset.b)));
+  }, { screens: PH ? 4.4 : 6, still: window.FLOOD_STILL || 0, speed: 12 });
   const glide = (p, s) => {
     const y0 = scrollY, y1 = el.offsetTop + p * (el.offsetHeight - innerHeight), t0 = performance.now(), me = ++trip;
     requestAnimationFrame(function step(n) { if (me !== trip) return; const k = Math.min(Math.max(n - t0, 0) / (s * 1000), 1); scrollTo({ top: y0 + (y1 - y0) * k * k * (3 - 2 * k), behavior: 'instant' }); if (k < 1) requestAnimationFrame(step); });

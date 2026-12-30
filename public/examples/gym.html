@@ -199,7 +199,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -254,6 +257,14 @@ h3{letter-spacing:-.01em}
 }
 @media (max-height:519px) and (min-aspect-ratio:21/20){.scene{--fl:var(--fy,calc(100svh - 84px))}.who p{display:none}.under{top:calc(var(--fl) + 14px);align-items:center;grid-template-columns:minmax(0,1fr) auto}.do .rate{display:none}.acts .btn{min-height:46px;padding:0 18px;font-size:16px}h1{font-size:clamp(19px,2.7vw,24px)}:root{--head:56px}.turn{max-width:none;white-space:nowrap;top:calc(var(--head) + 4px);font-size:clamp(25px,4.1vw,36px);letter-spacing:-.03em}}
 @media (max-height:519px) and (max-width:760px) and (min-aspect-ratio:21/20){.scene{--fl:var(--fy,calc(100svh - 144px))}.under{gap:10px 16px}.acts .btn{padding:0 14px;font-size:15px}.who h1{white-space:nowrap}.still .under .do{display:none}}
+/* an upright phone: the whole barbell, both ends, under one band of words */
+@media (max-width:760px) and (max-aspect-ratio:105/100){
+.move .scene>.pin{height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+.js:not(.no3d) .under{top:calc(var(--head) + 10px);gap:5px;transition:opacity .25s}.js:not(.no3d) .under .acts{display:none}
+.js:not(.no3d) .under h1{font-size:min(29px,7.25vw);white-space:nowrap}
+.js:not(.no3d) .turn.on~.under{opacity:0}
+.turn{top:calc(var(--head) + 12px);font-size:min(36px,9.2vw);max-width:none}
+}
 /* still version: keep the play button off the other buttons */
 @media (min-width:761px) and (max-aspect-ratio:21/20){.still .mo-ask:not(.in-foot){left:auto;right:var(--pad);translate:none}}
 @media (max-height:519px) and (min-aspect-ratio:21/20){.still .under .line{display:none}.still .under{padding-right:calc(var(--pad) + 164px)}}
@@ -688,7 +699,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -699,7 +710,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -707,8 +718,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -731,7 +746,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -1061,18 +1079,29 @@ const Press = (() => {
   const fall = (u) => 52 * hop(u, .027) + 13 * hop(u - .027, .0135) + 3 * hop(u - .0405, .0065);   // bounce of a rubber disc after landing
 
   let L = null, W = 0, H = 0, P = 0, I = null, stale = false; const wait = [];
+  // an upright phone sees the whole barbell on a shorter bar, goes to one end while the plates go on, and comes back for the lift
+  const upright = matchMedia('(max-width:760px) and (max-aspect-ratio:105/100)'); let low = 0;
+  function hold(l) {
+    const { w, h } = l, words = under.offsetTop + under.offsetHeight; low = Math.max(low, h + 60 - innerHeight);
+    l.phone = 1; l.only = 0; l.kk = .8; l.geo = Iron.geo(400, 180); l.s0 = w / 2 / 862; l.ww = 2 * 372 * l.s0; l.f0 = h - (MO.still ? 84 : low + 14); l.f1 = MO.still ? l.f0 : h - 18; l.top = words + 12;
+    l.H0 = Math.min((l.f0 - l.top - 104) / l.s0, 1400); l.s = l.s0; l.x = w / 2; l.fy = l.f0; l.W0 = l.W1 = l.W2 = l.ww; l.num = 60; l.eye = [0, 700, 2600];
+  }
+  function look(p) {
+    const l = L, u = MO.still ? 0 : part(p, .025, .1) * (1 - part(p, .468, .54)), z = 1 + .8 * u, s = l.s0 * z, floor = lerp(l.f0, l.f1, part(p, .02, .12)), on = KG.reduce((n, m, i) => n + m * part(p, HIT[i] - .03, HIT[i] + .04), 0);
+    l.s = s; l.W0 = l.ww * z; l.x = lerp(l.w / 2, l.w * .68 - 561 * s, u); l.fy = lerp(floor, l.h * .57 + s * (lerp(l.hold(40), l.hold(on), .6) + 14), u); l.eye = [430 * u, 700, 2600];
+  }
   function plan(w, h) {
     const cs = getComputedStyle(root), head = parseFloat(cs.getPropertyValue('--head')) || 68, tall = w / h < 1.05, side = !tall && h < 520, l = { w, h, tall, side };
     const row = under.offsetHeight + (tall ? 34 : side ? 26 : 52) + (MO.still && tall && w <= 760 ? 58 : 0);
     l.fy = Math.round(h - row); const room = l.fy - head - 8;
-    if (tall) {                                           // one end of the bar, close up
+    if (upright.matches) hold(l); else if (tall) {        // one end of the bar, close up
       l.s = w / 780; const left = w * .042, ww = w * .612; l.x = left + ww / 2; l.W0 = l.W1 = l.W2 = ww; l.B = (ww / 2 + w * .036) / l.s; l.geo = Iron.geo(l.B, l.B * .45); l.only = 1; l.kk = .74;
       l.H0 = Math.min(room / l.s - 262, ww / .86 / l.s); l.num = clamp(w * .13, 44, 96); l.eye = [(w * .36 - l.x) / l.s, 640, 1750];
     } else {
       l.s = Math.min(w / (side ? 2150 : 1950), room / (side ? 640 : 772)); l.x = w / 2; l.geo = Iron.geo(); l.only = 0; l.kk = 1;
       l.H0 = Math.min(room / l.s - 262, 640); l.W0 = Math.max(l.H0 * 1.44, 860) * l.s; l.W1 = 1080 * l.s; l.W2 = 1190 * l.s; l.num = side ? 40 : clamp(h * .1, 56, 104); l.eye = [0, 760, 2600];
     }
-    l.wait = l.only ? Math.max(90, (w - l.x) / l.s - l.geo.B - 105) : clamp(w / 2 / l.s - l.geo.B - 48, 270, 372);   // the first pair waits at the edge of the screen, or on the very end of the bar
+    l.wait = l.phone ? 296 : l.only ? Math.max(90, (w - l.x) / l.s - l.geo.B - 105) : clamp(w / 2 / l.s - l.geo.B - 48, 270, 372);   // the first pair waits at the edge of the screen, or on the very end of the bar
     const g = l.geo, at = g.B + 125; l.f = g.flex(at) / g.F; l.at = at;
     l.K = (kg) => l.kk * (4 + 84 * Math.pow(kg / 72.5, .85));                                         // how far the end hangs down for this many kilos a side
     const low = 225 - 14 + l.f * l.K(72.5) + 34; l.H1 = Math.min(l.H0 * .86, Math.max(low, l.H0 * .52)); l.H0 = Math.max(l.H0, l.H1 + 20);
@@ -1087,7 +1116,7 @@ const Press = (() => {
     const rest = h, kr = k; h -= 24 * part(p, UP - .05, UP - .004);
     const u = p - UP; let cap = 1e9, tip = 0, y, bulge = .016 + .05 * (1 - h / L.H0);
     KG.forEach((m, i) => { bulge += .045 * (m / 25) * knock(p - HIT[i], .012, .03); });
-    if (u > 0) { const top = L.H0 * (L.tall ? 1 : 1.02), a = push(u, .03, .118); h = lerp(h, top, a); k = kr * (1 + .0) + L.kk * 74 * Math.exp(-u / .038) * Math.cos(TAU * u / .118) * (1 - Math.exp(-u / .009)); bulge -= .05 * knock(u, .04, .118);
+    if (u > 0) { const top = L.phone ? Math.max(L.H0, (L.f1 - L.top - 112) / L.s0) : L.H0 * (L.tall ? 1 : 1.02), a = push(u, .03, .118); h = lerp(h, top, a); k = kr * (1 + .0) + L.kk * 74 * Math.exp(-u / .038) * Math.cos(TAU * u / .118) * (1 - Math.exp(-u / .009)); bulge -= .05 * knock(u, .04, .118);
       h += 2.4 * Math.sin(p * TAU / .0058) * part(p, .69, .705) * (1 - part(p, LET - .006, LET)); }     // holding it there is work
     y = h + 14;
     if (p > LET) { const t = clamp((p - LET) / (LAND - LET)), yp = lerp(y - L.f * k, 225, t * t); k = k * (1 - part(t, 0, .3)) - L.kk * 16 * Math.sin(Math.PI * t) * t; y = yp + L.f * k; }
@@ -1119,14 +1148,17 @@ const Press = (() => {
   const dpr = () => Math.min(devicePixelRatio || 1, 2, Math.sqrt(2600000 / (W * H)));
   const out = MO.canvas(word, (c, w, h) => { if (w !== W || h !== H || !L) { W = w; H = h; L = plan(w, h); } paint(c); });
   function paint(c) {
-    if (!L) return; const st = now(P), s = L.s, X = (x) => L.x + s * x, x2mm = (x) => (x - L.x) / s, B = st.bar, g = L.geo;
+    if (!L) return; if (L.phone) look(P); const st = now(P), s = L.s, X = (x) => L.x + s * x, x2mm = (x) => (x - L.x) / s, B = st.bar, g = L.geo;
     // the word: as tall as the bar lets it be, wider as it is pressed
     const head = (x) => { const m = clamp(x2mm(x), -g.B, g.B); return L.fy - s * Math.min(st.cap, g.y(m, B) - 14); }, hm = (L.fy - head(L.x)) / s;
     const t = clamp((L.H0 - hm) / (L.H0 - 200)), ww = L.tall ? L.W0 : t < .55 ? lerp(L.W0, L.W1, t / .55) : lerp(L.W1, L.W2, (t - .55) / .45);
     c.clearRect(0, 0, W, H); c.fillStyle = '#0a0a0a'; c.beginPath(); Press.draw(c, 'LIFT', { x: L.x - ww / 2, w: ww, foot: () => L.fy, head, bulge: st.bulge, lo: 0 }); c.fill();
     // the total
     const nh = L.num * st.squat, base = (x) => L.fy - s * (g.y(clamp(x2mm(x), -g.B, g.B), B) + 14 + st.jump) - 1, str = SUM[st.n], nw = Press.wide(str, 88) * L.num / Math.sqrt(st.squat), kw = Press.wide('KG', 88) * L.num * .36, gap = L.num * .1, nx = L.x - (nw + gap + kw) / 2;
-    c.beginPath(); Press.draw(c, str, { x: nx, w: nw, foot: base, head: (x) => base(x) - nh }); Press.draw(c, 'KG', { x: nx + nw + gap, w: kw, foot: base, head: (x) => base(x) - nh * .36 }); c.fill();
+    if (L.phone) {   // the total fills whatever room the bar leaves it: short while the bar is up, tall when it is down
+      const cx = clamp(L.x, L.ww / 2 + 16, W), b0 = (x) => L.fy - s * (g.y(clamp(x2mm(x), -g.B, g.B), B) + 14) - 1, top = Math.max(L.top + 8, b0(cx) - L.ww * 1.5), tallN = Math.max(46, b0(cx) - top) * st.squat, a = Press.wide(str, 88), k = Press.wide('KG', 88) * .36, one = L.ww * .97 / (a + .1 + k), x0 = cx - L.ww * .485;
+      c.beginPath(); Press.draw(c, str, { x: x0, w: a * one, foot: base, head: (x) => base(x) - tallN, lo: 50 }); Press.draw(c, 'KG', { x: x0 + (a + .1) * one, w: k * one, foot: base, head: (x) => base(x) - Math.min(tallN * .36, one * .5) }); c.fill();
+    } else { c.beginPath(); Press.draw(c, str, { x: nx, w: nw, foot: base, head: (x) => base(x) - nh }); Press.draw(c, 'KG', { x: nx + nw + gap, w: kw, foot: base, head: (x) => base(x) - nh * .36 }); c.fill(); }
     if (I) {
       const T = [], S = []; for (const sd of L.only ? [1] : [-1, 1]) { let a = 1e9, b = -1e9, low = 0;
         st.shift.forEach((d, i) => { if (d === null) return; const q = g.on(LOAD[i], sd, d, B, { spin: LOAD[i] === 'clip' ? (d - 197) * .012 : SPIN[i] * sd, near: [i && st.shift[i - 1] !== null && d - st.shift[i - 1] < 80 ? 1 : 0, i < 4 && st.shift[i + 1] !== null && st.shift[i + 1] - d < 80 ? 1 : 0] }); if (Math.abs(X(q.at[0])) > W * 1.6 + 400) return; T.push(q); if (LOAD[i] !== 'clip') { const w = Iron.DISC[LOAD[i]][0] / 2; if (d < 420) { a = Math.min(a, q.at[0] - w); b = Math.max(b, q.at[0] + w); low = q.at[1] - 225; } else S.push([q.at[0] - w, q.at[0] + w, q.at[1] - 225, 1]); } });
@@ -1138,7 +1170,7 @@ const Press = (() => {
     turn.classList.toggle('on', !MO.still && P > .872); stale = false;
   }
   const under = sc.querySelector('.under'), turn = sc.querySelector('.turn');
-  const S = MO.scene(sc, (p) => { P = p; if (L) paint(out.ctx); }, { screens: 6, still: .7, speed: 13 });
+  const S = MO.scene(sc, (p) => { P = p; if (L) paint(out.ctx); }, { screens: upright.matches ? 4.8 : 6, still: .7, speed: 13 });
   window.sceneAt = (p) => { P = p; paint(out.ctx); };
 
   const img = new Image(); img.onload = async () => {
@@ -1148,7 +1180,7 @@ const Press = (() => {
     if (L) paint(out.ctx); root.classList.add('lit'); wait.splice(0).forEach((f) => f()); };
   img.onerror = () => root.classList.add('no3d'); img.src = PICS.glow;
   document.fonts && document.fonts.ready.then(() => { L = null; W = 0; out.fit(); });
-  addEventListener('resize', () => { W = 0; });
+  addEventListener('resize', () => { W = 0; out.fit(); });   // a phone's bars folding away is a resize too, and the canvas itself has not changed size
 
   /* the other parts of the page draw their plates with this same renderer: it draws into a corner of the scene's canvas,
      the result is copied over, and the scene is painted again before anyone can see it */

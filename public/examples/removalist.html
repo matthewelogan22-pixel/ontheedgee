@@ -193,7 +193,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -239,6 +242,15 @@ html:not(.js) .scene canvas,html:not(.js) .clock,html:not(.js) .from{display:non
 @media (max-aspect-ratio:21/20) and (max-width:760px) and (max-height:759px){.move .from{display:none}}
 @media (max-height:699px) and (min-aspect-ratio:21/20){.hi h1{font-size:min(8.6vh,calc(var(--tw,46vw)/9.3))}.hi h1+p{margin-top:10px}.from{margin-top:16px}}
 @media (max-height:519px) and (min-aspect-ratio:21/20){.hi h1{font-size:24px}.hi h1+p{font-size:16px;margin-top:10px;line-height:1.4}.from{display:none}.hi .rate{position:static;white-space:normal;margin-top:10px;font-size:15px}.say b{font-size:26px}.say p{font-size:16px;margin-top:8px}.say .btn{padding:0 20px;margin-top:14px}.clock{bottom:10px;gap:0 16px}.clock b{font-size:23px}.clock b:first-child{min-width:0}.clock small{font-size:14px;margin-top:0;line-height:1.25;white-space:nowrap}}
+.hi .m,.say .m{display:none}
+@media (max-width:760px) and (orientation:portrait){
+.move .hi>p:not(.m),.move .say p:not(.m),.move .say .btn,.move .from{display:none}.move .hi>.m,.move .say .m{display:block}
+.move .hi h1{font-size:8.6vw;line-height:1.02}.move .hi>.m{margin:5px 0 0;font-size:min(15px,3.9vw);line-height:1.3;white-space:nowrap}.move .hi>.m+.m{margin-top:1px}.move .hi>.m .eg{font-size:.92em}
+.move .say b{font-size:5.9vw;line-height:1.1}.move .say .m{max-width:none;margin-top:3px;font-size:16px;line-height:1.3}
+.move .pin::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(var(--head) + 88px);background:linear-gradient(var(--bg) 82%,transparent)}
+.clock{left:0;right:0;bottom:0;height:40px;padding:0 var(--pad);display:flex;align-items:center;justify-content:flex-start;gap:11px;background:var(--bg)}.clock b{font-size:min(19px,4.8vw)}.clock b:first-child{min-width:4.5em}.clock small{margin:0 0 0 auto;max-width:none;white-space:nowrap;text-align:right}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:640px){.move .hi h1{font-size:5.5vw;white-space:nowrap}.move .hi h1 br{display:none}.move .pin::before{height:calc(var(--head) + 74px)}}
 /* ---------- shared ---------- */
 :root{--r:24px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,4vw,72px);align-items:end;margin-bottom:clamp(22px,2.6vw,40px)}
@@ -407,18 +419,20 @@ html:not(.js) .how-to li{opacity:1}
 <canvas role="img" aria-label="A small clay house with its roof off, and a removal truck beside it filling up with the furniture"></canvas>
 <div class="hi">
 <h1>Your whole house, <br>in one truck.</h1>
-<p>Two people and a truck for $165 an hour. <span class="eg">Example price</span></p>
+<p class="w">Two people and a truck for $165 an hour. <span class="eg">Example price</span></p>
+<p class="m">Two people and a truck, $165 an hour. <span class="eg">Example</span></p>
 <form class="from" autocomplete="off"><label class="sr" for="start">Where are you moving from?</label><input id="start" name="start" type="text" placeholder="Where are you moving from?" maxlength="60" autocapitalize="words" enterkeyhint="go"><button class="btn" type="submit">Get a price</button></form>
+<p class="m">Gold Coast removalists, 4.9 on Google. <span class="eg">Example</span></p>
 <p class="rate">Gold Coast removalists, 4.9 from 212 Google reviews <span class="eg">Example</span></p>
 </div>
 <ol class="say">
-<li><b>Heavy things go first.</b><p>The fridge and the wardrobe sit hard against the cab, so nothing can push them.</p></li>
-<li><b>Mattresses travel standing up.</b><p>In a clean cover we bring. Beds come apart first, and we carry the tools.</p></li>
-<li><b>Boxes fill the gaps.</b><p>A tight load can&rsquo;t slide about, so every corner gets something.</p></li>
-<li><b>Chairs and lamps go in last.</b><p>They come off first at the other end, so you&rsquo;ve somewhere to sit.</p></li>
-<li><b>The plant rides up front.</b><p>Next to whoever&rsquo;s driving.</p></li>
-<li><b>And that&rsquo;s everything.</b><p>Strapped, shut and ready to go by 10:40.</p></li>
-<li class="sock"><b>Except the sock.</b><p>There&rsquo;s always one.</p><a class="btn" href="#fits">See if your place fits</a></li>
+<li><b>Heavy things go first.</b><p>The fridge and the wardrobe sit hard against the cab, so nothing can push them.</p><p class="m">The fridge sits hard against the cab.</p></li>
+<li><b>Mattresses travel standing up.</b><p>In a clean cover we bring. Beds come apart first, and we carry the tools.</p><p class="m">In a clean cover we bring.</p></li>
+<li><b>Boxes fill the gaps.</b><p>A tight load can&rsquo;t slide about, so every corner gets something.</p><p class="m">A tight load can&rsquo;t slide about.</p></li>
+<li><b>Chairs and lamps go in last.</b><p>They come off first at the other end, so you&rsquo;ve somewhere to sit.</p><p class="m">They come off first at the other end.</p></li>
+<li><b>The plant rides up front.</b><p>Next to whoever&rsquo;s driving.</p><p class="m">Next to whoever&rsquo;s driving.</p></li>
+<li><b>And that&rsquo;s everything.</b><p>Strapped, shut and ready to go by 10:40.</p><p class="m">Strapped, shut and ready to go by 10:40.</p></li>
+<li class="sock"><b>Except the sock.</b><p>There&rsquo;s always one.</p><p class="m">Packed by 10:40. There&rsquo;s always one.</p><a class="btn" href="#fits">See if your place fits</a></li>
 </ol>
 <p class="clock" aria-hidden="true"><b>8:00 am</b><b>$0</b><small>Example job at $165 an hour</small></p>
 </div>
@@ -565,7 +579,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -576,7 +590,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -584,8 +598,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -608,7 +626,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -720,9 +741,15 @@ window.Clay = (() => {
   const qOf = (i, p) => clamp((p - T0 - i * STEP) / LEN, 0, 1);
 
   // ---- how it sits on each shape of screen
+  const mob = () => innerWidth <= 760 && innerHeight > innerWidth;
   function plan(w, h) {
     const bar = document.querySelector('.top').offsetHeight || 60, tall = matchMedia('(max-aspect-ratio:21/20)').matches, side = !tall && matchMedia('(max-height:519px)').matches, pad = w < 761 ? 20 : clamp(w * .025, 20, 40), l = { tall, side };
-    if (tall) {
+    if (mob()) {            // an upright phone: words on top, the whole lot under them, the bill in a strip along the bottom
+      const cx = 5.22, top = -4.5, sm = h < 600, up = sm ? .9 : 0, dv = up * 2 * Clay.K, tl = 14.05 - dv, foot = 42, y1 = bar + (sm ? 64 : 76), y0 = Math.max(y1, hi.offsetTop + hi.offsetHeight + 4), s0 = Math.min((w + 26) / 12.1, (h - 78 - y0) / tl), s = Math.min((w + 26) / 12.1, (h - y1 - foot) / tl);
+      l.o = [10.8 - up, -10.7 + up]; const tu = (l.o[0] + l.o[1]) * Clay.C + 3.62;
+      l.a = { cx, cy: top, px: w / 2, py: y0, s: s0 }; l.b = l.d = { cx, cy: top, px: w / 2, py: y1 + Math.max(0, (h - y1 - foot - tl * s) / 2), s };
+      const z = Math.min(w / 8, s * 1.6); l.m = { cx: tu, cy: 9.5 - dv, px: w / 2, py: h - foot - 4, s: z }; l.c = { cx: tu, cy: 6.5 - dv, px: w / 2, py: y1 + (h - y1 - foot) / 2, s: z };
+    } else if (tall) {
       const cap = w < 761 ? 104 : 150, s = Math.min((w + 26) / 12.1, (h - bar - cap - 10) / 14.05), text = hi.offsetHeight || 200, cx = 5.22, y0 = bar + Math.max(cap, text + (w < 761 ? 14 : 26)), y1 = bar + cap;
       l.o = [10.8, -10.7]; l.a = { cx, cy: -4.5, px: w / 2, py: y0, s }; l.b = { cx, cy: -4.5, px: w / 2, py: y1 + Math.max(0, (h - y1 - 10 - 14.05 * s) / 2), s };
       const z = Math.min(w / 7.9, s * 1.55), tu = (l.o[0] + l.o[1]) * Clay.C, tv = (l.o[0] - l.o[1]) * Clay.K;
@@ -737,13 +764,13 @@ window.Clay = (() => {
     sc.classList.toggle('tall', tall); sc.classList.toggle('side', side); return l;
   }
   const mix = (a, b, t) => t <= 0 ? a : t >= 1 ? b : { cx: lerp(a.cx, b.cx, t), cy: lerp(a.cy, b.cy, t), px: lerp(a.px, b.px, t), py: lerp(a.py, b.py, t), s: a.s * Math.pow(b.s / a.s, t) };
-  const cam = p => p < .5 ? mix(L.a, L.b, part(p, .035, .11)) : p < .925 ? mix(L.b, L.c, part(p, .775, .83)) : mix(L.c, L.d, part(p, L.tall ? .955 : .94, L.tall ? .995 : 1));
+  const cam = p => L.m ? (p < .5 ? p < .3 ? mix(L.a, L.b, part(p, .035, .1)) : mix(L.b, L.m, part(p, .33, .4)) : p < .7 ? mix(L.m, L.b, part(p, .6, .67)) : p < .9 ? mix(L.b, L.c, part(p, .785, .845)) : mix(L.c, L.d, part(p, .915, .96))) : p < .5 ? mix(L.a, L.b, part(p, .035, .11)) : p < .925 ? mix(L.b, L.c, part(p, .775, .83)) : mix(L.c, L.d, part(p, L.tall ? .955 : .94, L.tall ? .995 : 1));
 
   // ---- the truck, with whatever is in it
   const DROP = { panel: [.8, .826], roof: [.818, .842], rear: [.834, .853] }, DOOR = [.85, .884], FLY = [.886, .93], GO = [.93, .995];
   const fall = (p, k) => { const t = clamp((p - DROP[k][0]) / (DROP[k][1] - DROP[k][0]), 0, 1); return [1.5 * (1 - t * t), clamp(t * 5, 0, 1)]; };
   function truck(c, p, things) {
-    const t = clamp((p - GO[0]) / (GO[1] - GO[0]), 0, 1), go = L.far * t * t, ox = L.o[0], oy = L.o[1] + go, z = -sag - .1 * Math.sin(clamp(t * 7, 0, 1) * Math.PI) * .5, shut = seg(p, .8, .86), wheel = ((Math.round(go / .4 / (Math.PI / 12)) % 4) + 4) % 4;
+    const t = L.m ? 0 : clamp((p - GO[0]) / (GO[1] - GO[0]), 0, 1), go = L.far * t * t, ox = L.o[0], oy = L.o[1] + go, z = -sag - .1 * Math.sin(clamp(t * 7, 0, 1) * Math.PI) * .5, shut = seg(p, .8, .86), wheel = ((Math.round(go / .4 / (Math.PI / 12)) % 4) + 4) % 4;
     Clay.at(c, 'gs_open', ox, oy, 0, 1 - shut); Clay.at(c, 'gs_shut', ox, oy, 0, shut);
     things.filter(k => k.layer === 'back' && qOf(k.i, p) < 1).forEach(k => Clay.lean(c, k.n, k.x, k.y, k.z, k.s, k.ang, 0));
     Clay.at(c, 'wheels' + (go ? wheel : 0), ox, oy, 0); Clay.at(c, 'body', ox, oy, z); Clay.at(c, 'leaf', ox, oy, z, clamp((qOf(idx.monstera, p) - .9) / .1, 0, 1));
@@ -761,13 +788,13 @@ window.Clay = (() => {
   function paint(c, w, h, p, m) {
     const A = M.map((k, i) => { const o = pos(i, qOf(i, p)); o.i = i; o.id = k[0]; return o; }); c.save(); Clay.look(c, m); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     const shake = washing(p), one = i => { const k = A[i]; if (k.layer !== 'home') return; if (OWN.has(k.id)) Clay.at(c, 'hs_' + k.id, 0, 0, 0, k.home); Clay.lean(c, k.n, k.x + (k.id === 'washer' ? shake : 0), k.y, k.z, k.s, k.ang, 0); }, sh = i => { const k = A[i]; if (!OWN.has(k.id) && k.home > 0 && k.layer === 'home') Clay.at(c, 'hs_' + k.id, 0, 0, 0, k.home); };
-    const seen = L.tall ? 1 - part(p, .775, .805) + part(p, .955, .98) : 1;            // on a phone the empty house steps back while the truck shuts
+    const seen = L.tall ? 1 - (L.m ? part(p, .85, .886) : part(p, .775, .805)) + (L.m ? part(p, .915, .95) : part(p, .955, .98)) : 1;            // on a phone the empty house steps back while the truck shuts
     Clay.at(c, 'gs_house', 0, 0, 0, seen); Clay.at(c, 'house', 0, 0, 0, seen); HOME_A.forEach(sh); HOME_A.forEach(one); Clay.at(c, 'wallsA', 0, 0, 0, seen);
     if (A[idx.rug].layer === 'home') { sh(idx.rug); one(idx.rug); } HOME_B.forEach(sh); if (p < FLY[0]) Clay.at(c, 'hs_heron', 0, 0, 0, seen); HOME_B.forEach(one); Clay.at(c, 'frontB', 0, 0, 0, seen);
     if (p < FLY[0] && seen > .5) bird(c, 'bird_stand', 9.35, .25, 1.11);
     truck(c, p, A);
     A.filter(k => k.layer === 'air').sort((a, b) => (a.x - a.y + a.z) - (b.x - b.y + b.z)).forEach(k => Clay.lean(c, k.n, k.x, k.y, k.z, k.s, k.ang, 0));
-    if (p >= FLY[0] && p < FLY[1]) { const t = (p - FLY[0]) / (FLY[1] - FLY[0]), e = ez(t), x = lerp(9.35, L.o[0] + 1.15, e), y = lerp(.25, L.o[1] + 7, e), z = lerp(1.11, 2.93 - sag, e) + Math.sin(Math.PI * t) * 1.5; bird(c, Math.floor(T * 5.4) % 2 ? 'bird_up' : 'bird_down', x, y, z); }
+    if (p >= FLY[0] && p < FLY[1]) { const t = (p - FLY[0]) / (FLY[1] - FLY[0]), e = ez(t), x = lerp(9.35, L.o[0] + 1.15, e), y = lerp(.25, L.o[1] + 7, e), z = lerp(1.11, 2.93 - sag, e) + Math.sin(Math.PI * t) * (L.m ? .3 : 1.5); bird(c, Math.floor(T * 5.4) % 2 ? 'bird_up' : 'bird_down', x, y, z); }
     c.restore();
   }
   // the washing machine is still finishing its last load
@@ -777,16 +804,16 @@ window.Clay = (() => {
   const still = (w, h) => L.tall ? { cx: 5.22, cy: 2.3, px: w / 2, py: h / 2, s: Math.min(w / 12, h / 15.8) } : L.a;
 
   // ---- words
-  let on = -1; const TIMES = [[.068, .152], [.152, .264], [.272, .484], [.492, .692], [.7, .797], [.805, .925], [.955, 2]];
+  let on = -1; const PH = mob(), TIMES = PH ? [[.06, .152], [.152, .268], [.268, .488], [.488, .696], [.696, .805], [.805, .93], [.93, 2]] : [[.068, .152], [.152, .264], [.272, .484], [.492, .692], [.7, .797], [.805, .925], [.955, 2]];
   function words(p) {
     const gone = p > .045; if (gone !== hi.classList.contains('gone')) { hi.classList.toggle('gone', gone); hi.inert = gone; }
     let k = -1; TIMES.forEach((t, i) => { if (p >= t[0] && p < t[1]) k = i; }); if (k !== on) { on = k; says.forEach((li, i) => li.classList.toggle('on', i === k)); }
     const m = Math.round(clamp((p - T0) / (DOOR[1] - T0), 0, 1) * 32) * 5, hr = 8 + Math.floor(m / 60), t = hr + ':' + String(m % 60).padStart(2, '0') + ' am', d = '$' + Math.round(m / 60 * 165);
-    clock.classList.toggle('on', p > .06 && p < .925); if (clock.dataset.t !== t) { clock.dataset.t = t; clock.children[0].textContent = t; clock.children[1].textContent = d; }
+    clock.classList.toggle('on', p > .06 && (PH || p < .925)); if (clock.dataset.t !== t) { clock.dataset.t = t; clock.children[0].textContent = t; clock.children[1].textContent = d; }
   }
   // ---- springs: the body sinks as it fills and gives a little at every landing
   function weigh(p) { let a = 0, n = 0; for (let i = 0; i < N; i++) if (qOf(i, p) >= .96) { a += WT[i]; n++; } for (const k in DROP) if (p >= DROP[k][1]) n++; if (p >= DOOR[1]) n++; load = a / SUM; if (was >= 0 && n > was) vel += .32 * Math.min(2, n - was); was = n; }
-  const S = MO.scene(sc, p => { P = p; if (!L) return; weigh(p); if (!MO.still) words(p); else { sag = load * .05; out.draw(); } dirty = true; }, { screens: 5.6, still: .425, speed: 14 });
+  const S = MO.scene(sc, p => { P = p; if (!L) return; weigh(p); if (!MO.still) words(p); else { sag = load * .05; out.draw(); } dirty = true; }, { screens: PH ? 4.5 : 5.6, still: .425, speed: 14 });
   MO.loop(cv, (dt, t) => {
     T = t; const want = load * .055; for (let i = 0; i < 3; i++) { const h = dt / 3; vel += ((want - sag) * 420 - vel * 13) * h; sag += vel * h; } const moving = Math.abs(vel) > .002 || Math.abs(want - sag) > .0006;
     if (dirty || moving || washing(P) || (P > FLY[0] && P < FLY[1])) { dirty = false; out.draw(); }

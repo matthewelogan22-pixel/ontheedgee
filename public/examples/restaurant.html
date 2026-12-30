@@ -198,7 +198,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -380,6 +383,17 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
   .last img{height:78vw}.last .acts{flex-wrap:nowrap;gap:10px}.last .acts .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}
   .foot .cols{grid-template-columns:1fr 1fr}
 }
+/* an upright phone: the name and one line at the top, the whole sign and then the whole bowl under them */
+.mid,.m{display:none}
+@media (max-width:760px) and (orientation:portrait){
+  .move .hello{top:calc(var(--name) + 25px)}.move .hello h1,.move .mid,.move .read h2{font-size:min(5.4vw,24px);line-height:1.25;white-space:nowrap}
+  .move .hello .acts,.move .hello .rate{display:none}
+  .move .hello .m{display:flex;justify-content:space-between;gap:12px;margin-top:3px;font-size:15px;line-height:1.35}.move .hello .m a{color:inherit;text-decoration:none;padding:12px 0;margin:-12px 0;white-space:nowrap}
+  .move .mid,.move .read{display:block;position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:calc(var(--name) + 25px);bottom:auto;width:auto;margin:0}
+  .move .mid,.move .read{pointer-events:none}.mid{opacity:0;transition:opacity .25s}.mid.on{opacity:1}
+  .move .read p{display:none}.move .read p.m{display:block;margin:3px 0 0;font-size:16px;line-height:1.35;max-width:none}
+  .move .name{z-index:2}.move .made{display:none}
+}
 /* a phone on its side */
 @media (max-width:900px) and (min-aspect-ratio:105/100){:root{--name:30px}}
 @media (max-width:760px) and (min-aspect-ratio:105/100){:root{--name:26px}.hello{bottom:24px}.hello .say{display:none}.hello .acts{margin-top:20px}.hello .rate{margin-top:12px}}
@@ -403,8 +417,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
         <p class="say">Walk in, book a table, or text us your order and pick it up.</p>
         <div class="acts"><a class="btn" href="#prices">See the menu</a><a class="btn line lap-only" href="#bowl">Build a bowl</a><a class="btn line ph-only" href="tel:+61491570157">Call 0491 570 157</a></div>
         <p class="rate">4.7 from 312 Google reviews <span class="eg">(example)</span></p>
+        <p class="m"><span>4.7 on Google <span class="eg">(example)</span></span><a href="tel:+61491570157">0491 570 157</a></p>
       </div>
-      <div class="read" id="read"><h2>Made here each morning.</h2><p>We roll and cut the noodles out the back. When they’re gone, we shut.</p></div>
+      <p class="mid" id="mid">We roll and cut the noodles<br>out the back.</p>
+      <div class="read" id="read"><h2>Made here each morning.</h2><p>We roll and cut the noodles out the back. When they’re gone, we shut.</p><p class="m">When they’re gone, we shut.</p></div>
     </div>
   </section>
 
@@ -607,7 +623,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -618,7 +634,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -626,8 +642,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -650,7 +670,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -734,7 +757,7 @@ window.MO = (() => {
   const grain = (() => { const c = sheet(128, 128), x = c.getContext('2d'), d = x.createImageData(128, 128); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = s % 256; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return c; })();
 
   // where the camera is: x, y of the photo's corner on the screen and how many pixels one unit takes
-  let KEY = null, C = 0;
+  let KEY = null, C = 0; const PH = !still && innerWidth <= 760 && innerHeight > innerWidth;
   function fit() {
     const w = $('sign').clientWidth, h = $('sign').clientHeight, up = w / h < 1.05, hello = $('hello');
     if (!up) {
@@ -742,18 +765,24 @@ window.MO = (() => {
       C = bk.offsetWidth ? Math.min(w * .646, bk.getBoundingClientRect().left - 14 - 119 * k) : w * .646; document.documentElement.style.setProperty('--c', C + 'px'); // the chopsticks stop short of the Book button
       KEY = [at(.5, 37), at(.54, 8), at(.48, 147), 320];
     }
+    else if (PH) {
+      const top = hello.offsetTop + hello.offsetHeight + 10, line = Math.max(...['mid', 'read'].map((i) => $(i).offsetTop + $(i).offsetHeight)) + 8, foot = 12, room = h - foot - line, far = Math.max(-480, Math.min(0, room / (w * .97 / 809) - 1590));
+      const s0 = Math.min((h - 82 - top) / 1580, w * .95 / 1078), on = (s, cx, b) => ({ s, x: w / 2 - cx * s, y: h - b - 1604 * s });
+      KEY = [{ s: s0, x: w / 2 - 411 * s0, y: top - 34 * s0 + (h - 82 - top - 1580 * s0) / 2 }, null, null, far, (go, D) => { const s = Math.min(room / (1590 + D), lerp(w * .96 / 1078, w * .97 / 809, go)); return on(s, lerp(411, 540, go), foot + (room - (1590 + D) * s) / 2); }]; // the noodles go down into the bowl and the camera comes in with them, so the two together always fill the picture
+    }
     else {
       const top = hello.offsetTop + hello.offsetHeight + 6, s0 = Math.min((h - top - 12) / 1580, w * .9 / 1078), nb = $('name').offsetTop + $('name').offsetHeight, s1 = Math.min(w * .9 / 809, (h - 30 - nb) / 1574), s2 = Math.min(s1 * .95, (h + 35 - nb) / 1840); // lifted, the noodles end 236 units above the photo
       KEY = [{ s: s0, x: w / 2 - 411 * s0, y: top - 34 * s0 + (h - top - 12 - 1580 * s0) / 2 }, { s: s1, x: w / 2 - 540 * s1, y: h - 26 - 1604 * s1 }, { s: s2, x: w / 2 - 540 * s2, y: h + 55 - 1604 * s2 }, 280];
     }
     cv.draw();
   }
-  function camera(p) { const a = part(p, ...T.near), b = part(p, ...T.back), [A, B, C] = KEY, m = (k) => lerp(lerp(A[k], B[k], a), C[k], b); return { s: m('s'), x: m('x'), y: m('y') }; }
+  const dip = (p) => { const go = clamp((p - T.lift[0]) / (T.lift[1] - T.lift[0])), e = (go < .25 ? go * go * 2 : go - .125) / .875; return [e, KEY[3] * e]; };
+  function camera(p) { const a = part(p, ...T.near), b = part(p, ...T.back), [A, B, C, , M] = KEY; if (M) { const N = M(...dip(p)), mx = (k) => lerp(A[k], N[k], a); return { s: mx('s'), x: mx('x'), y: mx('y') }; } const m = (k) => lerp(lerp(A[k], B[k], a), C[k], b); return { s: m('s'), x: m('x'), y: m('y') }; }
 
   function draw(ctx, w, h) {
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#0b0c0e'; ctx.fillRect(0, 0, w, h); if (!pic || !KEY) return;
     const p = P, c = camera(p), low = part(p, ...T.low), out = part(p, ...T.out), gone = part(p, ...T.gone), red = part(p, ...T.red), day = part(p, ...T.day);
-    const go = clamp((p - T.lift[0]) / (T.lift[1] - T.lift[0])), D = KEY[3] * (go < .25 ? go * go * 2 : go - .125) / .875, stut = p < .045 ? 1 : p < .052 ? .1 : p < .064 ? .85 : p < .069 ? .05 : p < .078 ? .5 : 0, f = bad * power * stut;
+    const D = dip(p)[1], stut = p < .045 ? 1 : p < .052 ? .1 : p < .064 ? .85 : p < .069 ? .05 : p < .078 ? .5 : 0, f = bad * power * stut;
     const put = (img, b, a, how) => { if (a < .004) return; ctx.globalAlpha = Math.min(1, a); ctx.globalCompositeOperation = how || 'source-over'; ctx.drawImage(img, b[0], b[1], b[2], b[3]); };
     ctx.save(); ctx.imageSmoothingQuality = 'high'; ctx.translate(c.x, c.y); ctx.scale(c.s, c.s);
     // the wall, and the light the sign throws on it
@@ -764,7 +793,7 @@ window.MO = (() => {
       const up = (b, d) => [b[0], b[1] - d, b[2], b[3]];
       if (day < 1) { put(pic.sticksRed, AT.sticks, red); put(pic.liftRed, AT.lift, red); put(pic.strandRed, AT.strand, red); }
       put(pic.sticks, up(AT.sticks, D), day); noodles(ctx, c, h, D, day, p);
-      const n = thin(535, D), b = AT.strand; put(pic.strand, [(b[0] - CX) * n + CX + sway(535, D, p), b[1] - rise(535) * D, b[2] * n, b[3]], day);
+      const n = thin(535, D), b = AT.strand; put(pic.strand, [(b[0] - CX) * n + CX + sway(535, D, p), b[1] - rise(535) * D, b[2] * n, b[3] + Math.min(0, rise(535) * D)], day);
     }
     // the tubes: lit, then low, then only glass, then gone
     if (gone < 1) {
@@ -776,7 +805,7 @@ window.MO = (() => {
   const sway = (y, D, p) => Math.sin(Math.PI * clamp((SEAM - y) / (SEAM - TOP))) * Math.sin(p * 21) * Math.min(5, D * .04);
   // the noodles stretch: what is at the rim stays put, what is on the chopsticks moves the whole way
   function noodles(ctx, c, h, D, a, p) {
-    if (a < .004) return; const b = AT.lift; ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a; if (D < .5) { ctx.drawImage(pic.lift, b[0], b[1], b[2], b[3]); return; }
+    if (a < .004) return; const b = AT.lift; ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a; if (Math.abs(D) < .5) { ctx.drawImage(pic.lift, b[0], b[1], b[2], b[3]); return; }
     const m = ctx.getTransform(), k = m.a, step = k / c.s > 1.4 ? 3 : 2, to = (y) => m.f + (y - rise(y) * D) * k, N = 160, dy = b[3] / N, px = pic.lift.height / b[3];
     let i = 0, y0 = b[1], q0 = to(y0), y1 = y0 + dy, q1 = to(y1); const end = Math.min(h * k / c.s, to(b[1] + b[3]));
     const src = (q) => { while (q > q1 && i < N - 1) { i++; y0 = y1; q0 = q1; y1 = b[1] + dy * (i + 1); q1 = to(y1); } return y0 + (y1 - y0) * clamp((q - q0) / (q1 - q0)); };
@@ -793,17 +822,19 @@ window.MO = (() => {
     s.className = 'scene flat'; s.setAttribute('aria-label', 'The real bowl'); pin.className = 'pin'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'A bowl of laksa on a dark bench, with chopsticks lifting the noodles out of it');
     pin.append(c, $('read')); s.append(pin); $('scene').after(s); $('scene').setAttribute('aria-label', 'A neon sign of a noodle bowl');
     real = MO.canvas(c, (ctx, w, h) => {
-      const was = [P, KEY], top = $('top').offsetHeight, wide = w / h >= 1.05, k = (h - top) / 900, z = wide ? .48 * k : Math.min(w * .855 / 809, (h - 30 - top) / 1657, (h + 35 - top) / 1840);
-      const at = wide ? { s: z, x: C - 408 * z, y: top + 147 * k } : { s: z, x: w / 2 - 540 * z, y: h + 55 - 1604 * z };
-      P = 1; KEY = [at, at, at, wide ? 320 : 280]; draw(ctx, w, h); [P, KEY] = was;
+      const was = [P, KEY], top = $('top').offsetHeight, wide = w / h >= 1.05, k = (h - top) / 900, ph = innerWidth <= 760 && innerHeight > innerWidth, z = wide ? .48 * k : ph ? Math.min(w * .96 / 809, (h - 26 - top) / 1170) : Math.min(w * .855 / 809, (h - 30 - top) / 1657, (h + 35 - top) / 1840);
+      const at = wide ? { s: z, x: C - 408 * z, y: top + 147 * k } : { s: z, x: w / 2 - 540 * z, y: h + (ph ? -14 : 55) - 1604 * z };
+      P = 1; KEY = [at, at, at, wide ? 320 : ph ? -430 : 280]; draw(ctx, w, h); [P, KEY] = was;
     });
   }
 
   function scene(p) {
-    P = p; const bye = part(p, ...T.hello), e = $('hello'); e.style.opacity = 1 - bye; e.style.transform = `translateY(${-bye * 30}px)`; e.style.visibility = bye >= 1 ? 'hidden' : '';
-    $('read').classList.toggle('on', p > T.read); cv.draw();
+    P = p; const bye = part(p, ...T.hello), e = $('hello'); e.style.opacity = 1 - bye; e.style.transform = `translateY(${-bye * (PH ? 0 : 30)}px)`; e.style.visibility = bye >= 1 ? 'hidden' : '';
+    if (PH) { $('mid').classList.toggle('on', p > .16 && p < .76); }
+    $('read').classList.toggle('on', p > (PH ? .8 : T.read)); cv.draw();
   }
-  fit(); MO.scene($('scene'), scene, { screens: 4.4, still: 0 }); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+  if (PH) { T.lift = [.5, .94]; T.gone = [.46, .53]; }
+  fit(); MO.scene($('scene'), scene, { screens: PH ? 4.2 : 4.4, still: 0 }); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
 
   MO.pics(SRC).then((r) => {
     r.low = turnedDown(r.on, .12, .6); r.wallLow = turnedDown(r.wallOn, .16, .5);

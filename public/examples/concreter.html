@@ -193,7 +193,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -248,6 +251,15 @@ html:not(.js) .pin{height:auto;position:relative}html:not(.js) .stage{position:r
 @media (max-height:520px) and (min-aspect-ratio:5/4),(max-width:760px) and (min-aspect-ratio:5/4){.say>.bit,.say>p.bit{width:48vw;padding:10px var(--pad) 14px 20px}.say .acts,.say .bit>h1+p{display:none}.say>p.bit{font-size:20px}
 .scene:not(.flat) .choose{width:50vw;padding:6px var(--pad) 4px 20px}.scene:not(.flat) .choose h2{font-size:22px}.scene:not(.flat) .choose .fins{margin:8px 0 6px;gap:6px}.scene:not(.flat) .choose .fins button{min-height:44px;font-size:15px}.scene:not(.flat) .choose .fins canvas{width:44px;height:44px}.scene:not(.flat) .fact{min-height:0}.scene:not(.flat) .fact br,.scene:not(.flat) #about{display:none}}
 @media (max-width:760px) and (min-aspect-ratio:5/4){:root{--h1:clamp(23px,min(4vw,8.4vh),34px)}.say .rate{font-size:15px}}
+/* a phone held upright. One band for the words, then the whole house and its driveway, edge to edge, in the same place from the first frame to the last. first.js asks the same question in phone() */
+@media (max-width:760px) and (max-aspect-ratio:1249/1000){:root{--band:150px;--h1:clamp(33px,9.2vw,44px)}
+.move .scene:not(.flat){height:560vh!important}.jump{top:440vh}
+.stage{top:calc(var(--head) + var(--band))}#house{inset:auto;left:-8.2vw;top:0;width:137.6vw;max-width:none;height:auto}
+.say,.scene:not(.flat) .choose{height:var(--band)}.say{overflow:hidden}.say>.bit,.say>p.bit{height:100%;padding:8px var(--pad) 0}.say .bit>h1+p{display:none}.say .rate{margin-top:10px}.say>p.bit>b{display:block}.say>p.bit{font-size:25px;line-height:1.24;padding-top:14px}
+.scene:not(.flat) .choose{padding:4px var(--pad) 0}.scene:not(.flat) .choose h2{font-size:22px;line-height:1.2}.scene:not(.flat) .choose .fins{grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0 6px}
+.scene:not(.flat) .choose .fins button{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;min-height:72px;padding:0 0 6px 8px;font-size:14px;line-height:1.1}.scene:not(.flat) .choose .fins canvas{width:calc(100% + 8px);height:30px;max-width:none;object-fit:cover;margin:0 0 auto -8px}
+.scene:not(.flat) .fact{min-height:0;line-height:1.3}.scene:not(.flat) .fact br,.scene:not(.flat) #about,.scene:not(.flat) .choose .lk{display:none}
+.scene.flat>.pin,html:not(.js) .pin{padding-top:calc(var(--head) + var(--band))}.flat .stage,html:not(.js) .stage{top:auto;height:91.9vw;min-height:0}}
 /* rest.css: everything under the first scene. Flat plain blocks pushed hard into the corners, nothing rounded, nothing floating. */
 .lead h2,.ttl h2,.say2 h2,.give h2,.last h2,.faq h2{letter-spacing:-.02em}
 .duo{display:grid;grid-template-columns:62vw minmax(0,1fr);gap:clamp(20px,2.8vw,44px);margin-left:calc(-1*var(--pad));align-items:start}
@@ -510,7 +522,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -521,7 +533,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -529,8 +541,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -553,7 +569,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -772,14 +791,14 @@ void main(){
 
 // A driveway being poured in a real photo. The pit, the steel, the wet concrete and the straightedge are all measured in
 // metres on the photo's own ground (camera 1.5 m up), so everything shrinks with distance and hides what is behind it.
-const Pour = async (canvas, pic) => {
+const Pour = async (canvas, pic, span = 441) => {   // span: how far below y 560 the hand washing reaches, in photo pixels
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const VS = `#version 300 es
   in vec2 p; out vec2 v; void main(){ v = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }`;
   const FS = `#version 300 es
   precision highp float; precision highp int; precision highp sampler2D; in vec2 v; out vec4 o;
-  uniform sampler2D P, K, T, TH, Q, M; uniform vec4 uV; uniform float uPx, uF, uB, uW, uDry, uCut, uStrip, uS, uSheen; uniform vec2 uEnds; uniform int uA, uC;
+  uniform sampler2D P, K, T, TH, Q, M; uniform vec4 uV; uniform float uSpan, uPx, uF, uB, uW, uDry, uCut, uStrip, uS, uSheen; uniform vec2 uEnds; uniform int uA, uC;
   const mat3 G = mat3(.0022423199,-.0020162154,8.4651879e-7,.0046732214,.005357045,-.0020102761,-5.4427402,-2.7533123,1.);
   const vec3 UP = vec3(-.00042,.99999,.00385); const vec3 EYE = vec3(-2.32034,-2.66095,1.5); const vec2 SZ = vec2(1500.,1001.1);
   const vec3 SUN = normalize(vec3(.62,-.36,.62)); const float PIT = -.10, BAR = -.045;
@@ -871,7 +890,7 @@ const Pour = async (canvas, pic) => {
       } else {
         /* pulled flat: a wet mirror first, then the hose, then dry */
         vec4 s = stones(m/.47, dx/.47, dy/.47, .9); float cloud = q4(m*.045).a*.5+q4(m*.12+.2).a*.3+q4(m*.33+.7).a*.2-.5, wob = (q4(m*.10).a-.5)*1.3+(q4(m*.5).b-.5)*.35;
-        float hand = textureLod(M, kuv(p)*vec2(1.,3.), 0.).r, dw = m.y-uW-wob, w = max(smoothstep(-.05,.55,dw), hand), show = smoothstep(.0,.30, w*1.32-(1.-s.a)*1.02);
+        float hand = textureLod(M, vec2(p.x/1500., clamp((p.y-560.)/uSpan, .003, .997)), 0.).r, dw = m.y-uW-wob, w = max(smoothstep(-.05,.55,dw), hand), show = smoothstep(.0,.30, w*1.32-(1.-s.a)*1.02);
         float dry = smoothstep(-.16,.16, uDry*1.36-.18-(.5-cloud*1.4)), ripple = (q4(m*vec2(.55,.9)).b-.5)+(q4(m*1.7).b-.5)*.4;
         vec3 paste = vec3(.232,.227,.212)*(1.+cloud*.34)*(1.+(textureLod(Q, vec2(m.y*.5,m.x*3.), 2.).b-.5)*.10), st = lin(s.rgb)*1.36*(1.+cloud*.10), ws; st = mix(st, .40*pow(st/.40, vec3(1.35)), .7);
         ws = max(mix(vec3(lum(st)), st, 1.75),0.)*.56; c = mix(paste, mix(ws, st, dry), show);
@@ -906,7 +925,7 @@ const Pour = async (canvas, pic) => {
   gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr); if (later) while (!gl.getProgramParameter(pr, later.COMPLETION_STATUS_KHR)) await new Promise((ok) => setTimeout(ok, 30));
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr), ...parts.map((x) => gl.getShaderInfoLog(x))); return null; }
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ['P', 'K', 'T', 'TH', 'Q', 'M', 'uV', 'uPx', 'uF', 'uB', 'uW', 'uDry', 'uCut', 'uStrip', 'uS', 'uSheen', 'uEnds', 'uA', 'uC']) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ['P', 'K', 'T', 'TH', 'Q', 'M', 'uV', 'uSpan', 'uPx', 'uF', 'uB', 'uW', 'uDry', 'uCut', 'uStrip', 'uS', 'uSheen', 'uEnds', 'uA', 'uC']) U[n] = gl.getUniformLocation(pr, n);
 
   /* noise that repeats: r soft heaps, g round clods, b finer grain, a slow wander */
   const noise = (() => {
@@ -926,17 +945,17 @@ const Pour = async (canvas, pic) => {
     if (wrap && sharp && src !== noise) gl.texParameterf(gl.TEXTURE_2D, ani.TEXTURE_MAX_ANISOTROPY_EXT, sharp); if (mips) gl.generateMipmap(gl.TEXTURE_2D); return t;
   };
   /* what the visitor has washed off by hand, laid out like the ground part of the photo */
-  const hand = document.createElement('canvas'), hc = hand.getContext('2d'); hand.width = 750; hand.height = 220; hc.fillStyle = '#000'; hc.fillRect(0, 0, 750, 220);
+  const hand = document.createElement('canvas'), hc = hand.getContext('2d'); const HH = Math.round(220 * span / 441); hand.width = 750; hand.height = HH; hc.fillStyle = '#000'; hc.fillRect(0, 0, 750, HH);
   tex(0, pic.photo, false, true); tex(1, pic.map, false, false); tex(2, pic.stone, true, true); tex(3, pic.high, true, true); tex(4, noise, true, soft); const mt = tex(5, hand, false, false);
   ['P', 'K', 'T', 'TH', 'Q', 'M'].forEach((n, i) => gl.uniform1i(U[n], i));
   const send = () => { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, mt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, hand); };
   /* x, y in the photo's own pixels (1500 wide); r in metres on the ground */
   const wash = (x, y, r = .42) => { const k = (y - 503) / 1.5, rx = r * k * .5, ry = Math.max(3, rx * (y - 503) / 712 * 1.15); hc.save(); hc.translate(x * .5, (y - 560) * 220 / 441); hc.scale(rx, ry); const g = hc.createRadialGradient(0, 0, .1, 0, 0, 1); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); hc.globalCompositeOperation = 'lighter'; hc.fillStyle = g; hc.fillRect(-1, -1, 2, 2); hc.restore(); send(); };
-  const unwash = () => { hc.globalCompositeOperation = 'source-over'; hc.fillStyle = '#000'; hc.fillRect(0, 0, 750, 220); send(); };
+  const unwash = () => { hc.globalCompositeOperation = 'source-over'; hc.fillStyle = '#000'; hc.fillRect(0, 0, 750, HH); send(); };
   /* where the side boards are, so the straightedge just rests on them */
   const RIGHT = [[1.62, 7.7], [-3.1, 6.35]], ends = (y) => [y > 6.35 ? 1.5 - (7.7 - y) * 3.4 : -5.5, y > 1.6 ? 8.35 : y > -.85 ? 8.6 : 9.9];
   const draw = ({ view, front = 99, board = 99, wash: w = 99, dry = 0, cut = 0, strip = 1, sheen = 1, from = 1, to = 1, s = 1 }) => {
-    gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform4fv(U.uV, view); gl.uniform1f(U.uPx, canvas.width / view[2]); gl.uniform1f(U.uF, front); gl.uniform1f(U.uB, board); gl.uniform1f(U.uW, w); gl.uniform1f(U.uDry, dry); gl.uniform1f(U.uCut, cut);
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform4fv(U.uV, view); gl.uniform1f(U.uSpan, span); gl.uniform1f(U.uPx, canvas.width / view[2]); gl.uniform1f(U.uF, front); gl.uniform1f(U.uB, board); gl.uniform1f(U.uW, w); gl.uniform1f(U.uDry, dry); gl.uniform1f(U.uCut, cut);
     gl.uniform1f(U.uStrip, strip); gl.uniform1f(U.uSheen, sheen); gl.uniform1i(U.uA, from); gl.uniform1i(U.uC, to); gl.uniform1f(U.uS, -2.75 + s * 10.5); gl.uniform2fv(U.uEnds, ends(board)); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   return { draw, wash, unwash, gl };
@@ -948,13 +967,15 @@ const Pour = async (canvas, pic) => {
   const says = [...document.querySelectorAll('.say > .bit')], TOP = 545, PW = 1500, PH = 1001;
   let P = null, p = still ? 1 : 0, view = [0, TOP, PW, PH - TOP], k = 0, fin = 1, from = 1, to = 1, s = 1, then = null, asked = 0;
 
+  const phone = () => MO.small() && innerWidth < innerHeight * 1.25;   // a phone held upright: the whole house is in the picture and the words have their own band (first.css, the last block)
+
+  const hose = (p) => { const a = phone() ? .64 : .68, b = a + .16; return p < a ? 99 : p < b ? lerp(8.6, -4, (p - a) / .16) : -9; };
   const at = (p) => ({
-    front: p < .42 ? lerp(3.4, -5, p / .42) : -9, board: p < .12 ? 99 : p < .54 ? lerp(8.2, -3.6, (p - .12) / .42) : -9, wash: p < .68 ? 99 : p < .84 ? lerp(8.6, -4, (p - .68) / .16) : -9,
-    dry: part(p, .82, .92), strip: 1 - part(p, .84, .9), cut: part(p, .86, .94), ...(p < .9 ? { from: 1, to: fin, s: part(p, .86, .9) } : { from, to, s }) });
+    front: p < .42 ? lerp(3.4, -5, p / .42) : -9, board: p < .12 ? 99 : p < .54 ? lerp(8.2, -3.6, (p - .12) / .42) : -9, wash: hose(p), dry: part(p, .82, .92), strip: 1 - part(p, .84, .9), cut: part(p, .86, .94), ...(p < .9 ? { from: 1, to: fin, s: part(p, .86, .9) } : { from, to, s }) });
 
   /* the photo fills the stage like object-fit does; the drawing only covers the ground, and lines up with it */
   const fit = () => {
-    const W = stage.clientWidth, H = stage.clientHeight, [ox, oy] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100), z = Math.max(W / PW, H / PH), x = (PW - W / z) * ox, y = (PH - H / z) * oy, top = Math.max(0, Math.round((TOP - y) * z)), h = H - top;
+    const W = stage.clientWidth, H = stage.clientHeight, up = phone(), [ox, oy] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100), z = up ? img.offsetWidth / PW : Math.max(W / PW, H / PH), x = up ? -img.offsetLeft / z : (PW - W / z) * ox, y = up ? 0 : (PH - H / z) * oy, top = Math.max(0, Math.round((TOP - y) * z)), h = H - top;
     const d = Math.max(1.25, Math.min(devicePixelRatio || 1, 2)), most = Math.min(d, Math.sqrt(2000000 / (W * h))); k = k ? Math.min(k, most) : most;
     cv.style.top = top + 'px'; cv.style.height = h + 'px'; cv.width = Math.round(W * k); cv.height = Math.round(h * k); view = [x, y + top / z, W / z, h / z];
   };
@@ -964,12 +985,12 @@ const Pour = async (canvas, pic) => {
   const paint = () => { if (P) P.draw({ view, ...at(p) }); };
 
   /* washing it by hand, and once by itself to show how */
-  let washed = false, touched = false, show = null; const open = () => p > .545 && p < .7;
-  const STROKE = (t) => { const a = t * 3, k = Math.min(2, Math.floor(a)), f = a - k, u = f * f * (3 - 2 * f); return [k % 2 ? lerp(985, 520, u) : lerp(500 + k * 10, 985, u), 712 + a * 46]; };
+  let washed = false, touched = false, show = null; const open = () => p > .545 && p < (phone() ? .66 : .7);
+  const STROKE = (t) => { const a = t * 3, k = Math.min(2, Math.floor(a)), f = a - k, u = f * f * (3 - 2 * f); return phone() ? [k % 2 ? lerp(1010, 330, u) : lerp(300, 1010, u), 740 + a * 110] : [k % 2 ? lerp(985, 520, u) : lerp(500 + k * 10, 985, u), 712 + a * 46]; };
   let last = 0;
   const tick = (now) => {
     asked = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let more = false;
-    if (show !== null) { if (touched || !open()) show = null; else { const a = show; show = Math.min(1, show + dt / 2.2); for (let i = 0; i < 6; i++) { const q = STROKE(lerp(a, show, i / 6)); P.wash(q[0], q[1], .42); } washed = true; more = show < 1; if (!more) show = null; } }
+    if (show !== null) { if (touched || !open()) show = null; else { const a = show; show = Math.min(1, show + dt / 2.2); for (let i = 0; i < 6; i++) { const q = STROKE(lerp(a, show, i / 6)); P.wash(q[0], q[1], phone() ? .5 : .42); } washed = true; more = show < 1; if (!more) show = null; } }
     if (s < 1) { s = Math.min(1, s + dt / (then !== null ? .4 : 1.25)); if (s >= 1) { from = to; if (then !== null && then !== to) { to = then; s = 0; } then = null; } more = more || s < 1; }
     pace(now); const e = s; s = e < .5 ? 2 * e * e : 1 - (2 - 2 * e) * (2 - 2 * e) / 2; paint(); s = e; if (more) ask();
   };
@@ -985,8 +1006,8 @@ const Pour = async (canvas, pic) => {
   const pick = (on) => { choose.classList.toggle('off', !on); near.classList.toggle('off', !on); choose.inert = !on; };
   const move = (v) => {
     p = v; if (root.classList.contains('no3d')) return;
-    say(p < .07 ? 0 : p < .3 ? 1 : p < .55 ? 2 : p < .68 ? 3 : p < .82 ? 4 : p < .905 ? 5 : 6); pick(p >= .905);
-    stage.style.transform = `scale(${(1 + (MO.small() ? .08 : .14) * part(p, .2, .56) * (1 - part(p, .8, .92))).toFixed(4)})`; root.classList.toggle('washing', open());
+    say(p < .07 ? 0 : p < .3 ? 1 : p < .55 ? 2 : p < (phone() ? .64 : .68) ? 3 : p < (phone() ? .8 : .82) ? 4 : p < .905 ? 5 : 6); pick(p >= .905);
+    stage.style.transform = phone() ? '' : `scale(${(1 + (MO.small() ? .08 : .14) * part(p, .2, .56) * (1 - part(p, .8, .92))).toFixed(4)})`; root.classList.toggle('washing', open());
     if (P) { if (washed && p < .5) { P.unwash(); washed = touched = false; } if (open() && !washed && p > .57 && show === null) show = 0; ask(); }
   };
   if (!still) { pick(false); MO.scene(root, move, { screens: 6 }); } else MO.scene(root, () => {}, { still: 1 });
@@ -1003,7 +1024,7 @@ const Pour = async (canvas, pic) => {
   window.pourScene = { cover, get p() { return p; }, get P() { return P; }, get k() { return k; } };
 
   MO.pics({ photo: img.src, ...window.POUR }).then(async (pic) => {
-    P = pic.photo && pic.map && pic.stone && pic.high && await Pour(cv, pic);
+    P = pic.photo && pic.map && pic.stone && pic.high && await Pour(cv, pic, phone() ? 940 : 441);
     if (!P) { P = null; root.classList.add('flat', 'no3d'); root.style.height = ''; stage.style.transform = ''; say(0); pick(true); return; }
     if (still) snaps(); fit(); paint(); root.classList.add('ready'); move(p); if (still) { say(0); pick(true); paint(); }
     cv.addEventListener('webglcontextlost', () => root.classList.remove('ready'));

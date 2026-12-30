@@ -200,7 +200,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -241,7 +244,7 @@ h1{letter-spacing:-.02em}
 .hand{isolation:isolate}.hand::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--pad));top:calc(-3.6svh - var(--head));width:100vw;height:calc(var(--head) + 3.6svh + var(--h2)*2.6);background:linear-gradient(rgb(17 24 19/.5),rgb(17 24 19/.42) 62%,rgb(17 24 19/0))} /* the same shade, behind the line on the grass */
 html:not(.js,.live) .top{position:absolute} /* no scripts: nothing can turn the bar solid, so it leaves with the picture */
 
-/* the yard. "live" is set in the head when the page is going to move, so the first screen is right before the scripts at the end arrive */
+
 .live .scene:not(.flat){height:900vh}
 .live .scene:not(.flat) .pin{background:var(--tin)}
 #yard{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}
@@ -274,7 +277,7 @@ html:not(.js,.live) .top{position:absolute} /* no scripts: nothing can turn the 
 .scene.one .steps b{font-size:min(calc(var(--col)*.168),44px);line-height:1.1;opacity:1}
 .scene.one .steps span{position:static;display:block;margin-top:6px;opacity:1;visibility:inherit}
 
-/* upright and squarish windows: the roof is at the top, and the step takes the headline's place. The same question as UPRIGHT in garden.js */
+
 @media(max-aspect-ratio:1/1),(max-aspect-ratio:32/25) and (min-height:600px){
   :root{--roof:30vw;--col:calc(100vw - 2*var(--pad));--tin:#2e3832;--u:max(9.43396vw,calc(var(--pin)/17));
     --edge-y:max(calc(var(--pin)*.4),min(368px,calc(var(--pin)*.64)));--big:clamp(34px,min(10.6vw,6.4svh,calc((var(--edge-y) - 258px)*.48)),76px)}
@@ -304,7 +307,7 @@ html:not(.js,.live) .top{position:absolute} /* no scripts: nothing can turn the 
 @media(min-aspect-ratio:4/5){:root{--tall:1/1}}
 @media(min-aspect-ratio:1/1){:root{--tall:6/5}}
 
-/* animations off, no 3D or no scripts: the finished yard as one picture, in the same place (with 3D, the yard itself is drawn over it once) */
+
 :is(.scene.flat,html:not(.js,.live) .scene) :is(.hold,.steps,.hand){display:none}
 :is(.scene.flat,html:not(.js,.live) .scene) .done{display:block;position:absolute;right:0;top:0;width:calc(17*var(--s));max-width:none;height:auto}
 :is(.scene.flat,html:not(.js,.live) .scene) :is(#yard,.say){z-index:1}
@@ -324,6 +327,24 @@ html:not(.js,.live) .top{position:absolute} /* no scripts: nothing can turn the 
 .callbar a{padding-top:3px}
 .callbar a:nth-child(2){background:var(--ink);color:#0c120d;font-weight:500}
 @media(max-width:900px){.top{grid-template-columns:1fr auto}.top nav{display:none}}
+
+/* a phone held up: the whole yard from fence to fence, the words on the roof above it. The same question as PHONE in garden.js */
+.steps .fin,.first .where{display:none}
+@media(max-width:760px) and (max-aspect-ratio:72/100){
+  :root{--pin:calc(100lvh - 60px - env(safe-area-inset-bottom));--need:212px;--u:8.0645vw;--roof:max(150px,calc(var(--pin) - 12.38*var(--u)));--big:min(15vw,max(30px,calc((var(--roof) - 116px)*.6)));--lift:min(calc(100lvh - 100svh),max(0px,calc(var(--roof) - var(--need))))}
+  .live .scene:not(.flat){height:550lvh!important}
+  .hold.tall{display:none}
+  .live .scene:not(.flat) .hold:not(.tall){display:block;right:auto;left:100%;top:calc(var(--roof) - var(--lift));width:calc(17*var(--u));transform-origin:0 0;transform:rotate(90deg) translateX(calc(-4.62*var(--u)))}
+  .live .scene:not(.flat) .say{height:calc(var(--roof) - var(--lift));padding:var(--head) var(--pad) 12px;justify-content:center;gap:10px}
+  .live .scene:not(.flat) .say h1{font-size:11vw;line-height:1.02}
+  .first p:not(.rate,.where),.first .acts{display:none}.first .where{display:block;font-size:16px;line-height:1.35}.first .rate{margin:0;font-size:16px;line-height:1.35}
+  .live .scene:not(.flat) .steps{top:var(--head);height:calc(var(--roof) - var(--head) - 14px);bottom:auto;align-content:center}
+  .live .scene:not(.flat) .steps b{font-size:var(--big);line-height:1.02}.scene:not(.flat) .steps span{font-size:18px;margin-top:8px}
+  .scene:not(.flat,.go) .pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--lift) - 20px);background:#1a2813}
+  .steps .fin{display:block}.scene:not(.flat) .steps .fin b{font-size:min(11.4vw,var(--big))}
+  .scene.end .steps li.on{opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}.scene.one.end .steps .fin{opacity:1;visibility:visible;transition:opacity .32s .12s,visibility 0s .12s}
+}
+@media(max-width:380px) and (max-aspect-ratio:72/100),(max-width:760px) and (min-aspect-ratio:64/100) and (max-aspect-ratio:72/100){:root{--need:156px}.live .scene:not(.flat) .say{gap:5px;padding-bottom:6px}.live .scene:not(.flat) .say h1{font-size:8vw;white-space:nowrap}.live .scene:not(.flat) .say h1 br{display:none}}
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -425,7 +446,7 @@ html:not(.js,.live) .top{position:absolute} /* no scripts: nothing can turn the 
 }
 @media(max-height:520px) and (min-aspect-ratio:1/1) and (max-width:760px){.plan{--sh:calc(100svh - var(--head) - 104px)}} /* the call bar is on the screen as well there: keep Turn and Remove above it */
 
-/* short and wide, as on most small laptops: the prices stand in a column of their own, so what it comes to stays in view while you drag */
+
 @media(min-width:1240px) and (min-aspect-ratio:2/1) and (max-height:780px){
   .plan{--g:clamp(36px,3.4vw,60px);grid-template-columns:min(calc((100svh - var(--head) - 76px)*1.2528),calc(100% - 2*(270px + var(--g)))) minmax(0,1fr) minmax(0,1fr);column-gap:var(--g)}
   .plan .sum{grid-column:3;grid-row:1/span 4;margin-top:0}
@@ -449,7 +470,7 @@ html:not(.js,.live) .top{position:absolute} /* no scripts: nothing can turn the 
 @media(hover:hover){.pale .btn:not(.line):hover{color:var(--ink)}.pale .btn.line:hover{color:var(--paper)}}
 .jobs,.cost,.natives,.faq,.book,.last,.foot{font-variant-numeric:lining-nums}
 
-/* a link in the menu lands on the words: the space above them goes behind the header, so nothing of the section before shows */
+
 .plan,.cost,.natives,.faq,.book-say{--over:var(--sp);scroll-margin-top:calc(min(var(--land,clamp(24px,6.5svh,72px)),var(--over)) - var(--over) - 20px)}
 .plan{--land:clamp(20px,calc((100svh - var(--head) - max(47vw + 56px,730px))/2),72px)} /* the whole planner in view, in the middle when there is room */
 @media(max-width:999px){.plan{--land:20px}}
@@ -505,7 +526,7 @@ select option{background:var(--field);color:var(--ink)}
 html:not(.js) #job-form{display:none}
 .book-say .btn.noform{margin-top:26px}
 
-/* the last screen: the number is the perch. --u is one dot of the bird's own picture, --x where its standing foot goes */
+
 .last{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:max(100svh,430px);padding:calc(var(--head) + 4.4svh) 0 clamp(22px,2.4vw,38px);overflow-x:clip}
 .bye{padding:0 var(--pad)}
 .bye p:not(.acts){margin-top:16px}
@@ -545,7 +566,7 @@ html:not(.js) #job-form{display:none}
   .book-say{--over:clamp(36px,5vw,52px);margin-left:0;padding:var(--over) var(--pad) 68px}
 }
 @media(min-aspect-ratio:21/10){.perch{--u:min(calc(var(--w)*.000351),calc((100vh - var(--w)*.1162)/1050))}} /* very wide, low windows: bird and number together never taller than the window */
-@media(max-aspect-ratio:1/1){ /* upright windows: the bird is as big as the room between the words and the number allows, and never walks over a button */
+@media(max-aspect-ratio:1/1){
   .last{--say:max(clamp(28px,9.1vw,32px),min(5.2vw,50px));--words:calc(var(--head) + 4.4svh + 2.2*var(--say) + 119px)}
   .bye{--w:calc(100vw - 2*var(--pad));margin-bottom:calc(1040*var(--u) - 6px)}
   .bye h2{font-size:var(--say)}
@@ -573,7 +594,7 @@ html:not(.js) #job-form{display:none}
   .foot .cols{grid-template-columns:1fr 1fr}.foot .cols>:first-child{grid-column:1/-1}
 }
 @media(max-height:520px) and (min-aspect-ratio:1/1){.perch{--u:calc(var(--w)*.00027)}.last{min-height:max(100svh,360px);padding-top:calc(var(--head) + 14px)}.bye .acts{margin-top:18px}}
-@media(max-height:520px) and (min-aspect-ratio:1/1) and (max-width:760px){ /* phones on their side: the bar at the bottom has the same two buttons, so the words, the bird and the number fit in one look */
+@media(max-height:520px) and (min-aspect-ratio:1/1) and (max-width:760px){
   .last{min-height:calc(100svh - 60px)}
   .bye h2{font-size:clamp(26px,5vw,32px)}
   .bye .acts{display:none}
@@ -592,8 +613,8 @@ html:not(.js) #job-form{display:none}
 <div class="say">
 <h1>From bare dirt <br>to a garden.</h1>
 <div class="low">
-<div class="first"><p>We lay turf, build paths and plant natives around Mudgeeraba and the Gold Coast hinterland.</p><p class="acts"><a class="btn" href="tel:+61491570006">Call us</a><a class="btn line" href="#planner">Plan your yard</a></p><p class="rate">4.9 from 61 Google reviews <span class="eg">Example</span></p></div>
-<ol class="steps"><li><b>Edging</b><span>Hardwood sleepers, set level.</span></li><li><b>Turf</b><span>Long strips, so there are fewer joins.</span></li><li><b>Path</b><span>Sandstone steppers, bedded in gravel.</span></li><li><b>Natives</b><span>Planted close, so the weeds lose.</span></li><li><b>Water</b><span>Every day for the first fortnight.</span></li><li><b>Evening</b><span>Low lights along the bed, warm white.</span></li></ol>
+<div class="first"><p>We lay turf, build paths and plant natives around Mudgeeraba and the Gold Coast hinterland.</p><p class="acts"><a class="btn" href="tel:+61491570006">Call us</a><a class="btn line" href="#planner">Plan your yard</a></p><p class="where">Landscaping in Mudgeeraba and the hinterland</p><p class="rate">4.9 from 61 Google reviews <span class="eg">Example</span></p></div>
+<ol class="steps"><li><b>Edging</b><span>Hardwood sleepers, set level.</span></li><li><b>Turf</b><span>Long strips, so there are fewer joins.</span></li><li><b>Path</b><span>Sandstone steppers, bedded in gravel.</span></li><li><b>Natives</b><span>Planted close, so the weeds lose.</span></li><li><b>Water</b><span>Every day for the first fortnight.</span></li><li><b>Evening</b><span>Low lights along the bed, warm white.</span></li><li class="fin"><b>Your yard, finished.</b><span>Set your own size and price it below.</span></li></ol>
 </div>
 </div>
 <p class="hand"><span>Go on, run a hand through it.</span></p>
@@ -749,7 +770,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -760,7 +781,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -768,8 +789,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -792,7 +817,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -953,7 +981,7 @@ void main() {
 }`;
 /* mulch, gravel and roots: the light parts stand up, the dark parts are holes */
 const LOOSE = TOP + `
-in vec2 v; uniform sampler2D a; uniform vec3 k; out vec4 o;   // size of the tile, height of the grain, sharpness
+in vec2 v; uniform sampler2D a; uniform vec3 k; out vec4 o; // size of the tile, height of the grain, sharpness
 float H(vec2 u) { return smoothstep(.0, 1., sqrt(dot(textureLod(a, u, k.z).rgb, vec3(.3, .6, .1))) * 1.7); }
 void main() {
   float e = 1. / float(textureSize(a, 0).x), h = H(v), g = k.y / (2. * e * k.x); vec3 n = normalize(vec3((H(v - vec2(e, 0.)) - H(v + vec2(e, 0.))) * g, (H(v - vec2(0., e)) - H(v + vec2(0., e))) * g, 1.)); vec2 r;
@@ -991,11 +1019,11 @@ float face(vec3 n) { return max(0., dot(normalize(n), vec3(uSun.xy * uSun.z, 1.)
 float box(vec2 p, vec4 b, float s) { vec2 d = min(p - b.xz, b.yw - p); return smoothstep(-s, s, min(d.x, d.y)); }
 float wall(float d, float h) { d = max(d, .03); h = max(h, 0.); return .5 + .5 * d / sqrt(d * d + h * h); }
 float sky(vec2 w, float z) { return wall(w.y + 4.72, 1.82 - z) * wall(8.04 - w.x, 1.82 - z) * wall(w.x + 3.5, 2.7 - z); }
-float fine(float n) { return max(0., log2(n * uPx) - .4); }                                                                             // how blurred a picture with n dots to the metre should be
+float fine(float n) { return max(0., log2(n * uPx) - .4); } // how blurred a picture with n dots to the metre should be
 void main() {
   float lT = fine(512.), lM = fine(183.), lV = fine(213.), lR = fine(505.);
   vec3 c; vec2 r; float h; vec4 n0 = texture(tN, q * .037), n1 = texture(tN, q * .21), n2 = texture(tN, q * 1.1), n3 = texture(tN, q * 4.7);
-  if (q.x < -3.915) {                                                                                                                  // the roof
+  if (q.x < -3.915) { // the roof
     float x = q.x * 20.614 / (22. - .4 * q.x), z = 2.75 + .4 * (-3.41 - x), y = q.y * (22. - z) / 22., k = uPx / .076, a = clamp(1.7 - 3. * k, 0., 1.), s = sin(y * 82.67);
     vec4 m = textureLod(tN, vec2(x * .009, y * .47), 0.), g = textureLod(tN, vec2(x, y) * .03, 0.); r = vec2(face(vec3(.4, .7275 * s * a, 1.)) / 1.18) * (1. + .8 * a * pow(.5 + .5 * cos(y * 82.67 + 2.1), 6.));
     float lap = abs(mod(y + .02, .762) - .381); c = vec3(.0208, .0286, .0218) * mix(.90, 1.10, m.r) * mix(.92, 1.08, g.g) * (1. + .30 * a * cos(y * 82.67 + .9)) * mix(.70, 1., smoothstep(.003, .013 + uPx, lap));
@@ -1004,12 +1032,12 @@ void main() {
     vec2 g = (q - vec2(-4., -6.5)) / vec2(13.2, 13.); c = texture(tG, g).rgb; vec3 d = texture(tGd, g).rgb; r = dec(d.rg); h = d.b * d.b * 2.6; float tall = h; c *= 1. + (n3.b - .5) * .16 + (n2.a - .5) * .10; if (h > .3) h = tall > 2.3 ? 2.6 : 0.;
     float bit = dot(textureLod(tV, q * .83, fine(425.)).rgb, vec3(1.0)) - .67; c *= clamp(1. + bit * .55 * step(-1.96, q.x), .6, 1.5);
     vec2 w = q * (1. - .045 / 22.); float open = 1. - smoothstep(.17, .30, tall), sk = sky(w, .05); open = max(open, step(-4.715, q.y) * step(q.x, 8.035) * step(min(q.y + 3., 6.2 - q.x), 0.) * (1. - smoothstep(.34, .46, tall)));
-    float rag = (textureLod(tN, q * .05, 2.).g - .5) * 5. + (textureLod(tN, q * .17, 2.).b - .5) * 2.4;                                   // where the raking has got to, never a straight line
+    float rag = (textureLod(tN, q * .05, 2.).g - .5) * 5. + (textureLod(tN, q * .17, 2.).b - .5) * 2.4; // where the raking has got to, never a straight line
     float gr = box(q, vec4(-1.92, 6.21, -3.06, -1.92), .012 + n2.r * .012) * open * step(.0001, uGo.y), gf = uGo.y * 9.4 - length(q - vec2(-1.36, -2.5)) - rag;
     if (gr > .003 && gf > -.3) { vec2 u = q / 2.4; vec3 t = textureLod(tV, u, lV).rgb * (.90 + .20 * n1.r), e = textureLod(tVd, u, lV + .4).rgb; gr *= smoothstep(0., .05, gf + (e.b - .55) * .55); c = mix(c, t * sk, gr); r = mix(r, dec(e.rg), gr); h = mix(h, .035, gr); }
     float a = box(q, vec4(-4.4, 8.12, -4.80, -3.17), .02) + box(q, vec4(6.19, 8.12, -4.80, 7.), .02), b = box(q, vec4(-4.4, -1.98, 2.21, 7.2), .02), bf = b > a ? uGo.x * 5.4 - length(q - vec2(-2.9, 3.4)) - rag * .5 : uGo.x * 13.2 - length(q - vec2(7., -3.9)) - rag, bd = min(1., a + b) * open * step(.0001, uGo.x);
     if (bd > .003 && bf > -.35) { vec2 u = q / 2.8; vec3 t = textureLod(tM, u, lM).rgb * (.84 + .32 * n1.g), e = textureLod(tMd, u, lM + .2).rgb; bd *= smoothstep(0., .05, bf + (e.b - .5) * .65); c = mix(c, t * sk, bd); r = mix(r, dec(e.rg), bd); h = mix(h, .05 + e.b * .02, bd); }
-    int i0 = int(floor((w.y + 1.75) / .76)); float hw = .38;                                                                          // turf that is down
+    int i0 = int(floor((w.y + 1.75) / .76)); float hw = .38; // turf that is down
     if (i0 >= 0 && i0 < 11 && w.x > -1.95) {
       vec4 R = uR[i0]; float yc = -1.75 + (float(i0) + .5) * .76, rg = (n3.r - .5) * .022 + (n2.r - .5) * .016, d1 = hw - abs(w.y - yc), gp = R.w, j = gp * .024 + .0015, e = d1 + rg * .35 + (1. - gp) * .012;
       float on = smoothstep(0., .010 + uPx, w.x + 1.90 - rg) * smoothstep(0., .010 + uPx, min(R.x, 5.995) - w.x + rg) * smoothstep(j - uPx * .6, j + .006 + uPx * .6, e);
@@ -1019,7 +1047,7 @@ void main() {
         c = mix(c, l * sk, on); r = mix(r, dec(e2.rg) * mix(1. - .3 * gp, 1., smoothstep(j, j + .03, e)), on); h = mix(h, .035 + e2.b * .02, on);
       }
     }
-    float best = 0.; int was = -9;                                                                                                    // the rolls: roots outside, grass inside
+    float best = 0.; int was = -9; // the rolls: roots outside, grass inside
     for (int k = 0; k < 2; k++) {
       int i = int(floor((q.y * (k == 0 ? 1. - .66 / 22. : 1.) + 1.75) / .76)); if (i < 0 || i > 10 || i == was) continue; was = i; vec4 R = uR[i]; float F = R.x, ra = R.y; if (ra < .02) continue;
       float yc = -1.75 + (float(i) + .5) * .76, wd = .352, z = ra * 1.7, x = 0.; ra *= .95 + .11 * textureLod(tN, vec2(q.y * .8, R.z + F * .06), 0.).r; vec2 p; for (int m = 0; m < 5; m++) { p = q * (1. - z / 22.); x = p.x - F; z = abs(x) < ra ? ra + sqrt(max(0., ra * ra - x * x)) : 0.; }
@@ -1057,7 +1085,7 @@ void main() {
   vec2 o = p; float s = 1., a = 1.; if (fF.w > 1.5 && fF.w < 3.5) { vec2 d = p - fF.xy; float th = atan(d.y, d.x); s = opens(fT.x, th, fT.w); if (s < .02) discard; th -= (1. - s) * .8; o = fF.xy + vec2(cos(th), sin(th)) * length(d) / s; } else a = fT.x;
   vec2 k = (o - fB.xz) / (fB.yw - fB.xz); if (min(k.x, k.y) < 0. || max(k.x, k.y) > 1.) discard; vec2 u = (fS.xy + k * fS.zw) / uSh; vec4 c = texture(tS, u); a *= c.a; if (a < .004) discard;
   vec3 d = texture(tSd, u).rgb; float z = d.b * fF.z * s + fT.y; vec2 w = g * (1. - z / 22.); if (z < 1.8 && (w.y < -4.71 || w.x > 8.03) || g.x < -3.90 && z < 2.75) discard; float sk = wall(w.y + 4.72, 1.82 - z) * wall(8.04 - w.x, 1.82 - z) * wall(w.x + 3.5, 2.7 - z);
-  if (fF.w > 9.5) a *= smoothstep(-.02, 0., z);                                                                                         // a heap goes down into the ground it is spread on
+  if (fF.w > 9.5) a *= smoothstep(-.02, 0., z); // a heap goes down into the ground it is spread on
   oC = vec4(c.rgb * sk * mix(.55, 1., smoothstep(.2, 1., s)), a); oD = vec4(d.rg, min(1., z / 2.6), a);
 }`;
 /* the same thing as the sun sees it, its height laid down along its shade */
@@ -1091,11 +1119,11 @@ void main() {
     if (!out_) {
       if (S.y < 0.) { float t = (w.y + 4.72) / -S.y, m = z + t * te - 1.82 - (texture(tN, vec2((w.x + S.x * t) * 1.2, .3)).r - .5) * .016, t2 = (w.y + 5.5) / -S.y, m2 = z + t2 * te - 2.05 - (texture(tN, vec2((w.x + S.x * t2) * .5, .7)).g - .5) * .55; lit *= smoothstep(-soft * t - .006, soft * t + .006, m) * smoothstep(-soft * t2 - .05, soft * t2 + .05, m2); }
       if (S.x > 0.) { float t = (8.04 - w.x) / S.x, m = z + t * te - 1.82 - (texture(tN, vec2((w.y + S.y * t) * 1.2, .6)).r - .5) * .016; lit *= smoothstep(-soft * t - .006, soft * t + .006, m); }
-      float b = .022 + D.a * min(.34, z * .55); vec2 g = w - S * cot * z;                                                              // what stands between here and the sun
+      float b = .022 + D.a * min(.34, z * .55); vec2 g = w - S * cot * z; // what stands between here and the sun
       float a = fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(.06711, .00584)))) * 6.2832, hi = 0., cn = 0.; mat2 m = mat2(cos(a), sin(a), -sin(a), cos(a));
       for (int i = 0; i < 5; i++) { float k = float(i); vec2 d = m * vec2(cos(k * 2.4), sin(k * 2.4)) * sqrt(k / 5.) * .05; float s = textureLod(tS, ((g + d - uKV.xy) / uKV.zw) * .5 + .5, 1.).r * 2.6; if (s > z + b) { hi += s; cn += 1.; } }
       if (cn > 0.) { float rad = clamp((hi / cn - z) * .0065 * sqrt(1. + cot * cot), .5 / uPpm, .09), s = 0.; for (int i = 0; i < 10; i++) { float k = float(i) + .5; s += seen(g + m * vec2(cos(k * 2.4), sin(k * 2.4)) * sqrt(k / 10.) * rad * 1.5, z, b); } lit *= s * .1; }
-      if (uTree.z > .02) {                                                                                                            // light falling through the crown
+      if (uTree.z > .02) { // light falling through the crown
         float k = uTree.z, sz = uTree.w * k, tr = 1.; vec2 c = w - uTree.xy + S * cot * -z;
         for (int i = 0; i < 6; i++) { float he = (i < 4 ? uE0[i] : uE1[i - 4]) * k; if (he < z + .22) continue; vec2 u = (c + S * cot * he) / sz + .5; if (min(u.x, u.y) < 0. || max(u.x, u.y) > 1.) continue; float lod = log2(max(1., (he - z) * .010 * sqrt(1. + cot * cot) * 256. / sz)); tr *= 1. - .93 * (i < 3 ? textureLod(tK0, u, lod)[i] : textureLod(tK1, u, lod)[i - 3]); }
         lit *= tr;
@@ -1105,7 +1133,7 @@ void main() {
   } else { z = 3.; }
   vec3 c = C.rgb * (uSkyC * amb + uSunC * r * lit + uGlow * r * amb);
   if (uLamp.x + uLamp.y + uLamp.z > .001) { vec3 l = textureLod(tL, vec2((q.x + 4.) / 13.2, (q.y + 6.5) / 13.), 0.).rgb; l *= l * uLamp * vec3(smoothstep(.95, .35, z), 1., smoothstep(1.9, 0., z)); c += C.rgb * ((l.r + l.g) * vec3(1., .64, .32) + l.b * vec3(.92, .72, .46)) * step(-3.915, q.x); }
-  if (uMix.y > 0.) c *= mix(1., .30 + .70 * smoothstep(.04, .23, v.y + (texture(tN, q * .09).r - .5) * .12), uMix.y);                   // at first light the far end is still in the shade
+  if (uMix.y > 0.) c *= mix(1., .30 + .70 * smoothstep(.04, .23, v.y + (texture(tN, q * .09).r - .5) * .12), uMix.y); // at first light the far end is still in the shade
   c = c * (1. + c * .10) / (1. + c * .22); c = mix(c * 12.92, 1.055 * pow(max(c, vec3(1e-5)), vec3(1. / 2.4)) - .055, step(.0031308, c));
   o = vec4(c + (fract(52.9829 * fract(dot(gl_FragCoord.xy + 7., vec2(.06711, .00584)))) - .5) / 255., lit);
 }`;
@@ -1166,7 +1194,7 @@ return { FULL, PACK, LOOSE, BLADE, BLADEF, GROUND, THING, THINGF, CAST, CASTF, C
 window.LAWN = (() => {
   const { TOP, RND } = SHADE, { clamp, lerp, part } = MO;
   const EYE = `
-uniform vec4 uEye, uBox; uniform vec2 uHalf, uAt;                                 // tilt as sine and cosine, how far away, scale; the ground covered; half the screen; the middle of the picture
+uniform vec4 uEye, uBox; uniform vec2 uHalf, uAt; // tilt as sine and cosine, how far away, scale; the ground covered; half the screen; the middle of the picture
 vec3 eye() { return vec3(uAt.x, uAt.y + uEye.z * uEye.x, uEye.z * uEye.y); }
 vec4 spot(vec3 P) { vec3 p = P - eye(); float z = -uEye.x * p.y - uEye.y * p.z, k = uEye.w * uEye.z; return vec4(p.x * k / uHalf.x, (-uEye.y * p.y + uEye.x * p.z) * k / uHalf.y, (z - uEye.z) * 1.2, z); }`;
   const BLADES = TOP + RND + EYE + `
@@ -1205,7 +1233,7 @@ void main() {
     const { gl, use, T, B } = k, D = 2.2; let F = null, size = '', box = [0, 0, 1, 1], grid = [1, 1], gx = 1, gy = 1, bend, vel, W = 1, H = 1, at = [0, 0], tilt = 0, sc = 900, last = 0, hand = null, was = null, used = false, open = 0, fast = 1; const R = .062;
     const drop = () => { if (!F) return; gl.deleteFramebuffer(F.a); gl.deleteFramebuffer(F.b); gl.deleteRenderbuffer(F.c); gl.deleteRenderbuffer(F.d); gl.deleteTexture(T.tB); gl.deleteTexture(T.tW); F = null; };
     const TILT = 36 * Math.PI / 180;
-    const ground = (x, y, t, s) => { const c = Math.cos(t), n = Math.sin(t), u = (x - W / 2) / (s * D), v = (y - H / 2) / (s * D), dz = -c - v * n, h = -(D * c - .03) / dz; return [at[0] + u * h, at[1] + D * n + (-n + v * c) * h]; };   // a point on the screen, down on the grass
+    const ground = (x, y, t, s) => { const c = Math.cos(t), n = Math.sin(t), u = (x - W / 2) / (s * D), v = (y - H / 2) / (s * D), dz = -c - v * n, h = -(D * c - .03) / dz; return [at[0] + u * h, at[1] + D * n + (-n + v * c) * h]; }; // a point on the screen, down on the grass
     const fit = () => {
       const [w, h, px, py] = k.dims(), key = [w, h, px, py, fast].join(); if (key === size) return; size = key; drop(); W = w; H = h; const s = scale(w); sc = s;
       const c = [[0, 0], [w, 0], [0, h], [w, h]].flatMap(([x, y]) => [ground(x, y, TILT, s), ground(x, y, 0, s * TOPV)]), xs = c.map((q) => q[0]), ys = c.map((q) => q[1]), x0 = Math.min(...xs) - .05, y0 = Math.min(...ys) - .05, x1 = Math.max(...xs) + .05, y1 = Math.max(...ys) + .09; box = [x0, y0, x1 - x0, y1 - y0];
@@ -1214,7 +1242,7 @@ void main() {
       const c1 = gl.createRenderbuffer(), d1 = gl.createRenderbuffer(), many = Math.min(fast < .7 ? 2 : 4, gl.getParameter(gl.MAX_SAMPLES)); gl.bindRenderbuffer(gl.RENDERBUFFER, c1); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, many, gl.RGBA8, px, py); gl.bindRenderbuffer(gl.RENDERBUFFER, d1); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, many, gl.DEPTH_COMPONENT24, px, py);
       const a = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, a); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, c1); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d1); T.tW = k.blank(px, py, gl.RGBA8, false, false); F = { a, b: k.target(T.tW), c: c1, d: d1, px, py };
     };
-    const press = (x0, y0, x1, y1, r = R) => {                                                                                                // a hand from one place to the next, in metres
+    const press = (x0, y0, x1, y1, r = R) => { // a hand from one place to the next, in metres
       const mx = x1 - x0, my = y1 - y0, m2 = mx * mx + my * my, m = Math.sqrt(m2), cx = box[2] / gx, cy = box[3] / gy, i0 = Math.max(0, Math.floor((Math.min(x0, x1) - r - box[0]) / cx)), i1 = Math.min(gx - 1, Math.ceil((Math.max(x0, x1) + r - box[0]) / cx)), j0 = Math.max(0, Math.floor((Math.min(y0, y1) - r - box[1]) / cy)), j1 = Math.min(gy - 1, Math.ceil((Math.max(y0, y1) + r - box[1]) / cy));
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
         const X = box[0] + (i + .5) * cx, Y = box[1] + (j + .5) * cy, u = m2 > 1e-9 ? clamp(((X - x0) * mx + (Y - y0) * my) / m2) : 0, dx = X - x0 - mx * u, dy = Y - y0 - my * u, d = Math.sqrt(dx * dx + dy * dy); if (d > r) continue;
@@ -1240,18 +1268,19 @@ void main() {
     return { draw, touch(x, y) { hand = [x, y]; used = true; }, lift() { hand = null; }, poke(pts) { pts.forEach((q, i) => { if (i) { const a = ground(...pts[i - 1], tilt, sc), b = ground(...q, tilt, sc); press(...a, ...b); } }); used = true; }, light() { fast = Math.max(.45, fast * .75); }, get used() { return used; } };
   };
   const scale = (w) => (w < 700 ? 830 : 900), TOPV = .78, FIRST = [.33, .40, .54], FULL = [.40, .49, .60];
-  function sky(night, z) { const a = part(z, .02, .26), b = part(z, .34, .70); return night.map((v, i) => lerp(lerp(v, FIRST[i], a), FULL[i], b)); }                    // night, first light, morning
-  function glow(z) { const g = part(z, .03, .24) * (1 - part(z, .42, .66)); return [.52 * g, .36 * g, .23 * g]; }                                                     // the bright side of the sky just before the sun is up
+  function sky(night, z) { const a = part(z, .02, .26), b = part(z, .34, .70); return night.map((v, i) => lerp(lerp(v, FIRST[i], a), FULL[i], b)); } // night, first light, morning
+  function glow(z) { const g = part(z, .03, .24) * (1 - part(z, .42, .66)); return [.52 * g, .36 * g, .23 * g]; } // the bright side of the sky just before the sun is up
   return { list: [['blades', BLADES, BLADESF], ['soil', SOIL, SOILF]], start, sky, glow, deep: (w) => scale(w) * TOPV };
 })();
 </script>
 <script>/* The yard, from above. One drawing, worked out afresh from how far the visitor has scrolled: scroll back and it all comes undone.
    GARDEN(canvas, pictures, ready, still) gives { place, draw(p, seconds), ok }. Still: one dry picture, house on the left whatever the shape. */
-window.UPRIGHT = () => matchMedia('(max-aspect-ratio:1/1),(max-aspect-ratio:32/25) and (min-height:600px)').matches;      // upright and squarish windows: the roof goes across the top. page.css asks the same question
+window.UPRIGHT = () => matchMedia('(max-aspect-ratio:1/1),(max-aspect-ratio:32/25) and (min-height:600px)').matches; // upright and squarish windows: the roof goes across the top. page.css asks the same question
+window.PHONE = () => matchMedia('(max-width:760px) and (max-aspect-ratio:72/100)').matches; // a phone held up: the whole yard, edge to edge, from first to last
 window.GARDEN = (cv, pics, ready, still) => {
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); if (!gl) return null;
   const Y = YARD, SH = SHADE, PI = Math.PI, RAD = PI / 180, { clamp, lerp, part } = MO, seg = (p, a, b) => clamp((p - a) / (b - a));
-  let W = 0, H = 0, PX = 0, PY = 0, up = false, s0 = 80, s1 = 80, roof = 160, dpr = 1, budget = 2300000, dead = false; const T = {}, P = {}, B = {}, F = {};
+  let W = 0, H = 0, PX = 0, PY = 0, up = false, ph = false, low = 0, s0 = 80, s1 = 80, roof = 160, dpr = 1, budget = 2300000, dead = false; const T = {}, P = {}, B = {}, F = {};
   const rnd = ((n) => () => { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; })(4711);
 
   // ---- small helpers for the graphics card ----
@@ -1284,7 +1313,7 @@ window.GARDEN = (cv, pics, ready, still) => {
   let shown = 9;
 
   function state(p) {
-    const go = part(p, .032, .108), h = lerp(24, 80, clamp(go * 1.5)) * RAD, L = go * go * .6 + go * .4;                                       // the barrow leaves, the spade on top
+    const go = part(p, .032, .108), h = lerp(24, 80, clamp(go * 1.5)) * RAD, L = go * go * .6 + go * .4; // the barrow leaves, the spade on top
     barrow.r = h - 24 * RAD; barrow.dx = L * 7.2 * Math.cos(lerp(24, 74, Math.min(1, go * 1.1)) * RAD); barrow.dy = L * 7.2 * Math.sin(lerp(24, 74, Math.min(1, go * 1.1)) * RAD); barrow.a = go < 1 ? 1 : 0;
     const lift = part(p, .012, .034), bx = barrow.x + barrow.dx, by = barrow.y + barrow.dy; spade.dx = lerp(0, bx + .05 - spade.x, lift); spade.dy = lerp(0, by - spade.y, lift); spade.z = lift * .60 + Math.sin(lift * PI) * .35; spade.r = lift * -74 * RAD + barrow.r; spade.a = barrow.a;
     boards.forEach((b, j) => { const u = part(p, .020 + j * .0062, .020 + j * .0062 + .034); b.a = 1; b.dx = (b.px - b.x) * (1 - u); b.dy = (b.py - b.y) * (1 - u); b.r = b.pr * (1 - u); b.z = b.pz * (1 - u) + Math.sin(u * PI) * .55; });
@@ -1302,7 +1331,7 @@ window.GARDEN = (cv, pics, ready, still) => {
   function view(p, dive) {
     let s = s0, m, o; const DEEP = LAWN.deep(W), z = part(dive, 0, .38), k = Math.pow(DEEP / s1, z * z * .55 + z * .45), near = (1 - 1 / k) / (1 - s1 / DEEP);
     if (!up) { let L = 8.47 - W / s, t = -5.9; if (z > 0) { const cx = L + W / s / 2, cy = t + H / s / 2; s *= k; L = lerp(cx, 4.4, near) - W / s / 2; t = lerp(cy, -.2, near) - H / s / 2; } m = [2 * s / W, 0, 0, 2 * s / H]; o = [-2 * s * L / W - 1, -2 * s * t / H - 1]; }
-    else { const down = part(p, 0, .055); let t = lerp(-3.91 - Math.max(.40 * H, Math.min(368, .64 * H)) / s0, Math.min(8.47 - H / s1, -3.91 - roof / s1), down), r = -5.9; s = lerp(s0, s1, down); if (z > 0) { const cx = r + W / s / 2, cy = t + H / s / 2; s *= k; r = lerp(cx, .4, near) - W / s / 2; t = lerp(cy, 2.8, near) - H / s / 2; } m = [0, -2 * s / W, 2 * s / H, 0]; o = [1 + 2 * s * r / W, -2 * s * t / H - 1]; }
+    else { const down = part(p, 0, ph ? .022 : .055); let t = lerp(-3.91 - Math.max(.40 * H, Math.min(368, .64 * H)) / s0, Math.min(8.47 - H / s1, -3.91 - roof / s1), down), r = -5.9; s = lerp(s0, s1, down); if (ph) t = Math.min(8.47 - H / s1, -3.91 - 150 / s1) + (1 - down) * low / s1; if (z > 0) { const cx = r + W / s / 2, cy = t + H / s / 2; s *= k; r = lerp(cx, .4, near) - W / s / 2; t = lerp(cy, 2.8, near) - H / s / 2; } m = [0, -2 * s / W, 2 * s / H, 0]; o = [1 + 2 * s * r / W, -2 * s * t / H - 1]; }
     const d = m[0] * m[3] - m[1] * m[2], I = [m[3] / d, -m[1] / d, -m[2] / d, m[0] / d]; return { s, m, o, I, IO: [-(I[0] * o[0] + I[1] * o[1]), -(I[2] * o[0] + I[3] * o[1])] };
   }
   function sun(p, z) {
@@ -1312,9 +1341,9 @@ window.GARDEN = (cv, pics, ready, still) => {
 
   // ---- sizes ----
   function place() {
-    W = cv.clientWidth; H = cv.clientHeight; if (!W || !H || !F.shade) return; up = !still && UPRIGHT(); dpr = Math.min(devicePixelRatio || 1, 2.5, Math.sqrt(budget / (W * H)));
-    s0 = up ? Math.max(W / 10.6, H / 17) : Math.min(Math.max(W / 17, H / 12.4), H / 9); roof = (W > 760 ? 124 : 116) + 1.1 * clamp(Math.min(W * .106, innerHeight * .064), 34, 76);   // upright: as much of the yard as fits under a roof tall enough for the step and its line
-    s1 = up ? Math.min(s0, Math.max(W / 12.4, (H - roof) / 12.38)) : s0; shown = Math.min(ROLLS, Math.ceil(((up ? W : H) / s1 - 5.9 - TY) / SW));
+    W = cv.clientWidth; H = cv.clientHeight; if (!W || !H || !F.shade) return; up = !still && UPRIGHT(); ph = up && PHONE(); dpr = Math.min(devicePixelRatio || 1, 2.5, Math.sqrt(budget / (W * H)));
+    s0 = up ? Math.max(W / 10.6, H / 17) : Math.min(Math.max(W / 17, H / 12.4), H / 9); roof = (W > 760 ? 124 : 116) + 1.1 * clamp(Math.min(W * .106, innerHeight * .064), 34, 76); // upright: as much of the yard as fits under a roof tall enough for the step and its line
+    s1 = up ? Math.min(s0, Math.max(W / 12.4, (H - roof) / 12.38)) : s0; if (ph) { s0 = s1 = W / 12.4; low = Math.min(Math.max(low, H + 60 - innerHeight), Math.max(0, H - 12.38 * s1 - (matchMedia('(max-width:380px),(min-aspect-ratio:64/100)').matches ? 156 : 212))); } shown = Math.min(ROLLS, Math.ceil(((up ? W : H) / s1 - 5.9 - TY) / SW));
     const x = Math.round(W * dpr), y = Math.round(H * dpr); if (x === PX && y === PY) return; PX = cv.width = x; PY = cv.height = y;
     [T.tC, T.tD].forEach((t) => t && gl.deleteTexture(t)); if (F.main) gl.deleteFramebuffer(F.main); T.tC = blank(PX, PY, gl.SRGB8_ALPHA8, false, false); T.tD = blank(PX, PY, gl.RGB10_A2, false, true); F.main = target(T.tC, T.tD);
     if (F.lit) { gl.deleteTexture(T.tF); gl.deleteFramebuffer(F.lit); } T.tF = blank(PX, PY, gl.RGBA8, false, false); F.lit = target(T.tF); last = '';
@@ -1397,27 +1426,29 @@ window.GARDEN = (cv, pics, ready, still) => {
 };
 </script>
 <script>/* The first screen: starts the yard, keeps the words in step with it, and hands the lawn to whoever is holding the mouse or the phone. */
-window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                                                            // the pictures, read once and shared with the yard planner
+window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS)); // the pictures, read once and shared with the yard planner
 (() => {
-  const $ = (q) => document.querySelector(q), box = $('#scene'), pin = $('#scene .pin'), cv = $('#yard'), bar = $('#bar'), steps = [...document.querySelectorAll('.steps li')], root = document.documentElement;
-  const AT = [.012, .10, .268, .385, .552, .668]; let P = 0, G = null, dirty = true, now = -2;
-  const words = (p) => {
-    let n = -1; while (n < 5 && p > AT[n + 1]) n++; if (n !== now) { now = n; steps.forEach((s, i) => s.classList.toggle('on', i === Math.max(0, n))); box.classList.toggle('go', n > -1); }
+  const $ = (q) => document.querySelector(q), box = $('#scene'), pin = $('#scene .pin'), cv = $('#yard'), bar = $('#bar'), steps = [...document.querySelectorAll('.steps li:not(.fin)')], root = document.documentElement;
+  const AT = [.012, .10, .268, .385, .552, .668]; const phone = () => !MO.still && PHONE(), W = [[0, 0], [.13, .092], [.30, .19], [.43, .305], [.56, .395], [.70, .52], [.80, .60], [.92, .73], [1, .736]]; // a phone never leaves the whole yard: its scroll runs from bare dirt to the lights coming on, and stops there
+  const warp = (p) => { let i = 0; while (i < W.length - 2 && p > W[i + 1][0]) i++; const a = W[i], b = W[i + 1]; return MO.lerp(a[1], b[1], MO.clamp((p - a[0]) / (b[0] - a[0]))); };
+  let P = 0, G = null, dirty = true, now = -2;
+  const words = (p, m) => {
+    let n = -1; while (n < 5 && p > (m && n === 4 ? .70 : AT[n + 1])) n++; if (n !== now) { now = n; steps.forEach((s, i) => s.classList.toggle('on', i === Math.max(0, n))); box.classList.toggle('go', n > -1); }
     box.classList.toggle('away', p > .783); box.classList.toggle('lawn', p > .865); bar.classList.toggle('over', p > .8);
   };
-  const plain = () => { G = null; cv.classList.remove('on'); box.classList.add('flat'); box.style.height = ''; };    // no 3D here: the finished yard as one picture
+  const plain = () => { G = null; cv.classList.remove('on'); box.classList.add('flat'); box.style.height = ''; }; // no 3D here: the finished yard as one picture
   // the picture is sliding away under the name and number: a soft shade for the lawn, whose line fades before it gets there; a solid bar if it is one still picture with all the words on it
   const line = $('.hand span'); let seen = 1; const head = () => { const b = box.getBoundingClientRect().bottom, up = pin.offsetHeight - b, v = Math.min(1, Math.max(0, 1 - up / 18)); bar.classList.toggle('solid', b < bar.offsetHeight + 4 || (up > 8 && box.classList.contains('flat'))); bar.classList.toggle('off', up > 8); if (v !== seen) line.style.opacity = seen = v; }; addEventListener('scroll', head, { passive: true }); head();
   // opened with #motion: put it back after a jump down the page, so loading the page again still moves
   if (/motion/.test(location.hash)) addEventListener('hashchange', () => /motion/.test(location.hash) || history.replaceState(history.state, '', '#motion'));
-  MO.scene(box, (p) => { P = p; dirty = true; words(p); }, { screens: 8 });
-  if (MO.still) { if (window.GARDEN) GARDEN(cv, SHOTS(), (g) => { if (!g) return plain(); const once = () => { g.place(); g.draw(.56); }; new ResizeObserver(once).observe(cv); once(); cv.classList.add('on'); }, true); return; }  // animations off: the finished yard, drawn once over its picture
+  MO.scene(box, (p) => { const m = phone(); P = m ? warp(p) : p; dirty = true; words(P, m); box.classList.toggle('end', m && p > .93); }, { screens: 8 });
+  if (MO.still) { if (window.GARDEN) GARDEN(cv, SHOTS(), (g) => { if (!g) return plain(); const once = () => { g.place(); g.draw(.56); }; new ResizeObserver(once).observe(cv); once(); cv.classList.add('on'); }, true); return; } // animations off: the finished yard, drawn once over its picture
 
-  const fit = () => { const w = pin.clientWidth, h = pin.clientHeight, up = UPRIGHT(), roof = w - 12.38 * Math.min(Math.max(w / 17, h / 12.4), h / 9), left = .956 * h - 202 - 2.08 * Math.min(.168 * (roof - 16 - Math.min(40, Math.max(20, w * .025))), .19 * h); box.classList.toggle('one', up || left < 186); root.style.setProperty('--roof', up ? '30vw' : roof + 'px'); if (G) { G.place(); G.draw(P); } };   // left: the roof under the headline; too little for a list of six and it is one step at a time
+  const fit = () => { const w = pin.clientWidth, h = pin.clientHeight, up = UPRIGHT(), roof = w - 12.38 * Math.min(Math.max(w / 17, h / 12.4), h / 9), left = .956 * h - 202 - 2.08 * Math.min(.168 * (roof - 16 - Math.min(40, Math.max(20, w * .025))), .19 * h); box.classList.toggle('one', up || left < 186); if (phone()) root.style.removeProperty('--roof'); else root.style.setProperty('--roof', up ? '30vw' : roof + 'px'); if (G) { G.place(); G.draw(P); } }; // left: the roof under the headline; too little for a list of six and it is one step at a time
   new ResizeObserver(fit).observe(pin); fit();
   if (!window.GARDEN || !GARDEN(cv, SHOTS(), (g) => { if (!g) return plain(); G = g; G.draw(P); cv.classList.add('on'); })) return plain();
 
-  let sum = 0, many = 0, calm = 0;                                                                                    // a slow machine gets fewer dots, then fewer blades
+  let sum = 0, many = 0, calm = 0; // a slow machine gets fewer dots, then fewer blades
   MO.loop(box, (dt, t) => {
     if (!G || !(dirty || G.live(P))) { many = sum = 0; return; } dirty = false; G.draw(P, t); if (t < calm) return;
     if (dt < .049) { sum += dt; many++; } if (many > 45) { if (sum / many > .0225) { if (!G.slower()) G.lawn.light(); calm = t + 1.5; } many = sum = 0; }
@@ -1438,7 +1469,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
 (() => {
   const $ = (q) => document.querySelector(q), sec = $('#planner'), stage = $('#stage'), cv = $('#plan-cv'), lay = $('#plan-lay'), said = $('#plan-is'); if (!sec) return;
   const c = cv.getContext('2d'), { clamp } = MO, still = MO.still, R = (v) => Math.round(v * 2) / 2, hash = (a, b, k) => { const v = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
-  const SX = -.646, SY = .718, SHADE = 'rgb(143,156,171)';                                                             // how far shade falls for each metre of height, and its colour
+  const SX = -.646, SY = .718, SHADE = 'rgb(143,156,171)'; // how far shade falls for each metre of height, and its colour
   const KIND = { turf: { n: 'Turf', rate: 38, w: 4, d: 4, z: 1 }, path: { n: 'Path', rate: 160, w: 1, d: 4, z: 2 }, bed: { n: 'Garden bed', rate: 110, w: 4, d: 1.5, z: 3 }, deck: { n: 'Deck', rate: 390, w: 4, d: 3, z: 4 }, tree: { n: 'Tree', each: 280, w: 3, d: 3, z: 5 } };
 
   // ---- pictures: from colour and caught light to what the sun makes of it ----
@@ -1556,7 +1587,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
     p.key = key; return (p.own = out.sort((a, b) => a.t.top - b.t.top));
   }
 
-  // one picture: V = { w, h, s, x, y } in dots, { X, Y } in metres; bare = a close look at one thing, without fence and house
+
   function paint(g, V, list) {
     const { s, x: ox, y: oy, X, Y } = V, now = V.now || 0, flat = list.filter((p) => p.k !== 'tree').sort((a, b) => KIND[a.k].z - KIND[b.k].z), trees = list.filter((p) => p.k === 'tree'), age = (p) => (p.born ? clamp((now - p.born) / 850) : 1);
     const into = (n, m) => { const w = Math.ceil(X * m), h = Math.ceil(Y * m), q = V[n] || (V[n] = make(1, 1)); if (q[0].width !== w || q[0].height !== h) { q[0].width = w; q[0].height = h; } else { q[1].setTransform(1, 0, 0, 1, 0, 0); q[1].globalCompositeOperation = 'source-over'; q[1].globalAlpha = 1; q[1].clearRect(0, 0, w, h); } q[1].setTransform(m, 0, 0, m, 0, 0); return q; };
@@ -1586,7 +1617,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
     run(A.back, [[-S, -T], [X + S, -T], [X, e], [0, e]], (q) => { for (let x = -S, i = 0; x < X + S; x += 4.22, i++) { g.save(); g.translate(i & 1 ? x + 4.22 : x, -T); g.scale(i & 1 ? -1 : 1, 1); g.drawImage(q, 0, 0, 4.22 + e, T + e); g.restore(); } });
     [[A.right, X, 1], [A.left, 0, -1]].forEach(([q, x, k]) => run(q, [[x + k * S, -T], [x + k * S, Y], [x, Y], [x, 0]], () => { g.drawImage(q, k > 0 ? x : x - S, -T, S, H + e); for (let y = H - T; y < Y; y += 3.42) g.drawImage(q, 0, 68, 68, 308, k > 0 ? x : x - S, y, S, 3.42 + e); }));
   }
-  function house(g, V) { // "far": the yard and the total under the table do not fit on the screen together, so the roof says it as well
+  function house(g, V) {
     const { X, Y, s } = V;
     const S = .74, x = -S, w = X + 2 * S, h = 1.3; tile(g, A.tin, s, x, Y + .13, w, h - .13); g.fillStyle = 'rgba(214,226,216,.5)'; for (let i = .45; i < w; i += .9) g.fillRect(x + i - .011, Y + .3, Math.max(.022, 1 / s), Math.max(.022, 1 / s)); g.fillStyle = '#0d0f0e'; g.fillRect(x, Y, w, .13); g.fillStyle = '#59605f'; g.fillRect(x, Y - .02, w, Math.max(.035, 1 / s)); g.fillStyle = '#1b211e'; g.fillRect(x, Y + .105, w, .03);
     g.save(); g.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); g.font = '17px Newsreader, Georgia, serif'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(239,236,226,.86)';
@@ -1668,7 +1699,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
   const mine = (e) => { const t = e.target.closest('.pc,.grip,[data-add]'); return t && sec.contains(t) ? t : null; }, begin = (t, x, y) => { if (t.dataset.add) { lift(null, 'new', x, y, t); held.k = t.dataset.add; } else if (t === grip) lift(sel, 'size', x, y); else lift(t.bit, 'move', x, y); };
   sec.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' || e.button || !ready) return; const t = mine(e); if (!t) return; begin(t, e.clientX, e.clientY); t.setPointerCapture(e.pointerId); });
   sec.addEventListener('pointermove', (e) => { if (held && e.pointerType !== 'touch') pull(e.clientX, e.clientY); }); for (const n of ['pointerup', 'pointercancel']) sec.addEventListener(n, (e) => { if (e.pointerType !== 'touch') let_go(); });
-  // a finger: a chosen piece moves at once, any other piece after resting on it for a moment. A flick still scrolls the page.
+
   let touch = null; sec.addEventListener('touchstart', (e) => { const t = ready && e.touches.length === 1 && mine(e); touch = null; if (!t) return void let_go(); const f = e.touches[0]; touch = { t, x: f.clientX, y: f.clientY, at: e.timeStamp, own: t === grip || t.bit === sel && !!sel ? true : null, wait: t.dataset.add ? 90 : 170 }; }, { passive: true });
   sec.addEventListener('touchmove', (e) => { if (!touch) return; const f = e.touches[0], x = f.clientX, y = f.clientY; if (touch.own === null) { if (Math.hypot(x - touch.x, y - touch.y) < 3) return; touch.own = e.timeStamp - touch.at > touch.wait || (touch.t.dataset.add && Math.abs(x - touch.x) > Math.abs(y - touch.y) * 1.4); } if (!touch.own) return; if (e.cancelable) e.preventDefault(); if (!held) begin(touch.t, touch.x, touch.y); pull(x, y); }, { passive: false });
   for (const n of ['touchend', 'touchcancel']) sec.addEventListener(n, () => { touch = null; let_go(); });
@@ -1689,7 +1720,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
   // ---- getting ready: a little at a time while nobody is scrolling, all at once if the visitor is nearly here ----
   $('#p-x').value = X; $('#p-y').value = Y; bits = first(); keep(); sums(); let work = null, near = false, moved = -1e9, going = false; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
   const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f) : (f) => setTimeout(() => f({ timeRemaining: () => 6 }), 40);
-  const frame = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0)));                                  // one picture a frame, so that nobody scrolling past feels it
+  const frame = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))); // one picture a frame, so that nobody scrolling past feels it
   const done = () => swatches().then(show);
   const show = () => { ready = true; fit(true); if (still) boxes(); go(); sec.classList.add('on'); if (document.fonts) document.fonts.ready.then(go); new ResizeObserver(() => { fit(true); go(); }).observe(stage); };
   const busy = () => !near && performance.now() - moved < 350, rest = () => new Promise((ok) => { const f = () => (busy() ? setTimeout(f, 200) : ok()); f(); });
@@ -1733,7 +1764,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
   const birdPic = perch.querySelector('.bird'), sandPic = perch.querySelector('.sand'), digits = [...perch.querySelectorAll('.num i')];
   const RAD = Math.PI / 180, lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
   const ease = (v, a = 0, b = 1) => { v = lim((v - a) / (b - a)); return v * v * (3 - 2 * v); };
-  const turn = (x, y, a) => { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); return [x * c + y * s, y * c - x * s]; };   // plus is anticlockwise
+  const turn = (x, y, a) => { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); return [x * c + y * s, y * c - x * s]; }; // plus is anticlockwise
   const quit = () => sec.classList.remove('wait', 'live');
   sec.classList.add('wait');
 
@@ -1745,7 +1776,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
   const GONE = [[826, 652.6, 840, 654.2, 868, 655.3, 893, 655.9, 909.5, 657.6, 909.5, 669, 960, 712, 960, 760, 925, 785, 772, 846, 766.5, 836, 767, 826, 765, 812, 761, 801.5, 757, 793, 800, 772, 868, 742, 880, 728, 878, 712, 850, 674],
     [767.5, 834, 780, 846, 772, 900, 766, 966, 748.5, 966, 747.8, 940, 748.6, 905, 750.5, 880, 754.5, 862, 761, 848, 766, 839],
     [717.5, 814.5, 719.6, 824, 721.2, 842, 723.8, 862, 725, 882, 724.4, 900, 700, 950, 684, 992, 655, 1000, 640, 1012.5, 622, 1012.5, 622, 985, 640, 930, 655, 880, 690, 835, 712, 812]];
-  // where the bill parts: the under edge of the upper half, then the top edge of the lower half (daylight shows between them in the photo)
+
   const PART = [[222, 78, 200, 88.5, 180, 98.3, 168, 105.2, 160, 107.4, 152, 111.4, 144, 115.4, 136, 120.4, 128, 125.4, 120, 130.4, 112, 135.4, 104, 141.4, 96, 147.4, 88, 154.4, 80, 163, 72, 169.6, 64, 179, 45, 202, 30, 228, 20, 250, 14, 268, 9, 288, -20, 300, 40, 330, 222, 150],
     [236, 72, 222, 76.6, 200, 87, 180, 96.9, 172, 102, 168, 107.8, 160, 111.8, 152, 115.8, 144, 119.8, 136, 124.8, 128, 128.8, 120, 134.6, 112, 139.8, 104, 145.8, 96, 151.8, 88, 158.8, 80, 165.8, 72, 172.8, 64, 181.8, 54, 188.5, 44.2, 200.6, 29.2, 226.6, 19.2, 248.8, 13.2, 267, 8, 287, -20, 300, 40, 330, 236, 150]];
 
@@ -1796,9 +1827,9 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
     const lay = (far, ok) => { const seen = new Map(), at = (x, y) => { x = Math.min(x, 1288); y = Math.min(y, 1078); const k = y * 2000 + x; if (!seen.has(k)) { seen.set(k, V.length); V.push(knot(x, y, far)); uv.push(x * K / W, y * K / H); ink.push(far ? .8 : 1); } return seen.get(k); };
       for (let y = 0; y < 1079; y += C) for (let x = 0; x < 1289; x += C) if (ok(x, y) && full(x, y)) { const a = at(x, y), b = at(x + C, y), c = at(x, y + C), d = at(x + C, y + C); I.push(a, b, c, b, d, c); } };
     lay(1, (x, y) => y >= 608 && x >= 544 && x < 840 && (y > 655 || (x < 736 && x >= 592)));
-    lay(0, (x, y) => !(x < 380 && y > 556 || x < 540 && y > 640));   // the spare corner of the sheet holds the other two
+    lay(0, (x, y) => !(x < 380 && y > 556 || x < 540 && y > 640)); // the spare corner of the sheet holds the other two
     const flat = (u, v, w, h) => { const o = uv.length / 2; uv.push(u / W, v / H, (u + w) / W, v / H, u / W, (v + h) / H, (u + w) / W, (v + h) / H); ink.push(1, 1, 1, 1); I.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); };
-    flat(LOW[4], LOW[5], LOW[2], LOW[3]); flat(...SW); flat(0, 50, 176, 186);   // lower bill, sandwich, then the upper bill once more on top
+    flat(LOW[4], LOW[5], LOW[2], LOW[3]); flat(...SW); flat(0, 50, 176, 186); // lower bill, sandwich, then the upper bill once more on top
     return { V, uv, ink, I };
   }
 
@@ -1840,7 +1871,7 @@ window.SHOTS = () => SHOTS.p || (SHOTS.p = MO.pics(PICS));                      
     for (const k in B) o[k] = mix(A[k], B[k], e); return o;
   }
 
-  // ---- springs: the digits under its feet, the sandwich in the bill, tail and chest feathers, your hand coming too close ----
+
   let t = 0, going = false, held = false, near = 0, until = 0, clock = 0, shy = 0, shyV = 0, sway = 0, swayV = 0, wasX = 0, swing = -15, swingV = 0, tipWas = null, tipV = [0, 0], tipA = [0, 0];
   const dip = digits.map(() => [0, 0]), hash = (n) => { const v = Math.sin(n * 91.7 + 4.1) * 4375.5; return (v - Math.floor(v)) * 2 - 1; };
   const dart = (n, every) => { const k = Math.floor(clock / every); return mix(hash(k - 1 + n), hash(k + n), ease(clock / every - k, 0, .07)); };
@@ -1888,7 +1919,7 @@ void main(){
   if (lid > 0. && dot(e, e) < 1. && e.y < lid * 2. - 1.) c.rgb = vec3(.115, .11, .115) * c.a;
   o = c;
 }`;
-  const pause = () => new Promise((ok) => setTimeout(ok, 34));                                                        // lets the page draw a frame between two heavy steps
+  const pause = () => new Promise((ok) => setTimeout(ok, 34)); // lets the page draw a frame between two heavy steps
   async function begin(pic) {
     const c = document.createElement('canvas'); c.id = 'walk'; c.setAttribute('aria-hidden', 'true');
     gl = c.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false }); if (!gl) return false; await pause();
@@ -1912,8 +1943,8 @@ void main(){
     if (mid[n + 2] !== undefined) two.push(mid[n + 3] !== undefined && Math.abs(mid[n + 3] - mid[n + 1] - 270 * u) < Math.abs(mid[n + 2] - mid[n + 1] - 270 * u) ? n + 3 : n + 2);
     F = two.map((i) => (mid[i] - x0) / u); while (F.length < 7) F.push(2 * F[F.length - 1] - F[F.length - 2]); dig = [...two, -1, -1, -1, -1, -1]; q = F[1] - F[0] > 240 ? .42 : .25;
     const xs = x0 + (hipAt(0) - 740 - BITE[0] + SAND[0] / 2) * u, under = () => digits[dig.s].textContent; dig.s = mid.reduce((k, x, i) => Math.abs(x - xs) < Math.abs(mid[k] - xs) ? i : k, 0);
-    if (under() === '1' && xs - mid[dig.s] > .3 * (mid[1] - mid[0])) dig.s++;                                             // half over the gap after the 1: on the 5 instead
-    reach = 740 - ('05'.includes(under()) ? Math.max(0, (mid[dig.s] - xs) / u + 20) : 0);                                 // where a smaller bird would reach into a gap, the sandwich sits on top of the next number
+    if (under() === '1' && xs - mid[dig.s] > .3 * (mid[1] - mid[0])) dig.s++; // half over the gap after the 1: on the 5 instead
+    reach = 740 - ('05'.includes(under()) ? Math.max(0, (mid[dig.s] - xs) / u + 20) : 0);
     const left = Math.floor(x0 + (hipAt(0) - 1010) * u), wide = Math.ceil(sec.getBoundingClientRect().right - r.left - left), high = Math.ceil(1230 * u); dpr = Math.min(2, devicePixelRatio || 1);
     L = { u, ox: x0 - left, oy: Math.round(1140 * u), w: wide, h: high, sink: parseFloat(getComputedStyle(perch.querySelector('.num')).fontSize) * .02 / u };
     Object.assign(cv.style, { inset: 'auto', left: left + 'px', top: -L.oy + 'px', width: wide + 'px', height: high + 'px' });

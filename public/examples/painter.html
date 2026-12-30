@@ -196,7 +196,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -388,6 +391,23 @@ html:not(.js) #wet{height:auto;min-height:0;padding:clamp(56px,9vw,120px) var(--
  .clock{grid-template-columns:minmax(0,1fr) auto}.clock .two{grid-row:auto}.clock .two p{flex:none;width:104px}.says{min-height:0}
 }
 
+/* an upright phone: words on top, house under */
+@media(max-width:760px) and (max-aspect-ratio:5/4){
+ .js #scene{--band:178px;--strip:0px}
+ .js #scene canvas:not(.brush){top:calc(var(--head) + var(--band));height:calc(100% - var(--head) - var(--band))}
+ .js #scene .brush{top:calc(var(--head) + var(--band))}
+ .js #scene .plain{top:auto;bottom:0;left:-21.4%;width:134.7%;max-width:none;height:auto}.js #scene .pin{background:#d5e2e9}.js #scene.wet .pin{background:var(--slot)}
+ .js #scene .chip,.js #scene .strip{left:0;right:0;top:var(--head);bottom:auto;width:auto;height:var(--band);background:var(--bg);color:var(--ink);opacity:.999}
+ .js #scene .chip{z-index:2;padding:16px 20px 14px;transition:opacity .2s,visibility 0s .2s}.js #scene .chip:not(.on){opacity:0}
+ .js #scene .chip h1{font-size:33px;line-height:1.06}.js #scene .chip .sub{margin-top:8px;font-size:18px;line-height:1.3}.js #scene .chip .rate{margin-top:0;font-size:17px}
+ .js #scene .chip .acts,.js #scene .chip .go-on,.js #scene .chip .go-pick{display:none}
+ .js #scene .strip{z-index:1;padding:0;font-weight:300;font-size:33px;line-height:1.08;color:var(--deep)}
+ .js #scene .strip .bit{left:20px;right:20px;top:0;bottom:0;height:max-content;margin:auto 0;text-wrap:balance}
+ .js #scene .strip .bit span{white-space:normal}.js #scene .chip.on~.strip .bit{visibility:hidden}
+ .js #scene .strip .bit:nth-of-type(8){top:26px;bottom:auto;margin:0}
+ .js #scene .ends{left:20px;right:20px;bottom:26px;top:auto}.js #scene .ends .card{min-height:56px}
+}
+@media(max-width:380px) and (max-aspect-ratio:5/4){.js #scene{--band:162px}.js #scene .chip{padding:12px 20px 12px}.js #scene .chip h1,.js #scene .strip{font-size:30px}.js #scene .chip .sub{margin-top:6px;font-size:17px}.js #scene .chip .rate{font-size:16px}.js #scene .strip .bit:nth-of-type(8){top:20px}.js #scene .ends{bottom:20px}}
 </style>
 </head>
 <body>
@@ -527,7 +547,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -538,7 +558,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -546,8 +566,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -570,7 +594,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -853,7 +880,9 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
   const RGB = Object.fromEntries(Object.entries(PAINT.of).map(([n, h]) => [n, PAINT.tools.rgb(h)]));
 
   /* ---------- where the camera stands, for this size of screen ---------- */
-  let G = {};
+  // an upright phone has its own picture: words at the top, whole house under them
+  const phone = SCENE.phone = () => innerWidth <= 760 && innerWidth < innerHeight * 1.25;
+  let G = {}, bars = 0;
   function plan() {
     const on = pin.querySelector('canvas'), w = on.clientWidth, h = on.clientHeight, tall = h > w * 1.05 || w < 560, low = h < 420 && !tall, hand = tall && w < 560, snug = hand && h < 560, q4 = (n) => Math.round(n * 4) / 4;
     // the rack: whole cards only, edge to edge, a bit taller than wide. Half size on a phone, or the house is too coarse to make out
@@ -861,7 +890,6 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
     rows(Math.round(w / (hand ? 97 : Math.min(tall ? 195 : 186, h / 2.64)))); if (!tall && !low && ch > cw * 1.5) rows(nx + 1);
     // the giant card with the words on it, in quarters of a card
     const bw = tall ? (w < 700 ? nx : nx - 1) : q4((low ? Math.min(w * .5, 440) : clamp(w * .375, 520, 640)) / cw), bh = low ? ny : Math.min(ny, hand ? Math.ceil((!snug ? 306 : w < 376 ? 250 : 272) / ch * 4 - .1) / 4 : q4((tall ? (w < 700 ? 372 : 384) : 470) / ch)), bx = tall ? (nx - bw) / 2 : low ? 0 : w > 1200 ? .5 : .25, by = tall ? ny - bh - (w < 700 ? 0 : .25) : Math.floor((ny - bh) * 2) / 4;
-    // one: the whole house
     const s1 = tall && w < 700 ? w / 860 : clamp(h / 1400, w / 1913, w / 850), W1 = w / s1, H1 = h / s1, t1 = H1 >= 862 ? 1290 - H1 : 478 - .12 * H1, r1 = 2140 + clamp((W1 - 850) / 1063) * 213;
     const one = { s: s1, x: r1 - W1 / 2, y: t1 + H1 / 2 };
     // the start: the house stands in the part of the rack the words leave free
@@ -870,25 +898,28 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
     const zero = { s: s0, x: x0 + w / s0 / 2, y: y0 + h / s0 / 2 };
     // spare cards outside the first view, for where the camera goes next
     const up = (n) => Math.max(0, Math.ceil(n - .02)), pl = up((x0 - (r1 - W1)) / cu), pt = up((y0 - t1) / cv_), pr = up((r1 - 2168) / cu), pb = up((t1 + H1 - y0 - h / s0) / cv_);
-    // two: close up on the front wall
     const s2 = Math.max(s1, Math.min(w / 560, h / 595)), W2 = w / s2, two = { s: s2, x: clamp(W2 < 800 ? 1675 : 1700, 440 + W2 / 2, 2353 - W2 / 2), y: 760 };
     G = { w, h, tall, low, hand, nx: nx + pl + pr, ny: ny + pt + pb, cw: cu, ch: cv_, ox: x0 - pl * cu, oy: y0 - pt * cv_, zero, one, two, big: [bx + pl, by + pt, bw, bh], px: [cw, ch], strip: tall && w < 700 || low ? 0 : 58 / (bh * ch) };
     // how far the giant card's nearest and furthest corners are from the middle of the house
     const ax = 1560 - x0 - bx * cu, ay = 770 - y0 - by * cv_, far = (a, b) => Math.hypot(a, b * 1.25), d0 = far(ax - clamp(ax, 0, bw * cu), ay - clamp(ay, 0, bh * cv_)), d1 = far(Math.max(ax, bw * cu - ax), Math.max(ay, bh * cv_ - ay)); G.bigD = [d0, 1 / (d1 - d0)];
+    if (phone()) {
+      const s = w / 1420, H = h / s, S = Math.min(w / 780, h / 660), T = h / S, y = 1290 - H / 2, c = cw / s, d = ch / s; bars = Math.max(bars, pin.offsetHeight + 60 - innerHeight); const down = Math.min(bars, 90) / s;
+      Object.assign(G, { phone: true, nx, ny: ny + up(down / d), cw: c, ch: d, ox: 744, oy: 1290 - H, zero: { s, x: 1454, y: y + down }, one: { s, x: 1454, y }, two: { s: S, x: 1790, y: T >= 850 ? 1290 - T / 2 : 440 + T / 2 }, big: [-9, -9, 1, 1], bigD: [0, 1], strip: 0 });
+    }
     pin.classList.toggle('snug', snug); for (const [n, a] of [['--cx', bx * cw], ['--cy', by * ch], ['--cw', bw * cw], ['--ch', bh * ch], ['--foot', tall && w < 700 || low ? 0 : 58]]) pin.style.setProperty(n, a.toFixed(2) + 'px');
   }
 
   /* ---------- the story ---------- */
   const FLIP = [.045, .105], CLOCK = [.075, .40], WAVE = 1.7;
   function cam(p) {
+    const from = G.phone ? .012 : .05, to = G.phone ? .085 : .40;
     const go = (a, b, t) => { const s = Math.exp(lerp(Math.log(a.s), Math.log(b.s), t)), k = Math.abs(a.s - b.s) < 1e-4 ? t : (1 / a.s - 1 / s) / (1 / a.s - 1 / b.s); return { s, x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) }; };
-    if (p < .46) return go(G.zero, G.one, part(p, .05, .40)); if (p < .66) return go(G.one, G.two, part(p, .46, .545)); return go(G.two, G.one, part(p, .67, .735));
+    if (p < .46) return go(G.zero, G.one, part(p, from, to)); if (p < .66) return go(G.one, G.two, part(p, .46, .545)); return go(G.two, G.one, part(p, .67, .735));
   }
   const clock = (p) => (p - CLOCK[0]) / (CLOCK[1] - CLOCK[0]) * (LAST + 1 + WAVE);
 
   /* ---------- WebGL ---------- */
   let gl = null; try { gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
-  // no WebGL: say so, and give the plain drawing the numbers it needs
   const dry = () => { sc.classList.remove('wait', 'wet'); sc.classList.add('dry'); SCENE.plan = () => (plan(), G); SCENE.when.splice(0).forEach((f) => f(false)); };
   if (!gl) { SCENE.flat = true; plan(); addEventListener('resize', plan); setTimeout(dry); return; }
   const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n';
@@ -915,7 +946,6 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
   vec4 cell(int L,ivec2 i){int n=1<<L;i=clamp(i,ivec2(0),uN*n-1);return texelFetch(uCell,ivec2(i.x,i.y+uN.y*(n-1)),0);}
   // a card turned by t (0 front, 1 back) about its middle: where on it we are looking, and which way it faces
   vec3 turn(vec2 f,float t){float a=t*PI,c=cos(a),s=sin(a);vec2 q=(f-.5)*(1.+.14*s);float y=q.y/(c+q.y*s*K+(c<0.?-1e-4:1e-4));return vec3(q.x*(1.-y*s*K),y,c);}
-  // one card: c its colour, f where on it, S its size in dots, w how wide its white strip is
   vec3 card(vec3 c,vec2 f,vec2 S,float gap,float w,float r,vec2 id,int L){
    vec2 P=(f-.5)*S;if(L==0){float a=(rnd(id,9)-.5)*.013;P+=vec2(-P.y,P.x)*a;}
    vec2 b=S*.5-gap,q=abs(P)-b+r;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;
@@ -950,7 +980,6 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
    c*=1.+uShop*(.035-.07*length((v-vec2(.4,.75))*vec2(.9,.7)));
    o=vec4(c+grain(gl_FragCoord.xy)/160.,1);}`;
 
-  // the house with its paint on, and the roller in front of it
   const WET = HOUSE + `uniform sampler2D uSharp,uPorch,uBand,uNap,uFrame,uOrder;uniform vec3 uWall,uTrim,uDoor,uTrimB,uDoorB,uJob;uniform vec4 uOne,uRol,uLod2;uniform vec2 uAgain;uniform float uTwo,uTilt;
   ${ROLLER}
   // tone of the board under the paint, then how much of this spot is wall, trim, door
@@ -975,14 +1004,11 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
      vec3 a=w*(1.-.05*fresh)*(1.+l)+(pow(clamp(l*3.,0.,1.),2.)*.27*fresh+.04*fresh)*vec3(1.,1.,.97);
      float edge=smoothstep(h,h+.2,bn(b-vec2(e*2.5,e*2.5)));
      c*=1.-.2*t.y*(1.-k)*edge;c=mix(c,a,t.y*k*.965);}
-    // coat two: all of it
     float m=smoothstep(uTwo-2.,uTwo+2.,U.y+(vn(U/vec2(9.,30.))-.5)*7.);
     if(m>0.){vec2 z=abs(fract(vec2(U.x/430.,U.y/390.))*2.-1.)*.6+vec2(.2,.12);float q=bn(z),fresh=exp(-max(U.y-uTwo,0.)/210.)*uLod2.w,l=dot(vec2(q-bn(z+vec2(e,0.)),q-bn(z+vec2(0.,e))),vec2(-.7,-.7))*(.18+.9*fresh)*uLod2.w;
      c=mix(c,w*(1.-.05*fresh)*(1.+l)+(pow(clamp(l*3.,0.,1.),2.)*.27+.045)*fresh*vec3(1.,1.,.97),t.y*m);}}
-   // trims go white one after the other, then the door
    if(t.z>.003){float o=textureLod(uOrder,(U-vec2(440.,24.))/vec2(1913.,1266.),0.).r,n=grain(floor(U/3.))*.012;vec3 b=mix(uTrimB,uTrim,smoothstep(o-.004,o+.012,uAgain.x+n));c=mix(c,min(b*t.x,1.),t.z*smoothstep(o-.004,o+.012,uJob.x+n));}
    if(t.w>.003){float n=(textureLod(uNap,U/vec2(300.,900.),2.).r-.5)*26.;vec3 b=mix(uDoorB,uDoor,smoothstep(-4.,4.,uAgain.y-U.y+n));c=mix(c,min(b*t.x,1.),t.w*smoothstep(-4.,4.,uJob.y-U.y+n));}
-   // the roller in front of it all
    if(uRol.z>0.){dim=(1.-sky)*smoothstep(360.,720.,U.y);vec2 q=(U-uRol.xy)/uRol.z;float sn=sin(uTilt),cs=cos(uTilt);c=roller(c,vec2(q.x*cs+q.y*sn,q.y*cs-q.x*sn),uRol.z*uCam.z,uRol.w,uWall,1.35+.4*smoothstep(58.,135.,uRol.z));}
    o=vec4(c+grain(gl_FragCoord.xy)/200.,1.);}`;
 
@@ -1028,7 +1054,6 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
       }
     }
     put('cell', { data: out, w: W, h: ny * 15 }, { mip: false, near: true });
-    // the names on the white strips of the two biggest sizes
     const c2 = document.createElement('canvas'), a = [G.px[0] * dpr, G.px[1] * dpr * .16], b = [G.px[0] * dpr / 2, G.px[1] * dpr / 2 * .19], y = c2.getContext('2d'); c2.width = Math.ceil(a[0] * nx); c2.height = Math.ceil((a[1] + b[1] * 2) * ny);
     y.fillStyle = '#fff'; y.fillRect(0, 0, c2.width, c2.height); y.fillStyle = '#2a3231'; y.textBaseline = 'middle'; nm = [];
     [[a, 0, 0], [b, a[1] * ny, 1]].forEach(([[pw, ph], top, L]) => {
@@ -1054,7 +1079,7 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
   // where the roller is at p: centre, size of one roller unit, and how far down or up the paint has got
   function roll(p) {
     const one = G.one, two = G.two, thin = G.w <= 700, top = (c) => c.y - G.h / c.s / 2, bot = (c) => c.y + G.h / c.s / 2, c = cam(p);
-    const a = thin ? { x: 1702, r: 40.5 } : { x: 1810, r: clamp(690 / two.s / 10, 40, 56) }, W1 = Math.min(G.w / one.s, 1440), b = { x: Math.max(1474, one.x + G.w / one.s / 2 - W1 / 2 - 0), r: Math.max(thin ? 91 : 0, W1 * .098) };
+    const a = G.phone ? { x: 1676, r: 43 } : thin ? { x: 1702, r: 40.5 } : { x: 1810, r: clamp(690 / two.s / 10, 40, 56) }, W1 = Math.min(G.w / one.s, 1440), b = G.phone ? { x: 1454, r: 139 } : { x: Math.max(1474, one.x + G.w / one.s / 2 - W1 / 2 - 0), r: Math.max(thin ? 91 : 0, W1 * .098) };
     const t0 = Math.max(top(two), 430) - 1.5 * a.r, t1 = bot(two) + 1.6 * a.r, k = part(p, .665, .735), r = Math.exp(lerp(Math.log(a.r), Math.log(b.r), k)), x = lerp(a.x, b.x, k);
     let y = lerp(t0, t1, clamp((p - .55) / .105)); if (p > .655) y = bot(c) + 1.6 * r; const y2 = lerp(bot(one) + 1.6 * b.r, Math.min(top(one), 440) - 1.7 * b.r, clamp((p - .735) / .125)); if (p > .735) y = y2;
     return { a, x, y, r, top: t0 + 1.5 * a.r - 14, one: p < .55 ? -1e4 : p > .655 ? 1e4 : y, two: p > .735 ? y : 1e4, on: p > .548 && p < .866, turn: y / r };
@@ -1072,7 +1097,6 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
     gl.viewport(0, 0, a, b); gl.bindVertexArray(quad); paint({ x: v.x + v.w / 2, y: v.y + v.w * h / w / 2 }, a / v.w, 1, a, b, more); to.imageSmoothingQuality = 'high'; to.drawImage(cv, 0, cv.height - b, a, b, 0, 0, w, h); dirty = true; draw(0); return true;
   };
   /* ---------- the trims: two small brushes, and the order they work in ---------- */
-  // one stroke: width of the board, lean of the handle, wiggle, then the points. No lean: another board done in the same go
   const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const along = (o, k) => { let d = o.all * k, i = 0; while (i < o.len.length - 1 && d > o.len[i]) d -= o.len[i++]; const e = d / o.len[i], A = o.pts[i], B = o.pts[i + 1]; return [lerp(A[0], B[0], e), lerp(A[1], B[1], e)]; };
   function lay(end, from, to, list) {
@@ -1099,7 +1123,7 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
   // the brush itself: a picture with white paint on it, given the colour of the job. TIP is where the hairs touch, UNIT the width of the brush, both in the picture's pixels
   const TIP = [47.1, 22.3], UNIT = 71.84;
   function dip(h, what) {
-    const im = pics.brush, w = im.naturalWidth, H = im.naturalHeight, k = h.k = (G.hand ? 62 : 52) * G.one.s / UNIT, el = h.el || (h.el = document.createElement('canvas')), c = document.createElement('canvas'); c.width = w; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+    const im = pics.brush, w = im.naturalWidth, H = im.naturalHeight, k = h.k = (G.phone ? 34 : (G.hand ? 62 : 52) * G.one.s) / UNIT, el = h.el || (h.el = document.createElement('canvas')), c = document.createElement('canvas'); c.width = w; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
     const d = x.getImageData(0, 0, 130, 110), v = PAINT[what]; for (let i = 0; i < d.data.length; i += 4) { const X = (i / 4) % 130 - TIP[0], Y = Math.floor(i / 520) - TIP[1]; if (X * .544 + Y * .839 < 66) for (let j = 0; j < 3; j++) d.data[i + j] *= Math.min(1, v[j] / 238); } x.putImageData(d, 0, 0);
     if (!el.parentNode) { el.className = 'brush'; el.setAttribute('aria-hidden', 'true'); cv.after(el); } el.width = Math.round(w * k * dpr); el.height = Math.round(H * k * dpr); const y = el.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(c, 0, 0, el.width, el.height);
     el.style.cssText = `width:${(w * k).toFixed(2)}px;height:${(H * k).toFixed(2)}px;margin:${(-TIP[1] * k).toFixed(2)}px 0 0 ${(-TIP[0] * k).toFixed(2)}px;transform-origin:${(TIP[0] * k).toFixed(2)}px ${(TIP[1] * k).toFixed(2)}px`; h.is = what;
@@ -1138,7 +1162,6 @@ window.SCENE = { set() {}, at() { return null; }, shot() { return false; }, agai
 
   const spot = (e) => { const b = cv.getBoundingClientRect(), c = cam(p); return [c.x + (e.clientX - b.left - G.w / 2) / c.s, c.y + (e.clientY - b.top - G.h / 2) / c.s]; };
   if (matchMedia('(hover:hover)').matches && !MO.still) { pin.addEventListener('pointermove', (e) => { [ptr.x, ptr.y] = spot(e); ptr.on = 1; dirty = true; }, { passive: true }); pin.addEventListener('pointerleave', () => { ptr.on = 0; }); }
-  // which chip is under the finger
   SCENE.at = (e) => { if (p > .3) return null; const [X, Y] = spot(e), t = clock(p), B = G.big, bx = (X - G.ox) / G.cw - B[0], by = (Y - G.oy) / G.ch - B[1];
     // a piece of the giant card that has not turned over yet is the colour the page has now
     if (bx > 0 && by > 0 && bx < B[2] && by < B[3] && (p - FLIP[0]) / (FLIP[1] - FLIP[0]) * 2.4 - 1.4 * clamp((Math.hypot(X - 1560, (Y - 770) * 1.25) - G.bigD[0]) * G.bigD[1]) < .5) return null;
@@ -1159,13 +1182,11 @@ window.PREP = (() => {
   float zig(float x,float k){x+=.8*vn(vec2(x*1.7,k+.5));float i=floor(x),f=x-i;return mix(h2(vec2(i,k)),h2(vec2(i+1.,k)),f);}
   float tn(float k,vec2 S,float up){return textureLod(uTone,vec2(S.x/1318.,(496.*k+8.+clamp(S.y,1.,959.)*.5)/1984.),uLod.y+up).r;}
   float tn(float k,vec2 S){return tn(k,S,0.);}
-  // the lines in the timber: long, a bit wavy, different on every board
   float wood(vec2 S){float b=floor((S.y-75.)/219.5),q=S.y+13.*vn(vec2(S.x/310.+b*3.1,b))+3.*vn(vec2(S.x/80.,b+5.));return vn(vec2(S.x/420.+b*7.,q/8.))*.42+vn(vec2(S.x/170.+b*5.,q/2.7))*.34+vn(vec2(S.x/60.,q/1.2))*.24-.5;}
   // the same timber once it is sanded: the growth rings show, close together in some places and wide apart in others
   float rings(vec2 S){float b=floor((S.y-75.)/219.5),y=(S.y-75.)/219.5-b,f=17.*vn(vec2(S.x/760.+b*3.7,y*1.5+b*2.3))+1.6*vn(vec2(S.x/210.+b,y*5.+b))+y*9.+.22*vn(S/vec2(60.,2.2)),v=fract(f),w=.35+.65*h2(vec2(floor(f),b+2.));
    float pore=smoothstep(.70,.86,vn(vec2(S.x/19.+h2(vec2(floor(S.y/1.4),b))*9.,S.y/1.4)))*smoothstep(.25,.6,vn(S/vec2(120.,16.)+b));
    return w*(.30*smoothstep(.0,.80,v)+.55*smoothstep(.66,.90,v))*(1.-smoothstep(.93,1.,v))+.30*vn(vec2(S.x/70.,S.y/1.25))+.42*pore-.36;}
-  // mould: round specks, each in its own square, thick in some places and none in others
   float speck(vec2 p,float k,float D){vec2 i=floor(p);float r=h2(i+k),R=.07+.24*r*r;return step(h2(i*1.3+k+20.),D)*(1.-smoothstep(R*.5,R,length(p-i-.3-.4*vec2(h2(i*1.7+k+3.),h2(i*2.3+k+9.)))));}
   // the wall at stage k, at the spot S of the photo: 0 second coat, 1 first coat, 2 primed, 3 sanded, 4 filled, 5 scraped, 6 washed, 7 as found
   vec3 stage(int k,vec2 S){
@@ -1191,7 +1212,6 @@ window.PREP = (() => {
    c*=1.-.42*smoothstep(.40,.485,F)*(1.-smoothstep(.485,.50,F))*smoothstep(.0,.02,tn(2.,S-vec2(3.,4.))-F);
    if(k==5)return c*(1.-.45*smoothstep(.86,.97,G));
    float g=smoothstep(.26,.56,G+.12*(st-.5));return mix(c,vec3(.885,.868,.81)*(.95+.09*st)*mix(1.,sh,.85),g*.95);}
-  // the back of each layer, seen where it curls over
   vec3 back(int k){return k==0?mix(uWall,vec3(1.),.34):k==1?mix(uWall,vec3(.96),.56):k==2?vec3(.945,.938,.91):k==3?vec3(.90,.80,.64):k==4?vec3(.84,.77,.65):k==5?vec3(.78,.71,.59):vec3(.83,.86,.81);}
   void main(){vec2 X=vec2(v.x,1.-v.y)*uR,S=uView.xy+vec2(.0371,.0293)+X/uR*uView.zw;float s=mix(X.x,X.y,uAx),t=mix(X.y,X.x,uAx)/uD,sh=1.,A=0.,inn=1.;vec3 top=vec3(0);int k=7;
    for(int i=0;i<7;i++){vec4 L=uL[i];float r=L.y;
@@ -1213,11 +1233,9 @@ window.PREP = (() => {
   let S = null, p = 0, dirty = true, down = false, w = 0, h = 0, now = -1;
   const place = () => { w = box.clientWidth; h = box.clientHeight; down = h > w; if (!S) return; S.size(w, h); dirty = true; };
   const how = (i) => part(p, T[i][0], T[i][1]);
-  // the first corner is already lifting before you start
   function draw() {
     if (!S || !dirty || S.lost) return; dirty = false; const d = S.dpr, len = down ? h : w, big = down ? 17 : Math.min(34, w * .03), small = down ? 9.5 : Math.min(19, w * .0165), L = [];
     for (let i = 0; i < 7; i++) { const e = how(i), go = 4 * e * (1 - e), r = lerp(small, big, go); L.push((e <= 0 && i ? len + 400 : lerp(i ? len + 3.2 * big : len * .952, len * (down ? .115 * (i + 1) : E(i)), e)) * d, r * d, 3.55 + .75 * go, i * 1.37); }
-    // the part of the photo that fits this box
     const k = down ? 960 / h : Math.min(1318 / w, 960 / h), vw = w * k, vh = h * k; S.set('uView', down ? 470 - vw / 2 : 0, down ? 0 : Math.max(0, 306 - vh / 2), vw, vh).set('uLod', Math.max(0, Math.log2(k / d)), Math.max(0, Math.log2(k / d / 2)));
     S.set('uL', L, 4).set('uWall', ...(PAINT.wall || PAINT.rgb).map((v) => v / 255)).set('uAx', down ? 1 : 0).set('uD', d).draw();
   }
@@ -1520,8 +1538,11 @@ window.SIGN = (() => {
   /* ---------- the scene: words, and taps on the rack ---------- */
   let dry = false; const chip = id('chip'), bits = MO.all('.strip [data-a]', sc), tellp = (p) => { chip.classList.toggle('on', dry || p < .041); sc.classList.toggle('tap', !dry && p <= .3); if (dry) p = 1; bits.forEach((b) => b.classList.toggle('on', p >= +b.dataset.a && p < +b.dataset.b)); };
   // the trims are small work, so they get more scroll for the same share of the story
-  const pace = (q) => q < .7791 ? q * 1.1 : q < .974 ? .857 + (q - .7791) / .1949 * .123 : .98 + (q - .974) / .026 * .02;
-  MO.scene(sc, (q) => { const p = pace(q); SCENE.set(p); tellp(p); }, { screens: 7.7, still: 0, speed: 12 });
+  // a phone gets it in half the scroll, and slows down where the paint goes on
+  const phone = SCENE.phone(), KEY = [[0, 0], [.06, .05], [.17, .19], [.27, .40], [.33, .46], [.40, .555], [.55, .628], [.62, .74], [.66, .765], [.78, .842], [.81, .868], [.90, .945], [.93, .972], [1, 1]];
+  const mine = (q) => { const i = Math.max(1, KEY.findIndex((k) => q <= k[0])), [a, b] = KEY[i - 1], [c, d] = KEY[i]; return MO.lerp(b, d, (q - a) / (c - a)); };
+  const pace = (q) => phone ? mine(q) : q < .7791 ? q * 1.1 : q < .974 ? .857 + (q - .7791) / .1949 * .123 : .98 + (q - .974) / .026 * .02;
+  MO.scene(sc, (q) => { const p = pace(q); SCENE.set(p); tellp(p); }, { screens: phone ? 4.6 : 7.7, still: 0, speed: 12 });
   pin.addEventListener('click', (e) => { if (dry || e.target.closest('a,button,.strip,.chip')) return; const n = SCENE.at(e); if (n) T.pick(n, e.clientX, e.clientY); });
 
   /* ---------- the house you can paint ---------- */
@@ -1565,7 +1586,7 @@ window.SIGN = (() => {
   /* ---------- the prep ---------- */
   // where nothing can be peeled, the steps stay the plain list they arrive as
   const prep = id('prep'); if (!SCENE.flat) {
-    const steps = PREP.build(); MO.scene(prep, PREP.set, { screens: 3.4, still: 1, speed: 14 });
+    const steps = PREP.build(); MO.scene(prep, PREP.set, { screens: phone ? 2.4 : 3.4, still: 1, speed: 14 });
     let trip = 0; const glide = (y1, s) => { const y0 = scrollY, t0 = performance.now(), me = ++trip; requestAnimationFrame(function step(n) { if (me !== trip) return; const k = MO.clamp((n - t0) / (s * 1000)); scrollTo({ top: y0 + (y1 - y0) * k * k * (3 - 2 * k), behavior: 'instant' }); if (k < 1) requestAnimationFrame(step); }); };
     for (const t of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(t, () => { trip++; }, { passive: true });
     steps.forEach((b, i) => b.addEventListener('click', () => { const p = PREP.spot(i); if (MO.still) PREP.set(p); else glide(prep.offsetTop + p * (prep.offsetHeight - innerHeight), 1.1); }));

@@ -198,7 +198,10 @@ select:hover,input:hover,textarea:hover{border-color:var(--ink)}
 @media (pointer:coarse){.foot div a[href]:not(.credit a,.concept-badge){padding-block:9px}}   /* tablets too */
 @media (max-width:760px){
   :root{--head:60px}
-  .scene>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+  /* The pin is as tall as the phone's screen AFTER Safari's bars slide away on the first scroll, so there is never an empty strip under it. On the very first screen the bars still cover its bottom --low (about 80px): keep words and buttons above that, bottom:calc(20px + var(--low)). */
+  .scene{--low:calc(100lvh - 100svh);background:var(--under,var(--bg))}
+  .scene>.pin{height:calc(100vh - 60px);height:calc(100lvh - 60px - env(safe-area-inset-bottom))}
+  .scene.flat>.pin{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .lead{grid-template-columns:minmax(0,1fr)}
   .cap{font-size:var(--body)}.cap span+span{font-size:var(--small)}
@@ -344,6 +347,7 @@ img{background:var(--alt)}
   .hello,.read{top:calc(var(--head) + 14px)}.hello{width:46vw}.read{width:34vw}.hello h1 br,.read h2 br{display:none}
   .hello .say{margin-top:6px;font-size:16px}.hello .acts{margin-top:14px}.hello .rate{margin-top:8px}.read p{margin-top:5px;font-size:16px;line-height:1.4}
 }
+@media (max-width:760px) and (max-aspect-ratio:105/100){.hello,.move .read{top:calc(var(--head) + 18px)}.hello .acts{display:none}.hello .rate{margin-top:6px}}   /* the call bar has these buttons, so the hand gets the room */
 @media (max-width:350px){.top{gap:10px}.mark{font-size:15px;letter-spacing:2px}}
 </style>
 </head>
@@ -577,7 +581,7 @@ window.MO = (() => {
     asked = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016), vh = innerHeight; prev = now; let busy = false;
     const boxes = items.map((it) => it.el.getBoundingClientRect());
     items.forEach((it, i) => {
-      const r = boxes[i], goal = it.where(r, vh), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
+      const r = boxes[i], goal = it.where(r, vh, it), near = r.bottom > -vh * .5 && r.top < vh * 1.5;
       it.p = it.done === undefined || !near ? goal : it.p + (goal - it.p) * (1 - Math.exp(-dt * it.speed));
       if (Math.abs(goal - it.p) < .0005) it.p = goal; else busy = true;
       if (it.p !== it.done) { it.done = it.p; it.fn(it.p); }
@@ -588,7 +592,7 @@ window.MO = (() => {
   const WHERE = {
     enter: (r, vh) => clamp((vh - r.top) / Math.min(vh, r.height || vh)),
     through: (r, vh) => clamp((vh - r.top) / (vh + r.height)),
-    pin: (r, vh) => (r.height > vh ? clamp(-r.top / (r.height - vh)) : 0),
+    pin: (r, vh, it) => { const far = r.height - (small() ? it.hold() : vh); return far > 0 ? clamp(-r.top / far) : 0; },
   };
   function track(el, kind, fn, speed = 14) { const it = { el, where: WHERE[kind], fn, speed, p: 0 }; items.push(it); ask(); return it; }
 
@@ -596,8 +600,12 @@ window.MO = (() => {
   function scene(el, fn, { screens = 4, still: at = 0, speed = 14 } = {}) {
     if (still) { el.classList.add('flat'); fn(at); return { to: fn, still }; }
     el.style.height = (screens + 1) * 100 + 'vh';
-    track(el, 'pin', fn, speed);
-    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - innerHeight), behavior: 'smooth' }); } };
+    // Phones: Safari's bars slide away on the first scroll and innerHeight grows about 80px. The pin keeps its own steady height, so the scroll is measured by that and nothing jumps.
+    const pin = el.querySelector(':scope > .pin'); let kept = 0;
+    const hold = () => kept || (kept = (pin ? pin.offsetHeight : innerHeight) + (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    addEventListener('resize', () => { kept = 0; }); addEventListener('load', () => { kept = 0; });
+    track(el, 'pin', fn, speed).hold = hold;
+    return { still, to(p) { const r = el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + p * (r.height - (small() ? hold() : innerHeight)), behavior: 'smooth' }); } };
   }
 
   // ---- things that happen once, when they come into view ----
@@ -620,7 +628,10 @@ window.MO = (() => {
       ws.forEach((w) => { if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; row++; } w.style.setProperty('--row', row); });
       once(el);
     });
-    all('[data-wipe]').forEach(once);
+    all('[data-wipe]').forEach((el) => {   // a photo that starts fully clipped never counts as on screen, so the box around it is watched
+      if (!seen) return el.classList.add('in');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(el.parentElement);
+    });
     all('[data-p]').forEach((el) => { if (still) el.style.setProperty('--p', el.dataset.still || 1); else track(el, el.dataset.p, (p) => el.style.setProperty('--p', p.toFixed(4))); });
     all('[data-lit]').forEach((el) => {
       if (still) return;
@@ -1025,10 +1036,23 @@ window.SCENE = (() => {
     [.668, 680, 285, 1.44, -4, .50, .46, 6], [.745, 680, 285, 1.50, -2, .50, .46, 6],
     [.788, 1016, 180, 1.50, -6, .50, .447, 7], [.870, 1016, 180, 1.58, -3, .50, .447, 7],
     [.930, 1073, 921, .262, 34, .50, .505, 8], [1, 1073, 921, .268, 36, .50, .505, 8]];
+  // a phone held upright: the whole hand first and last, and in between never closer than two nails and the whole brush, until each finish gets its close look
+  const PHONE = [
+    [0, 1090, 900, .235, 20, .53, .495, 0], [.030, 1090, 900, .235, 20, .53, .495, 0],
+    [.070, 680, 290, .57, 8, .27, .50, 1], [.125, 680, 290, .58, 8, .27, .50, 1],
+    [.165, 188, 720, .55, 22, .17, .50, 2], [.222, 188, 720, .56, 22, .17, .50, 2],
+    [.265, 1413, 345, .48, 8, .50, .48, 3], [.315, 1413, 345, .49, 8, .50, .48, 3],
+    [.350, 1090, 900, .275, 20, .53, .47, 3], [.405, 1090, 900, .275, 20, .53, .47, 3],
+    [.445, 1030, 250, .49, 6, .50, .42, 4], [.500, 1030, 250, .50, 8, .50, .42, 4],
+    [.545, 848, 240, .74, -5, .50, .42, 5], [.625, 850, 240, .76, -4, .50, .42, 5],
+    [.668, 680, 285, 1.24, -4, .50, .46, 6], [.745, 680, 285, 1.30, -2, .50, .46, 6],
+    [.788, 1016, 180, 1.24, -6, .50, .44, 7], [.870, 1016, 180, 1.32, -3, .50, .44, 7],
+    [.930, 1090, 900, .275, 20, .55, .46, 8], [1, 1090, 900, .28, 20, .55, .46, 8]];
+  const hold = (w, h) => w <= 760 && w / h < 1.05;
   const smooth = (x) => x * x * x * (x * (x * 6 - 15) + 10);
   function camera(p, w, h, low) {
-    const tall = w / h < 1.05, K = tall ? TALL : WIDE, head = (low && low.head) || 68, room = (h - head) / 832, words = (r) => (low ? low[r[7]] : h * .24), free = (r) => Math.max(120, h - words(r));
-    const need = (r) => (r[7] ? 590 : 398), fit = (r) => (tall ? Math.min(w / 390, free(r) / need(r)) : Math.min(room, w / 1180)), zoom = (r) => r[3] * fit(r);
+    const tall = w / h < 1.05, K = hold(w, h) ? PHONE : tall ? TALL : WIDE, head = (low && low.head) || 68, room = (h - head) / 832, words = (r) => (low ? low[r[7]] : h * .24), free = (r) => Math.max(120, h - words(r));
+    const need = (r) => (r[7] ? 590 : 398), fit = (r) => (tall ? Math.min(w / 390, free(r) / need(r)) : Math.min(room, w / 1180)), zoom = (r) => (K === PHONE && r[3] < .3 ? Math.min(r[3] * fit(r), w / 1590) : r[3] * fit(r));
     const down = (r) => { if (!tall) return head + (r[6] * 900 - 68) * room; const n = need(r) * fit(r); return words(r) + r[6] * n + .3 * (free(r) - n); };
     // the aura nail has the picture to itself: it moves over until the next finger is right out, unless the screen is so wide that the next finger fits too
     const alone = (r) => { const more = (w + 4 - 240 * zoom(r)) / w - r[5]; return more > (w < 761 ? .15 : .125) ? 0 : Math.max(0, more); };
@@ -1046,7 +1070,7 @@ window.SCENE = (() => {
   // the hand turns a few degrees either way as you scroll, so the finishes are never still
   const sway = (p) => { const on = part(p, .40, .46), a = (p - .415) * Math.PI * 2 / .118; return [-.62 * Math.cos(a) * on, .26 * Math.sin(a * .5 + .6) * on]; };
 
-  const LEAN = [38, 28, 58, 40, 3], LEANT = [74, 73, 73, 69, 50];     // by nail, from upright, wide screen and phone
+  const LEAN = [38, 28, 58, 40, 3], LEANT = [74, 73, 73, 69, 50], LEANP = [58, 58, 94, 44, 14];     // by nail, from upright, wide screen and phone
   const LANE = [0, -.56, .56], ease = (t) => t * t * (3 - 2 * t);
   const SHY = [36, 38, 38];                         // the three strokes stop just short of the tip, the brush then runs along the edge
   const rim = (i, s) => { const v = F[i].vb / F[i].L; return v + (1 - v) * Math.pow(1 - s * s, .41); };      // how far along the nail its free edge is, s across
@@ -1078,10 +1102,10 @@ window.SCENE = (() => {
     const { tall, cam, at } = camera(p, w, h, low), k = Math.min(4, Math.floor(q)), g = q - k, now = ORDER[k], high = tall ? .18 : .42, st = q >= 5 ? null : stroke(now, g, high), sw = sway(p);
     const lanes = [], from = []; F.forEach((_, i) => { const o = ORDER.indexOf(i), s = o < k || q >= 5 ? DONE : o === k ? st : BARE; lanes[i] = s.lane; from[i] = s.from; });
     // the brush: the handle always leans up and to the right on the screen
-    let brush = null; const LN = tall ? LEANT : LEAN, lean = (k > 0 && q < 5 ? lerp(LN[ORDER[k - 1]], LN[now], ease(clamp(g / .16))) : LN[now]) * R, out = part(q, 4.99, 5) * part(p, .40, .435);
+    let brush = null; const ph = hold(w, h), LN = ph ? LEANP : tall ? LEANT : LEAN, lean = (k > 0 && q < 5 ? lerp(LN[ORDER[k - 1]], LN[now], ease(clamp(g / .16))) : LN[now]) * R, out = part(q, 4.99, 5) * part(p, .40, .435);
     if (out < 1) {
       let s = st || stroke(4, 1, high), T = spot(now, s.s, s.t);
-      const turn = lean + (tall ? -8 * R * s.lift : 0) - Math.PI / 2 - cam[3], D = [Math.cos(turn), Math.sin(turn)], E = [-D[1], D[0]], size = tall ? .52 : .48;
+      const turn = lean + (ph ? 10 * R * s.lift : tall ? -8 * R * s.lift : 0) - Math.PI / 2 - cam[3], D = [Math.cos(turn), Math.sin(turn)], E = [-D[1], D[0]], size = ph ? .40 : tall ? .52 : .48;
       if (g < .16 && k > 0 && q < 5) { const e = stroke(ORDER[k - 1], 1, high), P0 = spot(ORDER[k - 1], e.s, e.t), m = ease(g / .16), up = Math.sin(Math.PI * m) * 60; T = [lerp(P0[0], T[0], m) + D[0] * up, lerp(P0[1], T[1], m) + D[1] * up]; }
       if (out > 0) { const far = ease(out) * 1500; T = [T[0] + D[0] * far, T[1] + D[1] * far]; }
       const A = F[now].a, be = clamp(-(A[0] * E[0] + A[1] * E[1]) / Math.max(.35, A[0] * D[0] + A[1] * D[1]), -.62, .62) * (1 - .75 * s.lift), z = size * (1 + .05 * s.lift);
@@ -1205,7 +1229,7 @@ const PHOTOS={hand:'data:image/webp;base64,UklGRpbTAgBXRUJQVlA4WAoAAAAQAAAA1gcAg
   new IntersectionObserver((es) => { es.forEach((e) => { near[e.target.id] = e.isIntersecting; }); if (near.film) dirty = true; wake(); }, { rootMargin: '140px 0px' }).observe(film); const eye = new IntersectionObserver(([e]) => { near.pic = e.isIntersecting; wake(); }, { rootMargin: '80px 0px' }); eye.observe(box);
   document.addEventListener('visibilitychange', wake);
   if (still) film.after($('reads'));
-  MO.scene(track, (x) => { goal = x; if (still) p = x; wake(); }, { screens: 7, still: 1, speed: 1000 }); words(); price();
+  MO.scene(track, (x) => { goal = x; if (still) p = x; wake(); }, { screens: innerWidth <= 760 && innerWidth < innerHeight * 1.05 ? 4.6 : 7, still: 1, speed: 1000 }); words(); price();
   new ResizeObserver(size).observe(film); new ResizeObserver(() => { shown = false; if (still) { drawPick(); draw(1); } wake(); }).observe(box); size(); document.fonts.ready.then(size);
 
   // the photo first, then the red a moment later, then every finish
