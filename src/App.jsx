@@ -7,6 +7,7 @@ import { HOME_SHOT_FILES, barWidth, count } from './seo-proof.js'
 import TradeBoard from './TradeBoard.jsx'
 import ExampleWall from './ExampleWall.jsx'
 import RecentWork from './RecentWork.jsx'
+import HomeReceptionist from './HomeReceptionist.jsx'
 import { AdStrip } from './SampleAds.jsx'
 import './home.css'
 import './seo-proof.css'
@@ -67,6 +68,7 @@ function Header() {
           <a href="#work" onClick={close}>Work</a>
           <a href={region === 'au' ? '/seo-for-small-business' : '#seo'} onClick={close}>SEO</a>
           {region === 'au' ? <Link to="/free-ad" onClick={close}>Ads</Link> : <a href="#ads" onClick={close}>Ads</a>}
+          {region === 'au' && <a href="/receptionist">Receptionist</a>}
           {region === 'au' && <a href="/guides">Guides</a>}
           <a href="#contact" onClick={close}>Contact</a>
           <RegionSwitch />
@@ -659,7 +661,7 @@ export default function App({ region = 'au' }) {
         <Pricing />
         <Work />
         {region === 'au' && <Proof />}
-        {region === 'us' ? <><Ads /><Seo /></> : <><Ads /><SeoProof /><More /></>}
+        {region === 'us' ? <><Ads /><Seo /></> : <><Ads /><HomeReceptionist copy={copy.receptionist} /><SeoProof /><More /></>}
         <Faq />
         {region === 'us' ? <UsContact /> : <Contact />}
       </main>

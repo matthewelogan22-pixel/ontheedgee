@@ -317,7 +317,7 @@
 }
 @media (max-width: 760px) {
   .hm { --bar: 62px; --gap: 60px; font-size: 17px; padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); background: var(--panel); }
-  .hm main > section:not([class*="hero"]):not(.hm-how):not(.hm-price):not(.hm-proof):not(.hm-ads):not(.hm-adband):not(.hm-contact) { background-color: #fff; }
+  .hm main > section:not([class*="hero"]):not(.hm-how):not(.hm-price):not(.hm-proof):not(.hm-ads):not(.hm-adband):not(.hm-desk):not(.hm-contact) { background-color: #fff; }
   .hm h2 { font-size: 37px; text-wrap: pretty; }
   .hm-head .hm-btn { display: none; }
   .hm-head .tel { font-size: 18px; }

@@ -1,0 +1,17 @@
+/* homepage: the receptionist services, photo on the left, three services on the right */
+.hm-desk { padding: var(--gap) 0; background: var(--ground); }
+.hm-desk .hm-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 110px); align-items: start; }
+.hm-desk h2 { max-width: 13ch; }
+.hm-desk .intro { max-width: 46ch; margin: 24px 0 28px; }
+.hm-desk figure { max-width: 600px; margin: clamp(36px, 4vw, 60px) 0 0; }
+.hm-desk img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 70%; }
+.hm-desk figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.hm-desk ul { list-style: none; margin: 0; padding: 0; }
+.hm-desk li { padding: 22px 0 clamp(30px, 3vw, 48px); border-top: 3px solid var(--ink); }
+.hm-desk li:last-child { padding-bottom: 0; }
+.hm-desk .price { margin-top: 6px; font: 500 22px/1.25 var(--display); letter-spacing: -0.02em; color: var(--accent); }
+.hm-desk .text { margin: 14px 0 8px; max-width: 58ch; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .hm-desk .hm-wrap { grid-template-columns: minmax(0, 1fr); }
+}

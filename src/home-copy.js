@@ -50,9 +50,19 @@ export const AU = {
   more: [
     { id: 'seo', name: 'More clicks without ads', price: 'fixed quote first', text: 'This is called SEO. I set up your Google profile, your titles and a page for each main job, so more people can find you. It takes months, and nobody can promise you first place.', cta: 'See how SEO works', href: '/seo-for-small-business' },
     { id: 'win-back', name: 'Bring past customers back', price: 'from $99 a month', text: 'I write a short text and email inviting past customers back, send it, and pass every reply to you. $199 for one campaign, or $99 a month for one every month, plus about 6c a text. It only goes to people who agreed to get offers from you, and every message has an opt-out.', cta: 'Ask about a win-back campaign', href: '#contact' },
-    { id: 'receptionist', name: 'A receptionist for your website', price: 'from $199 once', text: 'It answers from your own prices and hours, takes the job details and passes them to you. It can pick up your phone too, and there is a helper that writes your quote follow-ups and invoice reminders. Try it with a made-up business first.', cta: 'Try the receptionist', href: '/receptionist' },
     { id: 'guides', name: 'Do it yourself', price: 'free', text: 'Step-by-step guides with short videos: your Google profile, your Facebook page and building your own website. No email address needed.', cta: 'See all the guides', href: '/guides' },
   ],
+  // Prices and wording match the three plans on /receptionist
+  receptionist: {
+    title: 'A receptionist for when you’re on a job',
+    intro: 'It can answer your website and your phone while your hands are full, and help you keep up with quotes and unpaid invoices. It’s automated, and it tells people that first.',
+    cta: 'Try the receptionist',
+    list: [
+      { name: 'Website receptionist', price: '$199 once', text: 'Answers questions on your website from your own prices and hours, takes the job details and passes them to you. Nothing to pay each month.', cta: 'Ask it something', href: '/receptionist#try' },
+      { name: 'Phone receptionist', price: '$279 once', text: 'Picks up when you can’t, takes the same details and sends them to you in writing. You also pay a phone service each month, direct to them.', cta: 'See how it answers', href: '/receptionist#phone' },
+      { name: 'Office Helper', price: '$349 once', text: 'Each weekday morning it lists the quotes to follow up and the invoices that are late, with the messages already written. It runs in your own Google account. Nothing to pay each month.', cta: 'See a morning list', href: '/receptionist#office' },
+    ],
+  },
   // Numbers from my own store (src/seo-proof.js): a short block before "More ways I can help"
   proof: PROOF_AU,
   seo: {
@@ -92,6 +102,7 @@ export const AU = {
     ['Which of the three do I need?', `Get Found is enough if people mostly need your number, your prices and your suburbs. Take Stand Out if customers choose you on how your work looks. Custom is for a shop, bookings or something you have not seen anywhere else. You can start on Get Found and move up later: the $299 comes off the Stand Out setup if you move within 60 days.`],
     ['How long does it take?', 'A free sample homepage in two business days. A Get Found site is live on your own domain about a week after you say yes, and a Stand Out site about two weeks after. Sooner if you send photos and prices quickly. A Custom site has its date written in the quote.'],
     ['Who owns the site and the domain?', `You buy the domain in your own name with your ABN, usually under $30 a year, so it is yours from day one. I help you choose it and connect it. On Get Found and Stand Out the files and copyright are yours after 12 monthly payments. Leave earlier and you keep the domain, and you can take the files by paying the rest of the 12 payments, never more than ${au.early.found} on Get Found or ${au.early.stand} on Stand Out. If you pay once, or have a Custom site, they are yours once it is paid for.`],
+    ['Can you answer my calls and messages when I’m on a job?', 'Yes. I set up an automated receptionist for your website ($199 once) or your phone ($279 once, plus a monthly phone service you pay direct). It answers from your own prices and hours, takes the job details and passes them to you. You still confirm the time and the price.'],
     ['Can you get me more clicks without ads?', 'Yes, that is SEO. I work on your Google profile, your page titles, your service pages and your reviews. It usually takes months, and nobody can promise you first place on Google. I show you the numbers from Google as we go.'],
     ['What is the 90-day promise?', 'If your site and Google profile have not brought you a real enquiry within 90 days of going live, the monthly fee pauses until one comes. That covers Get Found and Stand Out. Your site stays online. A real enquiry is a call of 60 seconds or more, a form or a Google message from a new customer. It is not a promise about Google rankings or a number of jobs.'],
     ['Is there a contract?', "No lock-in. Cancel Get Found or Stand Out any time with 30 days' notice, and there is no exit fee. The monthly price is fixed for the first 12 months, and the domain stays yours. Paying once has no term at all."],

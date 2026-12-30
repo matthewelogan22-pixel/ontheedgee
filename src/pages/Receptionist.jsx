@@ -18,7 +18,7 @@ const KEYS = Object.keys(DEMO)
 const PLANS = [
   ['Website receptionist', '$199 once', 'Answers questions on your website, takes the job details and passes them to you. Nothing to pay each month and nothing to pay per chat.'],
   ['Phone receptionist', '$279 once', 'I write what it says, set it up with your prices and rules, and test it with you before it answers a customer. You also pay a phone service each month, direct to them. One Australian service I checked in December 2026 starts at $53.90 a month including GST, for 50 minutes of calls.'],
-  ['Office Helper', '$349 once', 'The morning list, the follow-ups and the reminders, set up in your own Google account. Nothing to pay each month.'],
+  ['Office Helper', '$349 once', 'The morning list, the follow-ups and the reminders, in your own Google account. You press one button and answer six questions while I’m on the phone. Nothing to pay each month.'],
 ]
 
 const STEPS = [
@@ -35,6 +35,8 @@ const FAQS = [
   ['Does it work on the website I already have?', 'Most websites let you add it. I check yours before you pay.'],
   ['Do I need the Office Helper if I use Xero or Tradify?', 'Maybe not. Those can already chase your invoices. Office Helper suits you if you run on texts, paper or a spreadsheet, and quotes slip because nobody follows them up.'],
   ['Does Office Helper message my customers by itself?', 'No. It writes the message and you press send. Quote follow-ups, reminders and review requests only go to people you’ve marked as OK to contact, and each one gives them a way to say no thanks.'],
+  ['Is Office Helper hard to set up?', 'No. You need a computer and a Google account, and it takes about five minutes. You get your own copy of the sheet, press Start here and answer six questions, like your business name and how people pay you. An example email then lands in your inbox, so you can see it working before we hang up.'],
+  ['Can you see my customers in Office Helper?', 'No. The sheet is yours, in your Google account, and I don’t have access unless you share it with me. It can write drafts and send email for you, but it can’t read your inbox.'],
   ['Will it bring me more work?', 'I can’t promise that. It answers the people who already found you, at times you can’t, and stops quotes and invoices being forgotten.'],
   ['Who is it not for?', 'Medical practices, or anywhere a caller might need a person straight away.'],
 ]
