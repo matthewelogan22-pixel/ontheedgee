@@ -1,0 +1,800 @@
+{
+ "plumber": {
+  "tab": "Plumber",
+  "colour": "#17505c",
+  "ask": [
+   "How much to fix a leaking tap?",
+   "Are you open Saturday?",
+   "A pipe burst and the kitchen is flooding"
+  ],
+  "profile": {
+   "example": true,
+   "business": "Example Plumbing",
+   "owner": "Dave",
+   "phone": "0491 570 156",
+   "country": "AU",
+   "timezone": "Australia/Brisbane",
+   "visit": "them",
+   "hours": {
+    "Mon": [
+     "7:00",
+     "16:30"
+    ],
+    "Tue": [
+     "7:00",
+     "16:30"
+    ],
+    "Wed": [
+     "7:00",
+     "16:30"
+    ],
+    "Thu": [
+     "7:00",
+     "16:30"
+    ],
+    "Fri": [
+     "7:00",
+     "15:00"
+    ]
+   },
+   "area": {
+    "say": "We work across the Gold Coast, from Coomera down to Coolangatta.",
+    "suburbs": [
+     "Coomera",
+     "Helensvale",
+     "Nerang",
+     "Southport",
+     "Ashmore",
+     "Robina",
+     "Mudgeeraba",
+     "Burleigh Heads",
+     "Palm Beach",
+     "Coolangatta"
+    ]
+   },
+   "services": [
+    {
+     "name": "Blocked drains",
+     "words": [
+      "blocked",
+      "blockage",
+      "drain",
+      "drains",
+      "clogged",
+      "backed up",
+      "sewer"
+     ],
+     "about": "We clear it, then check the line with a camera."
+    },
+    {
+     "name": "Hot water",
+     "words": [
+      "hot water",
+      "hws",
+      "water heater",
+      "no hot"
+     ],
+     "about": "Repairs and replacements."
+    },
+    {
+     "name": "Leaking taps and toilets",
+     "words": [
+      "tap",
+      "taps",
+      "toilet",
+      "cistern",
+      "leak",
+      "leaks",
+      "leaking",
+      "dripping"
+     ],
+     "price": "$165 for one tap or toilet, including GST and standard parts."
+    },
+    {
+     "name": "Bathroom fit-offs",
+     "words": [
+      "bathroom",
+      "renovation",
+      "reno",
+      "fit off",
+      "vanity",
+      "shower"
+     ],
+     "about": "That's the plumbing side of the job."
+    }
+   ],
+   "notDone": [
+    {
+     "words": [
+      "gas",
+      "gas fitting",
+      "gas stove",
+      "gas cooktop"
+     ],
+     "say": "We don't do gas work. You'll need a licensed gas fitter for that one."
+    },
+    {
+     "words": [
+      "roof",
+      "gutter",
+      "gutters"
+     ],
+     "say": "We don't do roofs or gutters, sorry."
+    }
+   ],
+   "urgent": [
+    {
+     "words": [
+      "burst",
+      "flooding",
+      "flooded",
+      "water everywhere",
+      "won't stop running"
+     ],
+     "say": "Turn the water off at the meter first if you can get to it safely."
+    }
+   ],
+   "faqs": [
+    {
+     "words": [
+      "call out fee",
+      "callout fee",
+      "call-out fee",
+      "callout"
+     ],
+     "say": "There's no call-out fee inside our area. You pay the price Dave gives you before he starts."
+    },
+    {
+     "words": [
+      "guarantee",
+      "warranty"
+     ],
+     "say": "If something Dave fixed fails, ring him and he'll come back to look at it."
+    },
+    {
+     "words": [
+      "free quote",
+      "free quotes",
+      "quotes free",
+      "free to get a quote",
+      "charge for quotes",
+      "charge for a quote"
+     ],
+     "say": "Quotes are free inside our area."
+    }
+   ],
+   "payment": "Card or bank transfer, once the job is finished.",
+   "replyTime": "That's usually the same day."
+  },
+  "lead": "Hi Dave, I used the assistant on your website.\nJob: The shower drain is blocked\nSuburb: Nerang\nName: Sam\nPhone: 0491 570 110\nWhen: Thursday morning",
+  "hello": "Morning Dave. 2 quotes are open, worth $2,620. 2 invoices are late, worth $1,105.",
+  "list": [
+   [
+    "Waiting for an answer",
+    [
+     [
+      "Tran",
+      "0491 570 313\nToilet keeps running, Ashmore (1 day ago)"
+     ]
+    ]
+   ],
+   [
+    "Worth a phone call",
+    [
+     [
+      "Bay Cafe",
+      "0491 571 491\ninvoice 1019, $720, 30 days late, three reminders sent"
+     ]
+    ]
+   ],
+   [
+    "Texts ready to send",
+    [
+     [
+      "Karen Wells",
+      "0491 570 737\nthe hot water replacement"
+     ],
+     [
+      "Lee Harris",
+      "0491 571 266\ninvoice 1042"
+     ],
+     [
+      "Priti",
+      "0491 571 804\nthe tap repair"
+     ]
+    ]
+   ],
+   [
+    "No email or mobile on file",
+    [
+     [
+      "Body corporate, Unit 4",
+      "the downpipe repair"
+     ]
+    ]
+   ]
+  ],
+  "foot": "Paid, won or lost? Change the Status in your sheet and it stops chasing.",
+  "texts": [
+   [
+    "Karen Wells",
+    "Hi Karen, Dave from Example Plumbing here. Just checking the quote for the hot water replacement came through OK. Happy to answer any questions.\n\nReply \"no thanks\" and I won't message about this again."
+   ],
+   [
+    "Lee Harris",
+    "Hi Lee, a quick reminder from Example Plumbing that invoice 1042 for $385 was due on {-1}. You can pay by card or bank transfer. If you've already paid, thank you, and ignore this."
+   ],
+   [
+    "Priti",
+    "Hi Priti, Dave from Example Plumbing here. Thanks for choosing us for the tap repair. If you have a minute, an honest Google review helps other people find us: (their Google review link)\n\nReply \"no thanks\" and I won't message about this again."
+   ]
+  ],
+  "greet": "Hi, you've reached Example Plumbing. I'm an automated assistant, not a person. This call is turned into written notes so Dave gets your message. If you'd rather not, hang up and text this number instead. Is it OK to go ahead?"
+ },
+ "groomer": {
+  "tab": "Dog groomer",
+  "colour": "#a3431f",
+  "ask": [
+   "How much for a full groom?",
+   "My dog gets nervous, is that OK?",
+   "Can you do a wash this Thursday?"
+  ],
+  "profile": {
+   "example": true,
+   "business": "Example Dog Grooming",
+   "owner": "Jess",
+   "phone": "0491 570 157",
+   "country": "AU",
+   "timezone": "Australia/Brisbane",
+   "visit": "them",
+   "hours": {
+    "Tue": [
+     "8:00",
+     "16:00"
+    ],
+    "Wed": [
+     "8:00",
+     "16:00"
+    ],
+    "Thu": [
+     "8:00",
+     "16:00"
+    ],
+    "Fri": [
+     "8:00",
+     "16:00"
+    ],
+    "Sat": [
+     "8:00",
+     "12:00"
+    ]
+   },
+   "area": {
+    "say": "The van covers Southport, Labrador, Runaway Bay and Helensvale.",
+    "suburbs": [
+     "Southport",
+     "Labrador",
+     "Runaway Bay",
+     "Helensvale"
+    ]
+   },
+   "services": [
+    {
+     "name": "Wash and dry",
+     "words": [
+      "wash",
+      "bath",
+      "blow dry"
+     ],
+     "price": "$65 for a small dog, $80 medium, $95 large, including GST."
+    },
+    {
+     "name": "Full groom",
+     "words": [
+      "groom",
+      "grooming",
+      "clip",
+      "haircut",
+      "trim",
+      "cut"
+     ],
+     "price": "$95 for a small dog, $120 medium, $150 large, including GST.",
+     "about": "Wash, dry, clip, ears and nails."
+    },
+    {
+     "name": "Nail clipping",
+     "words": [
+      "nail",
+      "nails",
+      "claws",
+      "nail trim",
+      "nail clip",
+      "clip nails",
+      "trim nails",
+      "cut nails",
+      "clip his nails",
+      "clip her nails"
+     ],
+     "price": "$25, including GST."
+    }
+   ],
+   "notDone": [
+    {
+     "words": [
+      "cat",
+      "cats",
+      "kitten"
+     ],
+     "say": "We only groom dogs, sorry."
+    }
+   ],
+   "faqs": [
+    {
+     "words": [
+      "how long",
+      "take long"
+     ],
+     "say": "A wash takes about 45 minutes and a full groom up to two hours, depending on the coat."
+    },
+    {
+     "words": [
+      "aggressive",
+      "bites",
+      "nervous",
+      "anxious",
+      "scared"
+     ],
+     "say": "Tell us before we come. Jess will ring you first to talk about your dog."
+    },
+    {
+     "words": [
+      "water",
+      "power"
+     ],
+     "say": "The van carries its own water and power. We just need somewhere to park."
+    },
+    {
+     "words": [
+      "puppy",
+      "puppies"
+     ],
+     "say": "Yes, once they've had their vaccinations. Tell us their age when you book."
+    },
+    {
+     "words": [
+      "both my dogs",
+      "two dogs",
+      "more than one dog",
+      "2 dogs"
+     ],
+     "say": "Yes, we can do more than one dog in a visit. Each dog is priced on its own size."
+    },
+    {
+     "words": [
+      "be home",
+      "at home"
+     ],
+     "say": "Someone needs to be there to hand the dog over and take them back."
+    },
+    {
+     "words": [
+      "matted",
+      "matting",
+      "knots"
+     ],
+     "say": "That's fine, but a badly matted coat may need a short clip. Jess will talk it through with you first."
+    }
+   ],
+   "payment": "Card or cash on the day."
+  },
+  "lead": "Hi Jess, I used the assistant on your website.\nJob: Full groom for a small poodle\nSuburb: Southport\nName: Alex\nPhone: 0491 570 110\nWhen: Friday",
+  "hello": "Morning Jess.",
+  "list": [
+   [
+    "Waiting for an answer",
+    [
+     [
+      "Mina",
+      "0491 570 313\nNail clipping for two dogs, Labrador (today)"
+     ]
+    ]
+   ],
+   [
+    "Texts ready to send",
+    [
+     [
+      "Chris Bell",
+      "0491 570 737\nfull groom for Biscuit"
+     ],
+     [
+      "Dana",
+      "0491 571 266\nwash for Pepper"
+     ],
+     [
+      "Robin",
+      "0491 571 491\nthe full groom"
+     ]
+    ]
+   ]
+  ],
+  "foot": "Paid, won or lost? Change the Status in your sheet and it stops chasing.",
+  "texts": [
+   [
+    "Chris Bell",
+    "Hi Chris, Jess from Example Dog Grooming here. Your full groom for Biscuit is due around {9}. Reply with a day that suits and I'll book you in.\n\nReply \"no thanks\" and I won't message about this again."
+   ],
+   [
+    "Dana",
+    "Hi Dana, Jess from Example Dog Grooming here. Your wash for Pepper is due around {12}. Reply with a day that suits and I'll book you in.\n\nReply \"no thanks\" and I won't message about this again."
+   ],
+   [
+    "Robin",
+    "Hi Robin, Jess from Example Dog Grooming here. Thanks for choosing us for the full groom. If you have a minute, an honest Google review helps other people find us: (their Google review link)\n\nReply \"no thanks\" and I won't message about this again."
+   ]
+  ],
+  "greet": "Hi, you've reached Example Dog Grooming. I'm an automated assistant, not a person. This call is turned into written notes so Jess gets your message. If you'd rather not, hang up and text this number instead. Is it OK to go ahead?"
+ },
+ "salon": {
+  "tab": "Hair salon",
+  "colour": "#84304c",
+  "ask": [
+   "How much is a cut?",
+   "Can I get in this Saturday for foils?",
+   "Is there parking?"
+  ],
+  "profile": {
+   "example": true,
+   "business": "Example Hair Studio",
+   "owner": "Mel",
+   "phone": "0491 570 158",
+   "country": "AU",
+   "timezone": "Australia/Brisbane",
+   "visit": "us",
+   "address": "12 Example Street, Burleigh Heads",
+   "hours": {
+    "Tue": [
+     "9:00",
+     "17:00"
+    ],
+    "Wed": [
+     "9:00",
+     "17:00"
+    ],
+    "Thu": [
+     "9:00",
+     "20:00"
+    ],
+    "Fri": [
+     "9:00",
+     "17:00"
+    ],
+    "Sat": [
+     "8:00",
+     "14:00"
+    ]
+   },
+   "services": [
+    {
+     "name": "Women's cut",
+     "words": [
+      "women's cut",
+      "women's haircut",
+      "ladies cut",
+      "haircut",
+      "cut",
+      "trim",
+      "blow dry"
+     ],
+     "price": "$85 with a blow dry, including GST."
+    },
+    {
+     "name": "Men's cut",
+     "words": [
+      "men's cut",
+      "men's haircut",
+      "men's trim",
+      "short back and sides"
+     ],
+     "price": "$45, including GST."
+    },
+    {
+     "name": "Colour",
+     "words": [
+      "colour",
+      "color",
+      "foils",
+      "balayage",
+      "highlights",
+      "roots",
+      "blonde"
+     ],
+     "about": "Mel needs to see your hair before pricing colour."
+    }
+   ],
+   "faqs": [
+    {
+     "words": [
+      "patch test",
+      "allergy",
+      "allergic"
+     ],
+     "say": "New colour clients need a patch test at least 48 hours before. It takes five minutes."
+    },
+    {
+     "words": [
+      "walk in",
+      "walk ins",
+      "walk-in"
+     ],
+     "say": "Bookings only, but ask. If there's a gap Mel will fit you in."
+    },
+    {
+     "words": [
+      "parking",
+      "park"
+     ],
+     "say": "There's free two-hour parking out the front."
+    },
+    {
+     "words": [
+      "kids",
+      "children"
+     ],
+     "say": "Yes, we cut kids' hair. Tell us their age when you book."
+    },
+    {
+     "words": [
+      "gift voucher",
+      "gift card",
+      "voucher"
+     ],
+     "say": "Yes, you can buy a gift voucher in the salon for any amount."
+    }
+   ],
+   "payment": "Card or cash.",
+   "replyTime": "Mel checks messages between clients."
+  },
+  "lead": "Hi Mel, I used the assistant on your website.\nJob: A women's cut and a blow dry\nName: Noor\nPhone: 0491 570 110\nWhen: Thursday after 5",
+  "hello": "Morning Mel.",
+  "list": [
+   [
+    "Waiting for an answer",
+    [
+     [
+      "Jo",
+      "0491 570 313\nBalayage, never had colour before (1 day ago)"
+     ]
+    ]
+   ],
+   [
+    "Texts ready to send",
+    [
+     [
+      "Toni Marsh",
+      "0491 570 737\ncolour"
+     ],
+     [
+      "Eli",
+      "0491 571 266\ncut"
+     ],
+     [
+      "Sasha",
+      "0491 571 491\nthe colour"
+     ]
+    ]
+   ]
+  ],
+  "foot": "Paid, won or lost? Change the Status in your sheet and it stops chasing.",
+  "texts": [
+   [
+    "Toni Marsh",
+    "Hi Toni, Mel from Example Hair Studio here. Your colour is due around {8}. Reply with a day that suits and I'll book you in.\n\nReply \"no thanks\" and I won't message about this again."
+   ],
+   [
+    "Eli",
+    "Hi Eli, Mel from Example Hair Studio here. Your cut is due around {11}. Reply with a day that suits and I'll book you in.\n\nReply \"no thanks\" and I won't message about this again."
+   ],
+   [
+    "Sasha",
+    "Hi Sasha, Mel from Example Hair Studio here. Thanks for choosing us for the colour. If you have a minute, an honest Google review helps other people find us: (their Google review link)\n\nReply \"no thanks\" and I won't message about this again."
+   ]
+  ],
+  "greet": "Hi, you've reached Example Hair Studio. I'm an automated assistant, not a person. This call is turned into written notes so Mel gets your message. If you'd rather not, hang up and text this number instead. Is it OK to go ahead?"
+ },
+ "cleaner": {
+  "tab": "House cleaner",
+  "colour": "#28598f",
+  "ask": [
+   "How much for a weekly clean?",
+   "Do I need to be home?",
+   "Will I get my bond back?"
+  ],
+  "profile": {
+   "example": true,
+   "business": "Example Home Cleaning",
+   "owner": "Priya",
+   "phone": "0491 570 159",
+   "country": "AU",
+   "timezone": "Australia/Sydney",
+   "visit": "them",
+   "hours": {
+    "Mon": [
+     "8:00",
+     "17:00"
+    ],
+    "Tue": [
+     "8:00",
+     "17:00"
+    ],
+    "Wed": [
+     "8:00",
+     "17:00"
+    ],
+    "Thu": [
+     "8:00",
+     "17:00"
+    ],
+    "Fri": [
+     "8:00",
+     "17:00"
+    ],
+    "Sat": [
+     "8:00",
+     "13:00"
+    ]
+   },
+   "area": {
+    "say": "We clean in Parramatta, Westmead, Merrylands, Granville and Harris Park.",
+    "suburbs": [
+     "Parramatta",
+     "Westmead",
+     "Merrylands",
+     "Granville",
+     "Harris Park"
+    ]
+   },
+   "services": [
+    {
+     "name": "Regular home cleaning",
+     "words": [
+      "regular",
+      "weekly",
+      "fortnightly",
+      "house clean",
+      "home clean",
+      "clean my house",
+      "cleaner"
+     ],
+     "price": "$55 an hour, including GST, two hours minimum."
+    },
+    {
+     "name": "End-of-lease cleaning",
+     "words": [
+      "bond",
+      "end of lease",
+      "vacate",
+      "moving out",
+      "move out"
+     ],
+     "about": "Priya prices it from the number of rooms and a few photos."
+    },
+    {
+     "name": "Oven cleaning",
+     "words": [
+      "oven"
+     ],
+     "price": "$90, including GST."
+    },
+    {
+     "name": "Inside windows",
+     "words": [
+      "window"
+     ],
+     "about": "Ground floor and upstairs, from the inside. Priya prices it by the number of windows."
+    }
+   ],
+   "notDone": [
+    {
+     "words": [
+      "carpet",
+      "carpets",
+      "steam clean"
+     ],
+     "say": "We don't do carpet steam cleaning, sorry."
+    },
+    {
+     "words": [
+      "high rise windows",
+      "outside windows"
+     ],
+     "say": "We don't clean outside windows above the ground floor."
+    }
+   ],
+   "faqs": [
+    {
+     "words": [
+      "bring your own",
+      "own products",
+      "supply",
+      "supplies",
+      "provide",
+      "vacuum"
+     ],
+     "say": "We bring everything, including the vacuum."
+    },
+    {
+     "words": [
+      "pet safe",
+      "safe for pets",
+      "safe for my dog",
+      "safe for my cat"
+     ],
+     "say": "Tell us you have pets and Priya will check what's used in your home."
+    },
+    {
+     "words": [
+      "be home",
+      "at home",
+      "key",
+      "keys"
+     ],
+     "say": "You don't have to be home. Most people leave a key or a code with Priya."
+    },
+    {
+     "words": [
+      "bond back",
+      "guarantee"
+     ],
+     "say": "We can't promise your agent's decision. If they list something we missed, we come back and fix it."
+    }
+   ],
+   "insurance": "Ask Priya for a copy of the current insurance certificate."
+  },
+  "lead": "Hi Priya, I used the assistant on your website.\nJob: End of lease clean, two bedrooms\nSuburb: Westmead\nName: Mo\nPhone: 0491 570 110\nWhen: The last week of the month",
+  "hello": "Morning Priya. 1 quote is open, worth $540. 1 invoice is late, worth $220.",
+  "list": [
+   [
+    "Waiting for an answer",
+    [
+     [
+      "Georgie",
+      "0491 570 313\nFortnightly clean, Harris Park (2 days ago)"
+     ]
+    ]
+   ],
+   [
+    "Texts ready to send",
+    [
+     [
+      "Ines Costa",
+      "0491 570 737\nthe end-of-lease clean"
+     ],
+     [
+      "Pat Quinn",
+      "0491 571 266\ninvoice 208"
+     ],
+     [
+      "Wen",
+      "0491 571 491\nthe oven clean"
+     ]
+    ]
+   ]
+  ],
+  "foot": "Paid, won or lost? Change the Status in your sheet and it stops chasing.",
+  "texts": [
+   [
+    "Ines Costa",
+    "Hi Ines, Priya from Example Home Cleaning here, following up on the quote for the end-of-lease clean. If the timing or the job has changed, let me know and I'll rework it.\n\nReply \"no thanks\" and I won't message about this again."
+   ],
+   [
+    "Pat Quinn",
+    "Hi Pat, Priya from Example Home Cleaning here. Invoice 208 for $220 was due on {-7} and I can't see it yet. You can pay by card or bank transfer. If something's wrong with it, ring me on 0491 570 159."
+   ],
+   [
+    "Wen",
+    "Hi Wen, Priya from Example Home Cleaning here. Thanks for choosing us for the oven clean. If you have a minute, an honest Google review helps other people find us: (their Google review link)\n\nReply \"no thanks\" and I won't message about this again."
+   ]
+  ],
+  "greet": "Hi, you've reached Example Home Cleaning. I'm an automated assistant, not a person. This call is turned into written notes so Priya gets your message. If you'd rather not, hang up and text this number instead. Is it OK to go ahead?"
+ }
+}

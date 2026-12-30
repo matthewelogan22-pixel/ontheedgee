@@ -567,6 +567,7 @@ function FooterAu() {
         <li><a href="#price">Pricing</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="/seo-for-small-business">SEO for small business</a></li>
+        <li><a href="/receptionist">Website and phone receptionist</a></li>
         <li><a href="#faq">Questions</a></li>
         <li><Link to="/refer">Refer a business, get $250</Link></li>
       </ul>

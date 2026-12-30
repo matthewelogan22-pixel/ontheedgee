@@ -29,6 +29,9 @@
 - Website Rescue: $149 per fix, for a website somebody else built.
 - Facebook Page tune-up: $149 once.
 - Review engine: $49 a month.
+- Website receptionist: $199 once, nothing monthly. It answers from the owner's own prices and hours, takes the job details and passes them on. It works from rules, says it is automated, and never confirms a booking.
+- Phone receptionist: $279 once to set up. The owner also pays a phone service each month, direct to that service.
+- Office Helper: $349 once. A weekday morning email from the owner's own Google Sheet listing who is waiting, unpaid or due back, with the messages already written for the owner to send.
 - Job photos posted: 12 posts a month for $99 a month with a website plan, or $179 a month on its own.
 - Ads for Facebook and Instagram: the first ad video is free. Ad Pack $249 once for three videos and three images. Ads Kickstart $399 once. Ads Care $249 a month.
 
@@ -57,6 +60,7 @@
 - [Websites for dog groomers](https://ontheedge.app/websites-for-dog-groomers)
 - [Web design on the Gold Coast](https://ontheedge.app/web-design-gold-coast)
 - [SEO for small business](https://ontheedge.app/seo-for-small-business)
+- [Website and phone receptionist](https://ontheedge.app/receptionist): a working demo with four made-up businesses, and prices
 - [Free sample homepage](https://ontheedge.app/free-sample)
 - [Ads and posting](https://ontheedge.app/free-ad): sample ads, prices, and the posting service
 

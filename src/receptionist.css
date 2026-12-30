@@ -1,0 +1,48 @@
+/* /receptionist. Sits on top of free-sample.css, same colours and type. */
+.rc .fs-hero .wrap { align-items: center; }
+.rc .fs-h1 { font-size: clamp(54px, 7.2vw, 112px); }
+.rc-try { padding-block: clamp(32px, 4vw, 64px); color: #fff; }
+.rc-pick { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 14px; }
+.rc-pick button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--on-dark); font-size: 17px; font-weight: 500; cursor: pointer; }
+.rc-pick button:hover { color: #fff; }
+.rc-pick button[aria-pressed="true"] { color: #fff; border-bottom-color: #fff; }
+.rc-desk { min-height: 520px; background: #fff; color: var(--ink); }
+.rc .fd { --fd-radius: 0px; --fd-height: 520px; --fd-ink: var(--ink); --fd-muted: var(--muted); --fd-line: var(--line); --fd-soft: var(--surface); }
+.rc .rc-desk :focus-visible { outline-color: var(--accent); }
+.rc-ask { display: grid; justify-items: start; margin-top: 16px; }
+.rc-ask p { font-size: 16px; color: var(--on-dark); }
+.rc-ask button { min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font-size: 17px; text-align: left; text-decoration: underline; text-decoration-color: #8b9099; text-underline-offset: 5px; cursor: pointer; }
+.rc-ask button:hover { text-decoration-color: #fff; }
+.rc-note, .rc-failed { margin-top: 10px; font-size: 16px; color: var(--on-dark); }
+
+.rc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: center; }
+.rc .from { font-size: 16px; font-weight: 700; color: var(--muted); }
+.rc .body { margin-top: 8px; white-space: pre-line; overflow-wrap: anywhere; }
+.rc-msg { padding: clamp(22px, 2.6vw, 36px); background: var(--surface); }
+.rc-msg .body { font-size: 19px; }
+.rc-phone { margin-top: var(--gap); }
+.rc-phone blockquote { margin: clamp(24px, 3vw, 40px) 0 0; font: 500 clamp(22px, 1.9vw, 29px)/1.35 var(--display); letter-spacing: -0.018em; }
+.rc-phone figure { margin: 0; justify-self: end; width: 100%; max-width: 560px; }
+.rc-phone img { display: block; width: 100%; height: auto; }
+.rc-phone figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+.rc-office { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); margin-top: clamp(28px, 4vw, 52px); align-items: start; }
+.rc-office ul { list-style: none; margin: 0; padding: 0; }
+.rc .rc-office h3 { font-size: 23px; letter-spacing: -0.022em; line-height: 1.2; }
+.rc-list { padding: clamp(22px, 2.6vw, 36px); border: 1px solid var(--line); }
+.rc-list > div { margin-top: 26px; }
+.rc-list li { margin-top: 10px; }
+.rc-list b, .rc-list span { display: block; }
+.rc-list span { color: var(--muted); white-space: pre-line; }
+.rc-texts li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.rc-texts li:last-child { border-bottom: 0; }
+
+@media (max-width: 900px) {
+  .rc .fs-hero .wrap, .rc-two, .rc-office { grid-template-columns: minmax(0, 1fr); }
+  .rc .fs-hero .wrap { gap: 0; }
+  .rc .fs-hero-copy { padding-bottom: 12px; }
+  .rc-pick { gap: 0 18px; }
+  .rc-desk { min-height: 480px; }
+  .rc .fd { --fd-height: 480px; }
+}
+.rc .small a { white-space: nowrap; }

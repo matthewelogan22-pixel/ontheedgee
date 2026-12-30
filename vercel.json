@@ -400,6 +400,10 @@
       "destination": "/free-ad/index.html"
     },
     {
+      "source": "/receptionist",
+      "destination": "/receptionist/index.html"
+    },
+    {
       "source": "/examples",
       "destination": "/examples/index.html"
     },

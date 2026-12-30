@@ -50,6 +50,7 @@ export const AU = {
   more: [
     { id: 'seo', name: 'More clicks without ads', price: 'fixed quote first', text: 'This is called SEO. I set up your Google profile, your titles and a page for each main job, so more people can find you. It takes months, and nobody can promise you first place.', cta: 'See how SEO works', href: '/seo-for-small-business' },
     { id: 'win-back', name: 'Bring past customers back', price: 'from $99 a month', text: 'I write a short text and email inviting past customers back, send it, and pass every reply to you. $199 for one campaign, or $99 a month for one every month, plus about 6c a text. It only goes to people who agreed to get offers from you, and every message has an opt-out.', cta: 'Ask about a win-back campaign', href: '#contact' },
+    { id: 'receptionist', name: 'A receptionist for your website', price: 'from $199 once', text: 'It answers from your own prices and hours, takes the job details and passes them to you. It can pick up your phone too, and there is a helper that writes your quote follow-ups and invoice reminders. Try it with a made-up business first.', cta: 'Try the receptionist', href: '/receptionist' },
     { id: 'guides', name: 'Do it yourself', price: 'free', text: 'Step-by-step guides with short videos: your Google profile, your Facebook page and building your own website. No email address needed.', cta: 'See all the guides', href: '/guides' },
   ],
   // Numbers from my own store (src/seo-proof.js): a short block before "More ways I can help"

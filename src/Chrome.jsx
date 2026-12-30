@@ -42,6 +42,7 @@ export function SiteFoot({ smsBody = "Hi Matt, I'd like a free sample homepage. 
             <li className="h">More</li>
             <li><a href="/free-ad">Free ad video</a></li>
             <li><a href="/seo-for-small-business">SEO for small business</a></li>
+            <li><a href="/receptionist">Website and phone receptionist</a></li>
             <li><a href="/guides">Guides</a></li>
             <li><a href="/refer">Refer a business, get $250</a></li>
             <li><a href="/us" onClick={() => chooseRegion('us')}>Rest of the world (US$)</a></li>

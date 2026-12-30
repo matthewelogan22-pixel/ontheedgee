@@ -7,11 +7,12 @@ import NotFound from './pages/NotFound.jsx'
 import Refer from './pages/Refer.jsx'
 import FreeSample from './pages/FreeSample.jsx'
 import FreeAd from './pages/FreeAd.jsx'
+import Receptionist from './pages/Receptionist.jsx'
 import ReviewCard from './pages/ReviewCard.jsx'
 import Examples from './pages/Examples.jsx'
 
 // Shared by the browser entry (main.jsx) and the build-time prerender (entry-server.jsx).
-export const PRERENDER_ROUTES = ['/', '/us', '/privacy', '/terms', '/refer', '/free-sample', '/free-ad', '/review-card', '/examples']
+export const PRERENDER_ROUTES = ['/', '/us', '/privacy', '/terms', '/refer', '/free-sample', '/free-ad', '/receptionist', '/review-card', '/examples']
 
 // A link to another page opens that page at its top. Without this it kept the scroll position of the page you left.
 // The back button is left to the browser, which remembers where you were.
@@ -40,6 +41,7 @@ export default function AppRoutes() {
       <Route path="/refer" element={<Refer />} />
       <Route path="/free-sample" element={<FreeSample />} />
       <Route path="/free-ad" element={<FreeAd />} />
+      <Route path="/receptionist" element={<Receptionist />} />
       <Route path="/review-card" element={<ReviewCard />} />
       <Route path="/examples" element={<Examples />} />
       <Route path="*" element={<NotFound />} />

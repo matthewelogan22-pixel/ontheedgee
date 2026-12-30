@@ -633,7 +633,7 @@ fs.writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
 const SITE_LASTMOD = '2026-12-15'
 const urls = [['/', 'weekly', '1.0', '2026-12-29'], ['/examples', 'monthly', '0.8', '2026-12-29'], ['/us', 'weekly', '0.9', '2026-12-29'], ['/websites-for-tradies', 'monthly', '0.9', HUB.updated], ...TRADES.map((t) => [`/${t.slug}`, 'monthly', '0.8', t.updated]), ['/web-design-gold-coast', 'monthly', '0.8', '2026-12-17'], [`/${SEO_SERVICE.slug}`, 'monthly', '0.8', '2026-12-18'],
   ['/guides', 'weekly', '0.8', GUIDES.map((g) => g.updated || g.published).sort().at(-1)], ...GUIDES.map((g) => [`/${g.slug}`, 'monthly', '0.7', g.updated || g.published]),
-  ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3', '2026-12-17']]
+  ['/free-sample', 'monthly', '0.8'], ['/free-ad', 'monthly', '0.6'], ['/receptionist', 'monthly', '0.8', '2026-12-30'], ['/review-card', 'monthly', '0.6'], ['/refer', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3', '2026-12-17']]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f, p, d]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${d || SITE_LASTMOD}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join('\n')}
