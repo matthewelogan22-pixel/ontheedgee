@@ -3,10 +3,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, PRICE_LINE, STAND_LINE, HUB_SHOTS } from './content.mjs'
+import { TRADES, HUB, GOLD_COAST, SEO_SERVICE, ROUTES, SHARED_FAQ, TIMING_FAQ, PRICE_LINE, STAND_LINE, HUB_SHOTS } from './content.mjs'
 import { GUIDES as WEBSITE_GUIDES, GUIDES_INDEX } from './guides.mjs'
 import { SETUP_GUIDES } from './guides-setup.mjs'
-import { PROOF_AU, PROOF_SHOT_FILES, barWidth, count } from '../../src/seo-proof.js'
+import { PROOF_AU, STORE_NOW, PROOF_SHOT_FILES, barWidth, count } from '../../src/seo-proof.js'
 import { EXAMPLES, cover } from '../../src/examples.js'
 
 const GUIDES = [...SETUP_GUIDES, ...WEBSITE_GUIDES]
@@ -99,10 +99,14 @@ function footer() {
 }
 
 // show: key of the example site pictured beside the headline.
-function heroBlock({ h1, lead, crumbs, smsBody, show }) {
+// priceFirst: the price and buttons come straight after the first line, so a phone shows them without scrolling.
+function heroBlock({ h1, lead, crumbs, smsBody, show, priceFirst }) {
   const crumbHtml = crumbs.map(([href, label], i) => (i < crumbs.length - 1 ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`)).join(' <span class="sep">/</span> ')
   const eg = show && EXAMPLES.find((e) => e.key === show)
   if (show && !eg) throw new Error(`no example site called ${show}`)
+  const paras = lead.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${esc(p)}</p>`)
+  const price = `<p class="sp-price-line">${eg ? 'Get Found plan: ' : ''}${esc(PRICE_LINE)}</p>`
+  const [above, below] = priceFirst ? [[paras[0], price], paras.slice(1)] : [paras, [price]]
   return `
     <section class="sp-hero">
       <div class="sp-wrap">
@@ -110,12 +114,12 @@ function heroBlock({ h1, lead, crumbs, smsBody, show }) {
         <div${eg ? ' class="sp-hero-show"' : ''}>
           <div>
             <h1>${esc(h1)}</h1>
-            ${lead.map((p, i) => `<p class="${i === 0 ? 'sp-lead' : 'sp-sub'}">${esc(p)}</p>`).join('\n            ')}
+            ${above.join('\n            ')}
             <div class="sp-ctas">
               <a class="sp-btn" href="/free-sample">Get my free sample homepage</a>
               <a class="sp-btn sp-btn-ghost" href="${SMS(smsBody)}">Text Matt on ${PHONE_SHOWN}</a>
             </div>
-            <p class="sp-price-line">${eg ? 'Get Found plan: ' : ''}${esc(PRICE_LINE)}</p>
+            ${below.join('\n            ')}
           </div>${eg ? `
           <a class="sp-eg-site" href="${eg.href}"><span class="pic"><img src="${cover(eg.key, 'desk')}" width="1100" height="688" alt="First screen of the ${esc(eg.name)} example website" fetchpriority="high" /></span><span class="cap"><span>${esc(eg.name)}, made up. ${STAND_LINE}</span><b>Open the example</b></span></a>` : ''}
         </div>
@@ -239,14 +243,29 @@ function tradePage(t) {
 `
 }
 
+// A real site of Matt's own on the Gold Coast and tradie pages. The figures come from src/seo-proof.js.
+function realSite() {
+  const { figures } = STORE_NOW.au
+  const clicks = figures.find(([, label]) => label.startsWith('clicks from Google'))
+  if (!clicks) throw new Error('no Google clicks figure in seo-proof.js')
+  return `
+    <section class="sp-sec">
+      <div class="sp-wrap sp-two">
+        <h2>A real one you can open</h2>
+        <div><p>Gen Retro Games is my own online store, not a client. I built it and did its SEO: ${esc(clicks[0])} ${esc(clicks[1])} 2026. Results vary.</p>
+        <p><a href="https://genretrogames.com" rel="noopener">Visit the store</a> or <a href="/#work">see more of my work</a>.</p></div>
+      </div>
+    </section>`
+}
+
 function hubPage(h) {
   const crumbs = [['/', 'Home'], [`/${h.slug}`, 'Websites for tradies']]
-  const faq = [...h.faq, ...SHARED_FAQ]
+  const faq = [...h.faq, ...SHARED_FAQ, ...TIMING_FAQ]
   const tradeList = TRADES.map((t) => `<li><a href="/${t.slug}"><b>${esc(t.short)}</b><span>${esc(t.checks[0])}</span></a></li>`).join('')
   const shots = HUB_SHOTS.map((key) => EXAMPLES.find((e) => e.key === key)).map((e) => `<li><a href="${e.href}"><span class="pic"><img src="${cover(e.key, 'desk')}" width="1100" height="688" alt="First screen of the ${esc(e.name)} example website" loading="lazy" decoding="async" /></span><b>${esc(e.trade)}</b><small>${esc(e.name)}</small></a></li>`).join('')
   return `${head({ title: h.title, desc: h.desc, slug: h.slug, extraLd: [serviceLd('Websites for tradies', h.slug), faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
-  <main>${heroBlock({ h1: h.h1, lead: h.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is `, show: 'builder' })}
+  <main>${heroBlock({ h1: h.h1, lead: h.lead, crumbs, smsBody: `Hi Matt, I'd like a free sample homepage. My business is `, show: 'builder', priceFirst: true })}${realSite()}
     <section class="sp-sec">
       <div class="sp-wrap">
         <h2>What every tradie website needs</h2>
@@ -257,6 +276,7 @@ function hubPage(h) {
       <div class="sp-wrap">
         <h2>Websites by trade</h2>
         <ul class="sp-trades">${tradeList}</ul>
+        <p class="sp-note">On the Gold Coast? <a href="/web-design-gold-coast">See how I work locally</a>.</p>
       </div>
     </section>
     <section class="sp-sec">
@@ -274,11 +294,11 @@ function hubPage(h) {
 
 function goldCoastPage(g) {
   const crumbs = [['/', 'Home'], [`/${g.slug}`, 'Web design Gold Coast']]
-  const faq = [...g.faq, ...SHARED_FAQ]
+  const faq = [...g.faq, ...SHARED_FAQ, ...TIMING_FAQ]
   const local = { ...PROVIDER, '@context': 'https://schema.org', description: g.desc, areaServed: [{ '@type': 'City', name: 'Gold Coast' }, { '@type': 'Country', name: 'Australia' }] }
   return `${head({ title: g.title, desc: g.desc, slug: g.slug, extraLd: [local, faqLd(faq), crumbLd(crumbs)] })}
   <body>${HEADER}
-  <main>${heroBlock({ h1: g.h1, lead: g.lead, crumbs, smsBody: `Hi Matt, I'm on the Gold Coast and I'd like a free sample homepage. My business is `, show: 'roofer' })}
+  <main>${heroBlock({ h1: g.h1, lead: g.lead, crumbs, smsBody: `Hi Matt, I'm on the Gold Coast and I'd like a free sample homepage. My business is `, show: 'roofer', priceFirst: true })}${realSite()}
     <section class="sp-sec">
       <div class="sp-wrap">
         <h2>What you get</h2>
@@ -289,7 +309,7 @@ function goldCoastPage(g) {
       <div class="sp-wrap sp-two">
         <h2>Anywhere on the Gold Coast</h2>
         <div><p>${g.areas.map(esc).join(', ')}, and every suburb in between. Not on the Gold Coast? I build for businesses all over Australia.</p>
-        <p>Browse by trade: ${TRADES.map((t) => `<a href="/${t.slug}">${esc(t.short.toLowerCase())}</a>`).join(', ')}.</p></div>
+        <p>See <a href="/websites-for-tradies">websites for tradies</a>, or browse by trade: ${TRADES.map((t) => `<a href="/${t.slug}">${esc(t.short.toLowerCase())}</a>`).join(', ')}.</p></div>
       </div>
     </section>
     <figure class="sp-fig"><img src="/img/burleigh-heads-960.jpg" width="960" height="643" alt="The beach and Norfolk pines at Burleigh Heads on the Gold Coast" loading="lazy" decoding="async" /><figcaption>Burleigh Heads. Photo: <a href="https://commons.wikimedia.org/w/index.php?curid=35488852" rel="noopener">Nick Pitsas, CSIRO</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a></figcaption></figure>${moreBlock(g)}${HOW}${PRICE}${faqBlock('Questions Gold Coast businesses ask', faq)}${CTA_BAND}

@@ -15,6 +15,12 @@ export const SHARED_FAQ = [
   ['What if it does not bring in any work?', 'If your site has not brought a real enquiry within 90 days of going live, the monthly fee stops until one comes.'],
 ]
 
+// Two more answers for the Gold Coast and tradie pages. Same facts as src/home-copy.js and terms/.
+export const TIMING_FAQ = [
+  ['How long does it take?', 'A sample homepage in two business days. A Get Found site is live on your own domain about a week after you say yes, and a Stand Out site about two weeks after. Sooner if you send photos and prices quickly.'],
+  ['How do I cancel?', "Any time, on 30 days' notice. The domain is in your name and stays yours."],
+]
+
 export const TRADES = [
   {
     slug: 'websites-for-driving-instructors',
@@ -601,8 +607,8 @@ export const HUB = {
   desc: 'Websites for Australian tradies that get the call: tap-to-call, your jobs, suburbs and Google rating up front. See your homepage free first. $299, then $79 a month.',
   h1: 'Websites for tradies in Australia',
   lead: [
-    'When someone needs a tradie, they search on their phone, look at a couple of businesses and call the one that seems local, trustworthy and easy to reach. A Facebook page or a directory listing does not do that job well.',
-    'I am Matthew Logan, a web designer on the Gold Coast. I build websites for tradies and local service businesses right across Australia, and I build your homepage first, free, so you can see it on your phone before you pay anything.',
+    'I am Matthew Logan, a Gold Coast web designer. I build your homepage first, free, so you see it on your phone before you pay.',
+    'When someone needs a tradie, they search on their phone and call the one that seems local, trustworthy and easy to reach. I build websites for tradies and local service businesses right across Australia.',
   ],
   musts: [
     ['Your phone number, one tap away', 'In the header, in the first screen and in a bar along the bottom of the phone screen.'],
@@ -620,7 +626,7 @@ export const HUB = {
 }
 
 export const GOLD_COAST = {
-  updated: '2026-12-17',
+  updated: '2027-01-01',
   more: [
     { h2: 'How meeting in person works', body: [
       'Some people would rather sort this out across a table. That suits me too.',
@@ -643,13 +649,13 @@ export const GOLD_COAST = {
   desc: 'Gold Coast web designer Matthew Logan builds websites for local tradies and small businesses. See your homepage free first. $299 when live, then $79 a month.',
   h1: 'Web design on the Gold Coast',
   lead: [
-    'I am Matthew Logan, a web designer based on the Gold Coast. I build websites for tradies and small local businesses, from Coolangatta to Coomera and out to the hinterland, and for businesses anywhere in Australia.',
+    'I am Matthew Logan. I build websites for tradies and local businesses on the Gold Coast.',
     'You deal with one person, by text, phone or email. I build your homepage first, free, within two business days, using your real business details. If you like it, it goes live. If you do not, you owe nothing.',
   ],
   points: [
     ['Built for the way Gold Coast customers search', 'Most local searches happen on a phone. Every site I build puts your number, your services and your suburbs on the first screen, with Call and Text buttons that stay in reach.'],
     ['Your Google Business Profile, set up properly', 'On the Gold Coast, the businesses in the map results get the calls. Setting up your categories, services, service area, photos and hours is part of Get Found.'],
-    ['Clear pricing, no lock-in', '$299 when your site goes live, then $79 a month for hosting, security and small changes within two business days. Cancel any time. You buy your own domain, usually under $30 a year, so it is always yours.'],
+    ['Clear pricing, no lock-in', '$299 when your site goes live, then $79 a month for hosting, security and small changes within two business days. Cancel any time on 30 days\' notice. You buy your own domain, usually under $30 a year, so it is always yours.'],
     ['A local you can text', 'Questions, changes, new photos: text me on 0468 825 328 and it gets done within two business days.'],
   ],
   areas: ['Southport', 'Surfers Paradise', 'Broadbeach', 'Robina', 'Burleigh Heads', 'Palm Beach', 'Coolangatta', 'Nerang', 'Helensvale', 'Coomera', 'Ormeau', 'Mudgeeraba'],
